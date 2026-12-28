@@ -1,0 +1,20 @@
+from dataclasses import dataclass
+
+import psycopg
+from psycopg.rows import class_row
+
+
+@dataclass(frozen=True)
+class Film:
+    id: int
+    title: str
+    year: int | None
+    genres: list[str]
+    plot: str
+
+
+def find_film(connection: psycopg.Connection, film_id: int) -> Film | None:
+    # class_row builds a Film from each row, matching columns to fields by name.
+    with connection.cursor(row_factory=class_row(Film)) as cursor:
+        cursor.execute("SELECT id, title, year, genres, plot FROM films WHERE id = %s", (film_id,))
+        return cursor.fetchone()

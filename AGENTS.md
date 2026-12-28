@@ -12,8 +12,9 @@ other projects. The first version is spec `docs/specs/0001-film-search.md`; its 
 ## Code and commands
 
 - `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
-  `settings.py`. A schema change is a new numbered SQL file in `migrations/`.
+  `settings.py`, `films.py` (queries). Loading: `download.py`, `corpus.py`, `cleaning.py`, `load.py`. A schema change is a new numbered SQL file in `migrations/`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
+- `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
   `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.
 - After changing dependencies in `pyproject.toml`, run `docker compose run --rm app uv lock`, then

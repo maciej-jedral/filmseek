@@ -1,19 +1,46 @@
+from collections.abc import Iterator
 from typing import Annotated
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 
 from filmseek.database import connect
+from filmseek.films import Film, find_film
 from filmseek.settings import Settings, get_settings
 
-app = FastAPI(title="filmseek", description="Search films by meaning.")
+app = FastAPI(
+    title="filmseek",
+    description="Search films by meaning.",
+    responses={503: {"description": "The database does not answer"}},
+)
 
 
-@app.get("/health", responses={503: {"description": "The database does not answer"}})
-def health(settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, str]:
-    try:
-        with connect(settings.database_url) as connection:
-            connection.execute("SELECT 1")
-    except psycopg.OperationalError as error:
-        raise HTTPException(status_code=503, detail="The database does not answer") from error
+def get_connection(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> Iterator[psycopg.Connection]:
+    """Open a connection for one request; FastAPI runs the part after `yield` when it is over."""
+    with connect(settings.database_url) as connection:
+        yield connection
+
+
+DatabaseConnection = Annotated[psycopg.Connection, Depends(get_connection)]
+
+
+@app.exception_handler(psycopg.OperationalError)
+def database_unavailable(_request: Request, _error: Exception) -> JSONResponse:
+    return JSONResponse({"detail": "The database does not answer"}, status_code=503)
+
+
+@app.get("/health")
+def health(connection: DatabaseConnection) -> dict[str, str]:
+    connection.execute("SELECT 1")
     return {"status": "ok"}
+
+
+@app.get("/films/{film_id}", responses={404: {"description": "No film has this id"}})
+def get_film(film_id: int, connection: DatabaseConnection) -> Film:
+    film = find_film(connection, film_id)
+    if film is None:
+        raise HTTPException(status_code=404, detail="No film has this id")
+    return film

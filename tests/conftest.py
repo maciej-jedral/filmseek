@@ -2,10 +2,13 @@ from collections.abc import Iterator
 
 import psycopg
 import pytest
+from fastapi.testclient import TestClient
 from psycopg.conninfo import make_conninfo
 
+from filmseek.api import app
 from filmseek.database import connect
-from filmseek.settings import get_settings
+from filmseek.migrate import migrate
+from filmseek.settings import Settings, get_settings
 
 
 @pytest.fixture
@@ -22,3 +25,18 @@ def database_url() -> str:
 def connection(database_url: str) -> Iterator[psycopg.Connection]:
     with connect(database_url) as connection:
         yield connection
+
+
+@pytest.fixture
+def migrated(connection: psycopg.Connection) -> psycopg.Connection:
+    """A connection to a database that has the project's tables."""
+    migrate(connection)
+    return connection
+
+
+@pytest.fixture
+def client(database_url: str) -> Iterator[TestClient]:
+    """Calls the API, which uses the test database."""
+    app.dependency_overrides[get_settings] = lambda: Settings(database_url=database_url)
+    yield TestClient(app)
+    app.dependency_overrides.clear()
