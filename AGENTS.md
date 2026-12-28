@@ -1,0 +1,31 @@
+# filmseek: agent briefing
+
+Loaded into every session. It describes the current state only: update it at the end of every session that
+changes what it says. The reasons live in `docs/adr/`, the plan in `docs/specs/`.
+
+## What this is
+
+A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
+embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
+other projects. No code exists yet: the first version is spec `docs/specs/0001-film-search.md`.
+
+## Explain as you build
+
+The owner is an experienced PHP/Symfony developer who is new to Python, embeddings and vector search. The
+agent writes the code; the owner learns by reading it and asking questions.
+
+- One PR per build step, small enough to read in one sitting.
+- End each step with a **tour** in the chat: which files to read and in what order, which Python ideas are
+  new and what they compare to in PHP or Symfony, how the search concept of this step works, and 2-3
+  questions that check understanding. Wait for the owner's questions before starting the next step.
+- Prefer plain, idiomatic Python over clever Python. A comment explains why, not what.
+
+## Rules for agents
+
+- **Grill, spec, confirm, build.** Anything non-trivial starts with a grilling and a spec that the owner
+  accepts (`docs/specs/README.md`). Spec and build happen in separate sessions.
+- **Respect deferrals.** What a spec lists under Non-goals stays out entirely.
+- **Decisions that last get an ADR** (`docs/adr/README.md`). Read the relevant one before changing one.
+- **Nothing runs on the host.** Python, `uv` and the tools run in Docker.
+- **Work on a branch and open a PR.** The owner merges in the browser.
+- **Never commit the film data.** It has its own licence and is downloaded by a command.
