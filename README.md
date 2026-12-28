@@ -3,7 +3,7 @@
 Search films by meaning: describe a plot in your own words and find the film. A learning and portfolio
 project in Python, comparing keyword, semantic and hybrid search over about 42,000 film plots.
 
-Status: in progress. The skeleton runs; search is not built yet. The first version is described in
+Status: in progress. The films load; search is not built yet. The first version is described in
 [spec 0001](docs/specs/0001-film-search.md), whose task list shows what is done.
 
 ## Running it
@@ -16,6 +16,14 @@ docker compose up --build
 
 This prepares the database and starts the API: <http://localhost:8100/health> says whether it works, and
 <http://localhost:8100/docs> lists what it offers. Postgres is on port 5442.
+
+Then download the films (48 MB, once) and load them:
+
+```sh
+docker compose run --rm app filmseek load
+```
+
+<http://localhost:8100/films/975900> now returns a film.
 
 The checks that CI runs:
 
