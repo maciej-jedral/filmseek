@@ -1,0 +1,52 @@
+from functools import cache, cached_property
+from typing import TYPE_CHECKING, Protocol
+
+from filmseek.settings import get_settings
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
+
+# The model's authors recommend this in front of a query, and only a query.
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+
+
+class Embedder(Protocol):
+    """Turns texts into vectors: lists of numbers that are close together for similar meanings."""
+
+    @property
+    def model(self) -> str: ...
+
+    def embed_query(self, query: str) -> list[float]: ...
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]: ...
+
+
+class LocalEmbedder:
+    """Runs the model on this machine's CPU. The first use loads it, which takes some seconds."""
+
+    def __init__(self, model: str) -> None:
+        self.model = model
+
+    @cached_property
+    def _transformer(self) -> "SentenceTransformer":
+        # Imported here, because the import alone is slow and most commands do not need it.
+        from sentence_transformers import SentenceTransformer
+
+        return SentenceTransformer(self.model, device="cpu")
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_texts([QUERY_PREFIX + query])[0]
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        # Normalised: every vector gets length 1, so only its direction carries meaning.
+        # Small batches: texts are padded to the longest one in their batch, which wastes work.
+        # The library's own types for this method are incomplete, hence the ignore.
+        vectors = self._transformer.encode(  # pyright: ignore[reportUnknownMemberType]
+            texts, batch_size=8, normalize_embeddings=True, show_progress_bar=False
+        )
+        return vectors.tolist()
+
+
+@cache
+def get_embedder() -> Embedder:
+    return LocalEmbedder(get_settings().embedding_model)

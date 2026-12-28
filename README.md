@@ -3,7 +3,7 @@
 Search films by meaning: describe a plot in your own words and find the film. A learning and portfolio
 project in Python, comparing keyword, semantic and hybrid search over about 42,000 film plots.
 
-Status: in progress. Keyword search works; semantic and hybrid search are not built yet. The first version is described in
+Status: in progress. Keyword and semantic search work; hybrid search is not built yet. The first version is described in
 [spec 0001](docs/specs/0001-film-search.md), whose task list shows what is done.
 
 ## Running it
@@ -23,7 +23,15 @@ Then download the films (48 MB, once) and load them:
 docker compose run --rm app filmseek load
 ```
 
-Now search: <http://localhost:8100/search?q=lighthouse+keeper>.
+Then make the embeddings that search by meaning needs. This can take a few hours on a laptop
+CPU. You can stop it at any time; the next run continues where it stopped.
+
+```sh
+docker compose run --rm app filmseek embed
+```
+
+Now search: <http://localhost:8100/search?q=a+man+relives+the+same+day+over+and+over>. Add `&mode=keyword` to
+search by words instead; that works without embeddings.
 
 The checks that CI runs:
 

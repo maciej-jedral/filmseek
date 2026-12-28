@@ -7,8 +7,10 @@ from psycopg.conninfo import make_conninfo
 
 from filmseek.api import app
 from filmseek.database import connect
+from filmseek.embedder import get_embedder
 from filmseek.migrate import migrate
 from filmseek.settings import Settings, get_settings
+from tests.fake_embedder import FakeEmbedder
 from tests.sample_films import SAMPLE_FILMS
 
 
@@ -47,8 +49,14 @@ def sample_films(migrated: psycopg.Connection) -> psycopg.Connection:
 
 
 @pytest.fixture
-def client(database_url: str) -> Iterator[TestClient]:
-    """Calls the API, which uses the test database."""
+def embedder() -> FakeEmbedder:
+    return FakeEmbedder()
+
+
+@pytest.fixture
+def client(database_url: str, embedder: FakeEmbedder) -> Iterator[TestClient]:
+    """Calls the API, which uses the test database and the fake embedder."""
+    app.dependency_overrides[get_embedder] = lambda: embedder
     app.dependency_overrides[get_settings] = lambda: Settings(database_url=database_url)
     yield TestClient(app)
     app.dependency_overrides.clear()
