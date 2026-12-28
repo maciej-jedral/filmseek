@@ -1,0 +1,42 @@
+[project]
+name = "filmseek"
+version = "0.1.0"
+description = "Search films by meaning"
+license = "MIT"
+requires-python = "==3.13.*"
+dependencies = [
+    "fastapi>=0.170",
+    "psycopg[binary]>=3.3",
+    "pydantic-settings>=2.16",
+    "uvicorn>=0.58",
+]
+
+[project.scripts]
+filmseek = "filmseek.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18",
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, modern syntax, likely bugs, simplifications
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

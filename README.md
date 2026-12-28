@@ -3,7 +3,28 @@
 Search films by meaning: describe a plot in your own words and find the film. A learning and portfolio
 project in Python, comparing keyword, semantic and hybrid search over about 42,000 film plots.
 
-Status: planning. The first version is described in [spec 0001](docs/specs/0001-film-search.md).
+Status: in progress. The skeleton runs; search is not built yet. The first version is described in
+[spec 0001](docs/specs/0001-film-search.md), whose task list shows what is done.
+
+## Running it
+
+You need only Docker.
+
+```sh
+docker compose up --build
+```
+
+This prepares the database and starts the API: <http://localhost:8100/health> says whether it works, and
+<http://localhost:8100/docs> lists what it offers. Postgres is on port 5442.
+
+The checks that CI runs:
+
+```sh
+docker compose run --rm app ruff check
+docker compose run --rm app ruff format --check
+docker compose run --rm app pyright
+docker compose run --rm app pytest
+```
 
 ## Data
 

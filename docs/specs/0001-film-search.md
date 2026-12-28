@@ -175,7 +175,7 @@ locally.
 
 One PR each, ending with the tour described in `AGENTS.md`.
 
-- [ ] T1. Skeleton: Compose, `uv` project, `ruff`, `pyright`, `pytest`, GitHub Actions, migrations command,
+- [x] T1. Skeleton: Compose, `uv` project, `ruff`, `pyright`, `pytest`, GitHub Actions, migrations command,
       `GET /health` (R9). The owner approves creating the public GitHub repo first.
 - [ ] T2. Download, clean and load the films; `GET /films/{id}` (R1-R4, R7).
 - [ ] T3. Keyword search (R5, R6).
