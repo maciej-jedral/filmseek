@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     # The default is the `db` service in compose.yaml.
     database_url: str = "postgresql://filmseek:filmseek@db:5432/filmseek"
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
     # Relative to the working directory, which is the repo.
     data_directory: Path = Path("data")
 

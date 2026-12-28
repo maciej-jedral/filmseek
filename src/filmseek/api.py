@@ -7,14 +7,21 @@ from fastapi.responses import JSONResponse
 from pydantic import StringConstraints
 
 from filmseek.database import connect
+from filmseek.embedder import Embedder, get_embedder
 from filmseek.films import Film, find_film
-from filmseek.search import SearchMode, SearchResult, keyword_search
+from filmseek.search import (
+    EmbeddingsMissingError,
+    SearchMode,
+    SearchResult,
+    keyword_search,
+    semantic_search,
+)
 from filmseek.settings import Settings, get_settings
 
 app = FastAPI(
     title="filmseek",
     description="Search films by meaning.",
-    responses={503: {"description": "The database does not answer"}},
+    responses={503: {"description": "The database does not answer, or films have no embedding"}},
 )
 
 
@@ -41,6 +48,11 @@ def database_unavailable(_request: Request, _error: Exception) -> JSONResponse:
     return JSONResponse({"detail": "The database does not answer"}, status_code=503)
 
 
+@app.exception_handler(EmbeddingsMissingError)
+def embeddings_missing(_request: Request, error: Exception) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=503)
+
+
 @app.get("/health")
 def health(connection: DatabaseConnection) -> dict[str, str]:
     connection.execute("SELECT 1")
@@ -50,13 +62,16 @@ def health(connection: DatabaseConnection) -> dict[str, str]:
 @app.get("/search")
 def search(
     connection: DatabaseConnection,
+    embedder: Annotated[Embedder, Depends(get_embedder)],
     q: SearchText,
-    mode: SearchMode = SearchMode.KEYWORD,
+    mode: SearchMode = SearchMode.SEMANTIC,
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
 ) -> list[SearchResult]:
     match mode:
         case SearchMode.KEYWORD:
             return keyword_search(connection, q, limit)
+        case SearchMode.SEMANTIC:
+            return semantic_search(connection, embedder, q, limit)
 
 
 @app.get("/films/{film_id}", responses={404: {"description": "No film has this id"}})

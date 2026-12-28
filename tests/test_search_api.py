@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 
 def search(client: TestClient, **parameters: str | int) -> list[dict[str, Any]]:
-    response = client.get("/search", params=parameters)
+    response = client.get("/search", params={"mode": "keyword", **parameters})
     assert response.status_code == 200
     return response.json()
 
@@ -46,7 +46,7 @@ def test_a_word_in_the_title_counts_for_more(
     client: TestClient, sample_films: psycopg.Connection
 ) -> None:
     # Film 2 has the word in its title, film 1 in its plot.
-    results = search(client, q="lighthouse", mode="keyword")
+    results = search(client, q="lighthouse")
 
     assert ids(results) == [2, 1]
     assert results[0]["score"] > results[1]["score"]
