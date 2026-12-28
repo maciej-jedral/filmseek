@@ -1,0 +1,32 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      # Local development only: the port below is open to this machine alone.
+      POSTGRES_USER: filmseek
+      POSTGRES_PASSWORD: filmseek
+      POSTGRES_DB: filmseek
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the temporary server that runs during first-time setup listens only on a socket.
+      test: pg_isready -h 127.0.0.1 -U filmseek -d filmseek
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    init: true
+    command: sh -c "filmseek migrate && exec uvicorn filmseek.api:app --host 0.0.0.0 --reload --reload-dir src"
+    ports:
+      - "127.0.0.1:8100:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  database:

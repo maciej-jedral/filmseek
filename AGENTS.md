@@ -7,7 +7,17 @@ changes what it says. The reasons live in `docs/adr/`, the plan in `docs/specs/`
 
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
-other projects. No code exists yet: the first version is spec `docs/specs/0001-film-search.md`.
+other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
+
+## Code and commands
+
+- `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
+  `settings.py`. A schema change is a new numbered SQL file in `migrations/`.
+- `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
+- Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
+  `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.
+- After changing dependencies in `pyproject.toml`, run `docker compose run --rm app uv lock`, then
+  `docker compose build app`.
 
 ## Explain as you build
 
