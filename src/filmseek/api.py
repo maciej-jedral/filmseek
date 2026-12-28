@@ -2,11 +2,13 @@ from collections.abc import Iterator
 from typing import Annotated
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
+from pydantic import StringConstraints
 
 from filmseek.database import connect
 from filmseek.films import Film, find_film
+from filmseek.search import SearchMode, SearchResult, keyword_search
 from filmseek.settings import Settings, get_settings
 
 app = FastAPI(
@@ -26,6 +28,13 @@ def get_connection(
 
 DatabaseConnection = Annotated[psycopg.Connection, Depends(get_connection)]
 
+# Trimmed first, then measured. The pattern refuses the NUL character, which Postgres cannot store.
+SearchText = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=500, pattern=r"^[^\x00]*$"),
+    Query(description="What the film is about, in your own words"),
+]
+
 
 @app.exception_handler(psycopg.OperationalError)
 def database_unavailable(_request: Request, _error: Exception) -> JSONResponse:
@@ -36,6 +45,18 @@ def database_unavailable(_request: Request, _error: Exception) -> JSONResponse:
 def health(connection: DatabaseConnection) -> dict[str, str]:
     connection.execute("SELECT 1")
     return {"status": "ok"}
+
+
+@app.get("/search")
+def search(
+    connection: DatabaseConnection,
+    q: SearchText,
+    mode: SearchMode = SearchMode.KEYWORD,
+    limit: Annotated[int, Query(ge=1, le=50)] = 10,
+) -> list[SearchResult]:
+    match mode:
+        case SearchMode.KEYWORD:
+            return keyword_search(connection, q, limit)
 
 
 @app.get("/films/{film_id}", responses={404: {"description": "No film has this id"}})
