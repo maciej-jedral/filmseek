@@ -7,7 +7,9 @@ def test_a_film_is_returned_with_its_full_plot(
 ) -> None:
     plot = "A lighthouse keeper adopts a seal. " * 20
     migrated.execute(
-        "INSERT INTO films VALUES (7, 'The Seal', NULL, ARRAY['Drama', 'Family'], %s)", (plot,)
+        "INSERT INTO films (id, title, year, genres, plot)"
+        " VALUES (7, 'The Seal', NULL, ARRAY['Drama', 'Family'], %s)",
+        (plot,),
     )
 
     response = client.get("/films/7")

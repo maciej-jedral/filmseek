@@ -9,6 +9,7 @@ from filmseek.api import app
 from filmseek.database import connect
 from filmseek.migrate import migrate
 from filmseek.settings import Settings, get_settings
+from tests.sample_films import SAMPLE_FILMS
 
 
 @pytest.fixture
@@ -32,6 +33,17 @@ def migrated(connection: psycopg.Connection) -> psycopg.Connection:
     """A connection to a database that has the project's tables."""
     migrate(connection)
     return connection
+
+
+@pytest.fixture
+def sample_films(migrated: psycopg.Connection) -> psycopg.Connection:
+    """A connection to a database that holds the invented films."""
+    with migrated.cursor() as cursor:
+        cursor.executemany(
+            "INSERT INTO films (id, title, year, genres, plot) VALUES (%s, %s, %s, %s, %s)",
+            [(film.id, film.title, film.year, film.genres, film.plot) for film in SAMPLE_FILMS],
+        )
+    return migrated
 
 
 @pytest.fixture
