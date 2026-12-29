@@ -5,20 +5,30 @@ from filmseek.embed import embed_films
 from tests.fake_embedder import FakeEmbedder
 
 
-def test_films_are_found_by_meaning_and_this_is_the_default(
+def test_films_are_found_by_meaning(
     client: TestClient, sample_films: psycopg.Connection, embedder: FakeEmbedder
 ) -> None:
     list(embed_films(sample_films, embedder))
 
     # No film contains "winter"; film 8 is about snow.
-    results = client.get("/search", params={"q": "winter", "limit": 3}).json()
+    results = client.get("/search", params={"q": "winter", "limit": 3, "mode": "semantic"}).json()
 
     assert results[0]["title"] == "Snowed In"
     assert results[0]["score"] > 0.9
     # The others are equally far away, so their ids decide.
     assert [result["id"] for result in results[1:]] == [3, 5]
-    explicit = client.get("/search", params={"q": "winter", "limit": 3, "mode": "semantic"})
-    assert explicit.json() == results
+
+
+def test_keyword_search_is_the_default(
+    client: TestClient, sample_films: psycopg.Connection, embedder: FakeEmbedder
+) -> None:
+    list(embed_films(sample_films, embedder))
+
+    # "snow" finds one film by its words, and would rank every film by meaning.
+    default = client.get("/search", params={"q": "snow"}).json()
+
+    assert default == client.get("/search", params={"q": "snow", "mode": "keyword"}).json()
+    assert [result["title"] for result in default] == ["Snowed In"]
 
 
 def test_semantic_search_is_503_until_every_film_has_an_embedding(

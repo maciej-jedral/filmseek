@@ -64,7 +64,8 @@ def search(
     connection: DatabaseConnection,
     embedder: Annotated[Embedder, Depends(get_embedder)],
     q: SearchText,
-    mode: SearchMode = SearchMode.SEMANTIC,
+    # The kind with the highest recall@10 in `filmseek evaluate`.
+    mode: SearchMode = SearchMode.KEYWORD,
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
 ) -> list[SearchResult]:
     match mode:
