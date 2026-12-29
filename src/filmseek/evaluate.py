@@ -12,8 +12,11 @@ from filmseek.embedder import Embedder
 from filmseek.search import SearchResult, keyword_search, semantic_search
 
 QUERIES_FILE = Path("evaluation/queries.yaml")
+JUDGEMENTS_FILE = Path("evaluation/judgements.yaml")
 # The 10 in recall@10 and MRR@10.
 TOP = 10
+# How many films of each search are judged. Themes have more films that fit, so they go deeper.
+POOL_DEPTH = {"theme": 30}
 
 type Search = Callable[[psycopg.Connection, Embedder, str, int], list[SearchResult]]
 
@@ -33,8 +36,36 @@ class TestQuery(BaseModel):
     __test__ = False
 
     query: str = Field(min_length=1)
-    # The expected films: id -> a title for the reader. Only the ids are compared.
-    films: dict[int, str] = Field(min_length=1, max_length=5)
+    # The original list of expected films: id -> a title for the reader. Only the ids are compared.
+    films: dict[int, str] = Field(min_length=1)
+
+
+class Judgements(BaseModel):
+    """What was decided about the films that searches found for one query: id -> title."""
+
+    query: str
+    fits: dict[int, str] = {}
+    partly: dict[int, str] = {}
+    no: dict[int, str] = {}
+
+
+@dataclass(frozen=True)
+class AnswerKey:
+    """What is known about the films of one query."""
+
+    original: dict[int, str]
+    # The original list and the films that were judged to fit.
+    completed: dict[int, str]
+    # Every film somebody has decided about, whether it fits or not.
+    judged: set[int]
+
+
+@dataclass(frozen=True)
+class Score:
+    """How well the results match one list of expected films."""
+
+    recall: float
+    reciprocal_rank: float
 
 
 @dataclass(frozen=True)
@@ -43,9 +74,13 @@ class Outcome:
 
     category: str
     query: str
-    recall: float
-    reciprocal_rank: float
+    original: Score
+    completed: Score
+    precision: float
+    # Films of the completed list that are not in the top 10.
     missed: list[str]
+    # Films in the top 10 that nobody has judged. They count as wrong.
+    unjudged: list[str]
     embedding_ms: float
     database_ms: float
 
@@ -56,8 +91,11 @@ class Outcome:
 
 @dataclass(frozen=True)
 class Summary:
-    recall: float
-    mrr: float
+    """The averages over some queries, where a score's reciprocal rank becomes the MRR."""
+
+    original: Score
+    completed: Score
+    precision: float
     total_ms: float
     embedding_ms: float
     database_ms: float
@@ -91,9 +129,37 @@ def read_queries(file: Path) -> dict[str, list[TestQuery]]:
     return adapter.validate_python(yaml.safe_load(file.read_text(encoding="utf-8")))
 
 
-def check_films_exist(connection: psycopg.Connection, queries: dict[str, list[TestQuery]]) -> None:
+def read_judgements(file: Path) -> list[Judgements]:
+    adapter = TypeAdapter(list[Judgements])
+    return adapter.validate_python(yaml.safe_load(file.read_text(encoding="utf-8")))
+
+
+def answer_keys(
+    queries: dict[str, list[TestQuery]], judgements: list[Judgements]
+) -> dict[str, AnswerKey]:
+    """Combine the original lists with the judgements, by query."""
+    by_query = {judgement.query: judgement for judgement in judgements}
+    texts = {test.query for group in queries.values() for test in group}
+    unknown = by_query.keys() - texts
+    if unknown:
+        raise QueriesError(f"Judgements for queries that do not exist: {sorted(unknown)}")
+
+    keys: dict[str, AnswerKey] = {}
+    for group in queries.values():
+        for test in group:
+            judged = by_query.get(test.query, Judgements(query=test.query))
+            completed = test.films | judged.fits
+            keys[test.query] = AnswerKey(
+                original=test.films,
+                completed=completed,
+                judged=completed.keys() | judged.partly.keys() | judged.no.keys(),
+            )
+    return keys
+
+
+def check_films_exist(connection: psycopg.Connection, keys: dict[str, AnswerKey]) -> None:
     """Refuse an expected film that is not loaded: no search could find it."""
-    expected = {film_id for group in queries.values() for query in group for film_id in query.films}
+    expected = {film_id for key in keys.values() for film_id in key.completed}
     rows = connection.execute(
         "SELECT id FROM films WHERE id = ANY(%s)", (list(expected),)
     ).fetchall()
@@ -103,8 +169,8 @@ def check_films_exist(connection: psycopg.Connection, queries: dict[str, list[Te
 
 
 def recall(found: list[int], expected: set[int]) -> float:
-    """The share of the expected films that were found."""
-    return len(expected.intersection(found)) / len(expected)
+    """The share of the expected films that were found, of which there can be at most ten."""
+    return len(expected.intersection(found)) / min(len(expected), TOP)
 
 
 def reciprocal_rank(found: list[int], expected: set[int]) -> float:
@@ -115,10 +181,15 @@ def reciprocal_rank(found: list[int], expected: set[int]) -> float:
     return 0.0
 
 
+def score(found: list[int], expected: set[int]) -> Score:
+    return Score(recall(found, expected), reciprocal_rank(found, expected))
+
+
 def evaluate(
     connection: psycopg.Connection,
     embedder: Embedder,
     queries: dict[str, list[TestQuery]],
+    keys: dict[str, AnswerKey],
     search: Search,
 ) -> list[Outcome]:
     """Run every query through one kind of search."""
@@ -134,14 +205,16 @@ def evaluate(
             seconds = time.perf_counter() - start
 
             found = [result.id for result in results]
-            expected = set(test.films)
+            key = keys[test.query]
             outcomes.append(
                 Outcome(
                     category=category,
                     query=test.query,
-                    recall=recall(found, expected),
-                    reciprocal_rank=reciprocal_rank(found, expected),
-                    missed=[title for id, title in test.films.items() if id not in found],
+                    original=score(found, set(key.original)),
+                    completed=score(found, set(key.completed)),
+                    precision=len(key.completed.keys() & found) / TOP,
+                    missed=[title for id, title in key.completed.items() if id not in found],
+                    unjudged=[result.title for result in results if result.id not in key.judged],
                     embedding_ms=timed.seconds * 1000,
                     database_ms=(seconds - timed.seconds) * 1000,
                 )
@@ -149,11 +222,42 @@ def evaluate(
     return outcomes
 
 
+def average(scores: list[Score]) -> Score:
+    return Score(
+        recall=mean(score.recall for score in scores),
+        reciprocal_rank=mean(score.reciprocal_rank for score in scores),
+    )
+
+
 def summarise(outcomes: list[Outcome]) -> Summary:
     return Summary(
-        recall=mean(outcome.recall for outcome in outcomes),
-        mrr=mean(outcome.reciprocal_rank for outcome in outcomes),
+        original=average([outcome.original for outcome in outcomes]),
+        completed=average([outcome.completed for outcome in outcomes]),
+        precision=mean(outcome.precision for outcome in outcomes),
         total_ms=median(outcome.total_ms for outcome in outcomes),
         embedding_ms=median(outcome.embedding_ms for outcome in outcomes),
         database_ms=median(outcome.database_ms for outcome in outcomes),
     )
+
+
+def find_unjudged(
+    connection: psycopg.Connection,
+    embedder: Embedder,
+    queries: dict[str, list[TestQuery]],
+    keys: dict[str, AnswerKey],
+) -> dict[str, list[int]]:
+    """The films that the searches found and nobody has judged, by query.
+
+    They come in order of their id, which hides the search that found them and at what position.
+    """
+    unjudged: dict[str, list[int]] = {}
+    for category, group in queries.items():
+        depth = POOL_DEPTH.get(category, TOP)
+        for test in group:
+            found = {
+                result.id
+                for search in VARIANTS.values()
+                for result in search(connection, embedder, test.query, depth)
+            }
+            unjudged[test.query] = sorted(found - keys[test.query].judged)
+    return unjudged

@@ -1,6 +1,6 @@
-# The test queries for `filmseek evaluate`. Each lists the ids of the films that clearly fit.
-# They were chosen by reading and text-searching the plots, and accepted before any scores were seen.
-# Do not change them to improve a score. The lists may miss films that also fit.
+# The test queries for `filmseek evaluate`, each with its original list of expected films: id -> title.
+# The films were found by text-searching and reading the plots, not with this project's searches.
+# This file is frozen. README.md tells why, and judgements.yaml holds the films that were added later.
 
 # Plot descriptions that avoid the plot's own words.
 plot:
@@ -83,6 +83,7 @@ theme:
     films:
       60169: The Red Shoes (1948)
       24480838: Black Swan (2010)
+      7053488: The Story of Three Loves (1953)
   - query: the dread of a nuclear war that starts by mistake
     films:
       8695: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)"
@@ -90,6 +91,7 @@ theme:
       123464: Fail-Safe (1964)
       993867: By Dawn's Early Light (1990)
       4951286: Fail-Safe (2000)
+      905533: The Bedford Incident (1965)
   - query: one doubting juror slowly wins over all the others
     films:
       92605: 12 Angry Men (1957)
@@ -102,6 +104,9 @@ theme:
       4939088: Away From Her (2007)
       17917662: The Notebook (2004)
       35367166: Late Blossom (2011)
+      10707864: Son of the Bride (2001)
+      24267412: Zindagi Tere Naam (2012)
+      25016098: U Me Aur Hum (2008)
   - query: a paralysed man's longing to die with dignity
     films:
       1267059: The Sea Inside (2004)
@@ -116,6 +121,9 @@ theme:
       489156: Little Man Tate (1991)
       573912: Searching for Bobby Fischer (1993)
       11496314: Vitus (2006)
+      142443: Shine (1996)
+      232325: Swathi Kiranam (1992)
+      2964301: Together (2003)
   - query: two lonely Americans find comfort in each other in a big foreign city
     films:
       369682: Lost in Translation (2003)
@@ -123,7 +131,11 @@ theme:
     films:
       1249349: Nuovo Cinema Paradiso (1988)
       11791674: Splendor (1989)
+      1598456: "Goodbye, Dragon Inn (2004)"
+      8505878: Electric Shadows (2005)
   - query: heartless generals sacrifice their own men in the trenches of the First World War
     films:
       23255: Paths of Glory (1957)
       354122: Gallipoli (1981)
+      174437: Oh! What a Lovely War (1969)
+      5307150: The Lost Battalion (2001)
