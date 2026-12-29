@@ -4,9 +4,6 @@
 30 queries, each with the films that a good search should return. This page describes the test, the reasons
 behind it, and how far to trust it. The exact rules are in [spec 0001](../docs/specs/0001-film-search.md).
 
-> **In progress.** The queries and the first original lists are in place. The wider original lists, the
-> completed lists and the scores on both are being made.
-
 ## The queries
 
 [`queries.yaml`](queries.yaml) has ten queries of each kind, because each kind is hard in a different way:
@@ -38,7 +35,9 @@ both lists prefer the same kind of search, the result is easier to trust. When t
 
 1. Take the best films of each kind of search: 30 for a theme query, 10 for the others.
 2. Mix them and hide which search found which film.
-3. Claude, an LLM, reads each plot and decides: fits, partly fits, or does not fit.
+3. Claude, an LLM, decides for each film: fits, partly fits, or does not fit. It reads the opening of every plot,
+   and more of the plot when the film might fit. For exact queries it searches the whole plot for the name. For
+   themes it also searches the rest of the rejected plots for telling words, such as "juror" or "dementia".
 4. Films that fit are added. Films are never removed.
 
 - **Why this way?** It is called *pooling*, and it is the usual way to build such tests. Reading all 41,892
@@ -50,7 +49,8 @@ both lists prefer the same kind of search, the result is easier to trust. When t
 - **What about a new kind of search?** Its films are judged in the same way before it is scored. Otherwise it
   would lose points for good films that nobody has judged yet.
 
-Every judgement is kept in `judgements.yaml`.
+Every judgement is kept in [`judgements.yaml`](judgements.yaml). Of the 925 films judged for keyword and semantic search,
+3 fit and 22 partly fit. `filmseek unjudged` lists the films that still need a judgement.
 
 ## The scores
 
@@ -69,8 +69,10 @@ scores were known.
 
 - **No person has checked the judgements.** An LLM made them, and researchers disagree on whether that can
   replace human judges ([for](https://arxiv.org/html/2411.08275v1),
-  [against](https://arxiv.org/html/2409.15133v2)). We chose it because it is quick and needs no paid API. A random 40
-  films are judged twice, which shows whether the judge is consistent, not whether it is right.
+  [against](https://arxiv.org/html/2409.15133v2)). We chose it because it is quick and needs no paid API.
+- **The judge's consistency is not measured yet.** For that, a random 40 films must be judged again by a reader who
+  has not seen the first answers.
+- **Most rejected plots were not read to the end.** A film that fits only because of a late turn may be missed.
 - **Compare the scores; do not take them as absolute.** A recall of 0.40 does not mean that a search finds 40%
   of all good films. Good films that nobody found stay unknown.
 - **Only large differences mean something.** Thirty queries is a small test.

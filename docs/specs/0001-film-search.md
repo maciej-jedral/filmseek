@@ -135,8 +135,9 @@ describes the test and the reasons behind it.
   Only "fits" counts. Films are added, never removed. T6-T8 do the same for the films their new kind of
   search brings, before its scores are looked at.
 
-Every judgement is kept in `evaluation/judgements.yaml`. No person checks them; the agent judges a random
-40 a second time without seeing its first answers, and `evaluation/README.md` reports how often the two agree.
+`filmseek unjudged` lists the films to judge, and every judgement is kept in `evaluation/judgements.yaml`. No
+person checks them; the agent judges a random 40 a second time without seeing its first answers, and
+`evaluation/README.md` reports how often the two agree.
 
 **Measures.** Recall@10 is the share of a query's expected films found in the top 10; a query with more than
 ten expected films counts as having ten, because no search could find more. MRR@10 averages `1 / position` of
