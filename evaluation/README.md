@@ -70,8 +70,11 @@ scores were known.
 - **No person has checked the judgements.** An LLM made them, and researchers disagree on whether that can
   replace human judges ([for](https://arxiv.org/html/2411.08275v1),
   [against](https://arxiv.org/html/2409.15133v2)). We chose it because it is quick and needs no paid API.
-- **The judge's consistency is not measured yet.** For that, a random 40 films must be judged again by a reader who
-  has not seen the first answers.
+- **The judge is consistent on clear cases, less so on close ones.** A second Claude judged some films again without
+  seeing the first answers. It agreed on 39 of 40 random films, but nearly all of those clearly do not fit. Of the 25 films
+  first judged "fits" or "partly fits", it agreed on 18: all 3 that fit, and 15 of the 22 that partly fit. It would
+  add four more films, such as *Ladybug Ladybug* for the nuclear war query. The first answers stay, because
+  adding those four would not change which search scores higher. This shows consistency, not that the answers are right.
 - **Most rejected plots were not read to the end.** A film that fits only because of a late turn may be missed.
 - **Compare the scores; do not take them as absolute.** A recall of 0.40 does not mean that a search finds 40%
   of all good films. Good films that nobody found stay unknown.

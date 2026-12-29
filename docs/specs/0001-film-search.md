@@ -207,7 +207,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T2. Download, clean and load the films; `GET /films/{id}` (R1-R4, R7).
 - [x] T3. Keyword search (R5, R6).
 - [x] T4. Embeddings and semantic search. Time a sample before the full run (R8, R10, R11).
-- [ ] T5. Test queries, checked by the owner, the two lists of expected films, and `evaluate` (R12).
+- [x] T5. Test queries, checked by the owner, the two lists of expected films, and `evaluate` (R12).
 - [ ] T6. Hybrid search, its new films judged, measured.
 - [ ] T7. Chunking, its new films judged, measured.
 - [ ] T8. HNSW index, its new films judged, measured.
