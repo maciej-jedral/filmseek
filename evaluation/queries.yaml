@@ -1,0 +1,129 @@
+# The test queries for `filmseek evaluate`. Each lists the ids of the films that clearly fit.
+# They were chosen by reading and text-searching the plots, and accepted before any scores were seen.
+# Do not change them to improve a score. The lists may miss films that also fit.
+
+# Plot descriptions that avoid the plot's own words.
+plot:
+  - query: a man who cannot hold on to anything he has just learned tracks down whoever took his beloved from him
+    films:
+      2750041: Memento (2000)
+      3050395: Ghajini (2005)
+      18640799: Ghajini (2008)
+  - query: an office worker realises that his neighbourhood is staged and that he has been a stranger's entertainment since he was a baby
+    films:
+      232711: The Truman Show (1998)
+  - query: a stubborn pensioner crosses several states at walking pace to make peace with his sibling
+    films:
+      31351: The Straight Story (1999)
+  - query: a contractor trapped underground in a tiny box begs for help on a mobile while his air runs out
+    films:
+      24048632: Buried (2010)
+  - query: a lonely bachelor dates a plastic dummy and all the neighbours humour him
+    films:
+      12685170: Lars and the Real Girl (2007)
+  - query: a boy hides from his sick mum that the country she believed in no longer exists
+    films:
+      401839: Good bye, Lenin! (2003)
+  - query: a penniless outcast bumps off his noble relatives one after another to get their castle
+    films:
+      350908: Kind Hearts and Coronets (1949)
+  - query: a crazy admirer holds an injured writer prisoner and makes him bring a dead heroine back
+    films:
+      7074043: Misery (1990)
+  - query: vermin with a refined palate secretly guides a clueless kitchen helper to fame
+    films:
+      14941280: Ratatouille (2007)
+  - query: old pals trick an official so that their whole community can keep a late neighbour's jackpot
+    films:
+      3754316: Waking Ned Devine (1998)
+
+# Exact names or terms that belong to the film's story, not ones it only mentions in passing.
+exact:
+  - query: Keyser Söze
+    films:
+      167857: The Usual Suspects (1994)
+  - query: Nakatomi Plaza
+    films:
+      97646: Die Hard (1988)
+  - query: Voight-Kampff test
+    films:
+      3746: Blade Runner (1982)
+  - query: flux capacitor
+    films:
+      42993: Back to the Future (1985)
+      213275: Back to the Future Part III (1990)
+  - query: Kobayashi Maru
+    films:
+      27098: "Star Trek II: The Wrath of Khan (1982)"
+      3071743: Star Trek (2009)
+  - query: Grand Fenwick
+    films:
+      1258370: The Mouse That Roared (1959)
+      11378430: The Mouse on the Moon (1963)
+  - query: Iditarod sled dog race
+    films:
+      1487971: Balto (1995)
+      2195094: Kevin of the North (2001)
+      30784671: Spirit of the Wind (1979)
+  - query: Enigma machine
+    films:
+      918886: All the Queen's Men (2001)
+      1241597: Enigma (2001)
+  - query: Lipizzaner stallions
+    films:
+      12127900: Miracle of the White Stallions (1963)
+  - query: Bhopal gas tragedy
+    films:
+      20713032: "Bhopal: Prayer for Rain (2012)"
+      32253799: Bhopal Express (1999)
+
+# Themes and moods.
+theme:
+  - query: a ballerina consumed by her art until it destroys her
+    films:
+      60169: The Red Shoes (1948)
+      24480838: Black Swan (2010)
+  - query: the dread of a nuclear war that starts by mistake
+    films:
+      8695: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)"
+      34130: WarGames (1983)
+      123464: Fail-Safe (1964)
+      993867: By Dawn's Early Light (1990)
+      4951286: Fail-Safe (2000)
+  - query: one doubting juror slowly wins over all the others
+    films:
+      92605: 12 Angry Men (1957)
+      11081144: 12 Angry Men (1997)
+      11094452: Ek Ruka Hua Faisla (1986)
+      14141235: 12 (2007)
+  - query: the devotion of an elderly husband whose wife is losing her memory
+    films:
+      184158: Iris (2001)
+      4939088: Away From Her (2007)
+      17917662: The Notebook (2004)
+      35367166: Late Blossom (2011)
+  - query: a paralysed man's longing to die with dignity
+    films:
+      1267059: The Sea Inside (2004)
+      19509640: Whose Life Is It Anyway? (1981)
+      23904207: Guzaarish (2010)
+  - query: delicious food softens the hearts of a strict, pious village
+    films:
+      979825: Babette's Feast (1987)
+      1765026: Chocolat (2000)
+  - query: the burden of being an extraordinarily gifted child
+    films:
+      489156: Little Man Tate (1991)
+      573912: Searching for Bobby Fischer (1993)
+      11496314: Vitus (2006)
+  - query: two lonely Americans find comfort in each other in a big foreign city
+    films:
+      369682: Lost in Translation (2003)
+  - query: nostalgia for an old picture house and the people who loved it
+    films:
+      1249349: Nuovo Cinema Paradiso (1988)
+      11791674: Splendor (1989)
+  - query: heartless generals sacrifice their own men in the trenches of the First World War
+    films:
+      23255: Paths of Glory (1957)
+      354122: Gallipoli (1981)

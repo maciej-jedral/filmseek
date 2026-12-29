@@ -30,8 +30,15 @@ CPU. You can stop it at any time; the next run continues where it stopped.
 docker compose run --rm app filmseek embed
 ```
 
-Now search: <http://localhost:8100/search?q=a+man+relives+the+same+day+over+and+over>. Add `&mode=keyword` to
-search by words instead; that works without embeddings.
+Now search by meaning: <http://localhost:8100/search?q=toys+come+alive+when+their+owner+leaves+the+room&mode=semantic>.
+Without `mode`, the search is by keyword, which works without embeddings.
+
+To measure how well each kind of search finds the expected films of the 30 queries in
+[`evaluation/queries.yaml`](evaluation/queries.yaml):
+
+```sh
+docker compose run --rm app filmseek evaluate
+```
 
 The checks that CI runs:
 
