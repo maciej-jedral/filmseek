@@ -18,8 +18,8 @@ other projects. The first version is spec `docs/specs/0001-film-search.md`; its 
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
-- `docker compose run --rm app filmseek evaluate` measures every kind of search. The owner accepted the queries
-  before seeing any scores: never change them to improve a score.
+- `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
+  a query or remove an expected film; films are added only as `evaluation/README.md` describes.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
   `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.
 - After changing dependencies in `pyproject.toml`, run `docker compose run --rm app uv lock`, then
