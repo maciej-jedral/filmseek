@@ -87,11 +87,11 @@ def project(
     settings = Settings(database_url=database_url, data_directory=tmp_path / "data")
     (tmp_path / "queries.yaml").write_text(QUERIES, encoding="utf-8")
     monkeypatch.setattr(cli, "EXPECTED_FILMS_QUERIES_FILE", tmp_path / "queries.yaml")
-    monkeypatch.setattr(cli, "RESULTS_DIRECTORY", tmp_path / "results")
+    monkeypatch.setattr(cli, "EXPECTED_FILMS_RESULTS", tmp_path / "results")
     (tmp_path / "found-films-queries.yaml").write_text(FOUND_FILMS_QUERIES, encoding="utf-8")
     monkeypatch.setattr(cli, "FOUND_FILMS_QUERIES_FILE", tmp_path / "found-films-queries.yaml")
     monkeypatch.setattr(cli, "JUDGE_ANSWERS_FILE", tmp_path / "judge-answers.yaml")
-    monkeypatch.setattr(cli, "FOUND_FILMS_RESULTS_FILE", tmp_path / "found-films-results.json")
+    monkeypatch.setattr(cli, "FOUND_FILMS_RESULTS", tmp_path / "found-films-results")
     monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
     monkeypatch.setattr(cli, "get_settings", lambda: settings)
     return tmp_path
@@ -153,35 +153,36 @@ def test_the_commands_of_the_judge_found_films_test_work_together(
     run(monkeypatch, "evaluate", "--save")
     assert "keyword against semantic, 2 queries: no clear winner" in capsys.readouterr().out
 
-    text = (project / "found-films-results.json").read_text(encoding="utf-8")
-    saved = json.loads(text)
-    assert (saved["films"], saved["embedding_model"]) == (20, "fake")
-    assert (saved["rounds_agree"], saved["judged_in_two_rounds"]) == (2, 2)
-    assert [(pair["first"], pair["second"]) for pair in saved["pairs"]] == [
-        ("keyword", "semantic"),
-        ("keyword", "hybrid"),
-        ("semantic", "hybrid"),
+    directory = project / "found-films-results"
+    assert sorted(file.name for file in directory.iterdir()) == [
+        "keyword-vs-hybrid.json",
+        "keyword-vs-semantic.json",
+        "semantic-vs-hybrid.json",
     ]
-    assert saved["pairs"][0]["clear_winner"] is None
-    assert saved["pairs"][0]["tallies"]["overall"] == {
+    text = (directory / "keyword-vs-semantic.json").read_text(encoding="utf-8")
+    saved = json.loads(text)
+    assert (saved["first"], saved["second"]) == ("keyword", "semantic")
+    assert (saved["films"], saved["embedding_model"]) == (20, "fake")
+    assert (saved["rounds_agree"], saved["judged_in_two_rounds"]) == (1, 1)
+    assert saved["clear_winner"] is None
+    assert saved["tallies"]["overall"] == {
         "first_wins": 0,
         "second_wins": 1,
         "ties": 0,
         "not_judged": 1,
     }
-    winter = saved["queries"][0]
+    winter, policeman = saved["queries"]
     assert (winter["category"], winter["query"]) == ("plot", "winter")
+    assert winter["better"] == "semantic"
+    assert winter["rounds"] == [{"answer": "semantic", "reason": "Snowed In fits."}] * 2
+    assert list(winter["top"]) == ["keyword", "semantic"]
     assert winter["top"]["keyword"] == []
     assert winter["top"]["semantic"][0] == {"id": 8, "title": "Snowed In (2003)"}
-    assert winter["verdicts"][0] == {
-        "first": "keyword",
-        "second": "semantic",
-        "better": "semantic",
-        "rounds": [{"answer": "semantic", "reason": "Snowed In fits."}] * 2,
-    }
-    assert winter["verdicts"][2]["better"] == "tie"
-    assert saved["queries"][1]["verdicts"][0]["better"] is None
+    assert policeman["better"] is None
     assert not any(film.plot in text for film in SAMPLE_FILMS)
+
+    identical = json.loads((directory / "semantic-vs-hybrid.json").read_text(encoding="utf-8"))
+    assert [query["better"] for query in identical["queries"]] == ["tie", "tie"]
 
 
 def test_the_number_of_queries_to_prepare_must_be_positive(

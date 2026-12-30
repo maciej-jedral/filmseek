@@ -17,8 +17,8 @@ from filmseek.judge_found_films import (
     tally,
 )
 
-RESULTS_DIRECTORY = Path("evaluation/find-expected-films/results")
-FOUND_FILMS_RESULTS_FILE = Path("evaluation/judge-found-films/results.json")
+EXPECTED_FILMS_RESULTS = Path("evaluation/find-expected-films/results")
+FOUND_FILMS_RESULTS = Path("evaluation/judge-found-films/results")
 
 
 @dataclass(frozen=True)
@@ -47,46 +47,34 @@ class SavedResults:
 
 
 @dataclass(frozen=True)
-class PairResult:
-    """How two searches compare."""
+class ComparedQuery:
+    """How two searches compare on one query."""
 
-    first: str
-    second: str
-    # The better search, or null if there is no clear winner.
-    clear_winner: str | None
-    # Overall and for each category.
-    tallies: dict[str, Tally]
-
-
-@dataclass(frozen=True)
-class QueryVerdict:
-    first: str
-    second: str
+    category: str
+    query: str
     # The better search, "tie", or null if the comparison is not judged.
     better: str | None
     rounds: list[RoundAnswer]
-
-
-@dataclass(frozen=True)
-class ComparedQuery:
-    category: str
-    query: str
     # The top ten of each search.
     top: dict[str, list[FilmTitle]]
-    verdicts: list[QueryVerdict]
 
 
 @dataclass(frozen=True)
 class SavedComparisons:
-    """The content of the file of the judge-found-films test."""
+    """The content of the file of one pair of searches in the judge-found-films test."""
 
+    first: str
+    second: str
     saved_at: str
     films: int
     embedding_model: str
+    # The better search, or null if there is no clear winner.
+    clear_winner: str | None
+    # Overall and for each category.
+    tallies: dict[str, Tally]
     # In how many of the comparisons that judges saw, both rounds gave the same answer.
     rounds_agree: int
     judged_in_two_rounds: int
-    pairs: list[PairResult]
     queries: list[ComparedQuery]
 
 
@@ -116,28 +104,34 @@ def save_results(
 
 
 def save_comparisons(
-    file: Path,
+    directory: Path,
     saved_at: datetime,
     films: int,
     embedding_model: str,
     verdicts: list[Verdict],
-) -> None:
-    """Write the results of the judge-found-films test, over any older ones."""
-    rounds_agree, judged_in_two_rounds = count_agreements(verdicts)
-    by_query: dict[str, list[Verdict]] = {}
-    for verdict in verdicts:
-        by_query.setdefault(verdict.comparison.query, []).append(verdict)
-    results = SavedComparisons(
-        saved_at=saved_at.isoformat(timespec="seconds"),
-        films=films,
-        embedding_model=embedding_model,
-        rounds_agree=rounds_agree,
-        judged_in_two_rounds=judged_in_two_rounds,
-        pairs=[pair_result(of_pair(verdicts, *pair), *pair) for pair in PAIRS],
-        queries=[compared_query(group) for group in by_query.values()],
-    )
-    file.parent.mkdir(parents=True, exist_ok=True)
-    write_json(file, results)
+) -> list[Path]:
+    """Write one file for each pair of searches, over any older one."""
+    directory.mkdir(parents=True, exist_ok=True)
+    files: list[Path] = []
+    for first, second in PAIRS:
+        group = of_pair(verdicts, first, second)
+        rounds_agree, judged_in_two_rounds = count_agreements(group)
+        results = SavedComparisons(
+            first=first,
+            second=second,
+            saved_at=saved_at.isoformat(timespec="seconds"),
+            films=films,
+            embedding_model=embedding_model,
+            clear_winner=clear_winner(group),
+            tallies={label: tally(part) for label, part in by_category(group).items()},
+            rounds_agree=rounds_agree,
+            judged_in_two_rounds=judged_in_two_rounds,
+            queries=[compared_query(verdict) for verdict in group],
+        )
+        file = directory / f"{first}-vs-{second}.json"
+        write_json(file, results)
+        files.append(file)
+    return files
 
 
 def write_json(file: Path, results: SavedResults | SavedComparisons) -> None:
@@ -146,33 +140,13 @@ def write_json(file: Path, results: SavedResults | SavedComparisons) -> None:
     file.write_text(text + "\n", encoding="utf-8")
 
 
-def pair_result(verdicts: list[Verdict], first: str, second: str) -> PairResult:
-    return PairResult(
-        first=first,
-        second=second,
-        clear_winner=clear_winner(verdicts),
-        tallies={label: tally(group) for label, group in by_category(verdicts).items()},
-    )
-
-
-def compared_query(verdicts: list[Verdict]) -> ComparedQuery:
-    """Bring together the verdicts of one query, whose searches are each in several pairs."""
-    top: dict[str, list[FilmTitle]] = {}
-    for verdict in verdicts:
-        top |= verdict.comparison.top
+def compared_query(verdict: Verdict) -> ComparedQuery:
     return ComparedQuery(
-        category=verdicts[0].category,
-        query=verdicts[0].comparison.query,
-        top=top,
-        verdicts=[
-            QueryVerdict(
-                first=verdict.comparison.first,
-                second=verdict.comparison.second,
-                better=verdict.better,
-                rounds=verdict.rounds,
-            )
-            for verdict in verdicts
-        ],
+        category=verdict.category,
+        query=verdict.comparison.query,
+        better=verdict.better,
+        rounds=verdict.rounds,
+        top=verdict.comparison.top,
     )
 
 

@@ -26,7 +26,7 @@ T4 are done. Hybrid search is the default; T5 waits for chunking, T7 of spec 000
 - `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
   a query or change its expected films.
   `evaluate --save` rewrites `evaluation/find-expected-films/results/`, one file per kind of search, and
-  `evaluation/judge-found-films/results.json`. Each step that changes the search
+  `evaluation/judge-found-films/results/`, one file per pair of searches. Each step that changes the search
   saves again and lists a new file in `evaluation/README.md`.
 - `docker compose run --rm app filmseek judge-found-films prepare` and `record` are steps of the judging, which
   `evaluation/README.md` describes. Only `record` writes `judge-answers.yaml`; never edit it by hand.
