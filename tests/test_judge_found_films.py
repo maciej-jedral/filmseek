@@ -5,8 +5,8 @@ import pytest
 
 from filmseek.cli import print_verdicts
 from filmseek.evaluate import EXPECTED_FILMS_QUERIES_FILE, FilmTitle, read_queries
-from filmseek.pick_better_results import (
-    BETTER_RESULTS_QUERIES_FILE,
+from filmseek.judge_found_films import (
+    FOUND_FILMS_QUERIES_FILE,
     Comparison,
     Judgement,
     RoundAnswer,
@@ -24,7 +24,7 @@ from filmseek.pick_better_results import (
 
 
 def test_there_are_ten_different_queries_of_each_kind() -> None:
-    queries = read_comparison_queries(BETTER_RESULTS_QUERIES_FILE)
+    queries = read_comparison_queries(FOUND_FILMS_QUERIES_FILE)
 
     assert list(queries) == ["plot", "exact", "theme"]
     assert all(len(group) == 10 for group in queries.values())
@@ -32,7 +32,7 @@ def test_there_are_ten_different_queries_of_each_kind() -> None:
 
 
 def test_plot_and_exact_queries_name_the_film_they_were_written_from() -> None:
-    queries = read_comparison_queries(BETTER_RESULTS_QUERIES_FILE)
+    queries = read_comparison_queries(FOUND_FILMS_QUERIES_FILE)
 
     sources = [test.written_from for test in queries["plot"] + queries["exact"]]
     assert None not in sources
@@ -41,7 +41,7 @@ def test_plot_and_exact_queries_name_the_film_they_were_written_from() -> None:
 
 
 def test_the_queries_do_not_overlap_with_those_that_have_expected_films() -> None:
-    queries = read_comparison_queries(BETTER_RESULTS_QUERIES_FILE)
+    queries = read_comparison_queries(FOUND_FILMS_QUERIES_FILE)
     old_tests = [
         test for group in read_queries(EXPECTED_FILMS_QUERIES_FILE).values() for test in group
     ]

@@ -146,7 +146,7 @@ pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and 
 **Choosing defaults.** Fixed before measuring, so that noise does not decide:
 
 - `mode` is keyword in T3 and semantic in T4. From T5 it is keyword, which had the highest recall@10. After T6
-  the owner picked hybrid from both search tests, as [spec 0002](0002-pick-better-results.md) describes, and may choose
+  the owner picked hybrid from both search tests, as [spec 0002](0002-judge-found-films.md) describes, and may choose
   again after T7.
 - Chunking becomes the default only if it raises semantic recall@10 by at least 0.05.
 - The index is kept only if it cuts the median total time by at least 20% and returns at least 95% of exact

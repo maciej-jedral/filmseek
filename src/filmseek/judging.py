@@ -1,4 +1,4 @@
-"""Exchanges files with the judges of the pick-better-results test.
+"""Exchanges files with the judges of the judge-found-films test.
 
 `prepare` writes a packet for each comparison, and `record` reads what the judges answered. The
 judges are LLMs in a Claude Code session: evaluation/README.md has the steps.
@@ -17,7 +17,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, field_validator
 
 from filmseek.films import Film, find_films
-from filmseek.pick_better_results import (
+from filmseek.judge_found_films import (
     TIE,
     Comparison,
     Judgement,
@@ -27,8 +27,8 @@ from filmseek.pick_better_results import (
 
 ROUNDS = (1, 2)
 JUDGE_ANSWERS_HEADER = """\
-# What the judges of the pick-better-results test answered, after "A" and "B" were replaced by the
-# searches they stood for. Written by `filmseek pick-better-results record`: do not edit it.
+# What the judges of the judge-found-films test answered, after "A" and "B" were replaced by the
+# searches they stood for. Written by `filmseek judge-found-films record`: do not edit it.
 """
 
 
@@ -76,7 +76,7 @@ def prepare(
     if not discard and answer_files(directory) and not recorded_marker(directory).exists():
         raise JudgingError(
             f"{directory}/ holds answers that are not recorded. Record them with "
-            "`filmseek pick-better-results record`, or drop them with `prepare --discard`"
+            "`filmseek judge-found-films record`, or drop them with `prepare --discard`"
         )
 
     films = find_films(
@@ -141,7 +141,7 @@ def record(directory: Path, file: Path, judge: str, judged_on: date) -> int:
     Every prepared packet needs one good answer in both rounds; otherwise nothing is written.
     """
     if not pairs_file(directory).exists():
-        raise JudgingError("There are no packets; run `filmseek pick-better-results prepare`")
+        raise JudgingError("There are no packets; run `filmseek judge-found-films prepare`")
     adapter = TypeAdapter(list[PreparedPacket])
     packets = adapter.validate_json(pairs_file(directory).read_text(encoding="utf-8"))
 

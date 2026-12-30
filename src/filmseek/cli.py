@@ -24,11 +24,8 @@ from filmseek.evaluate import (
     summarise,
 )
 from filmseek.films import count_films
-from filmseek.judging import JudgingError, prepare, record
-from filmseek.load import MINIMUM_WORDS, load
-from filmseek.migrate import migrate
-from filmseek.pick_better_results import (
-    BETTER_RESULTS_QUERIES_FILE,
+from filmseek.judge_found_films import (
+    FOUND_FILMS_QUERIES_FILE,
     JUDGE_ANSWERS_FILE,
     PAIRS,
     Verdict,
@@ -42,8 +39,11 @@ from filmseek.pick_better_results import (
     still_to_judge,
     tally,
 )
+from filmseek.judging import JudgingError, prepare, record
+from filmseek.load import MINIMUM_WORDS, load
+from filmseek.migrate import migrate
 from filmseek.results import (
-    BETTER_RESULTS_FILE,
+    FOUND_FILMS_RESULTS_FILE,
     RESULTS_DIRECTORY,
     save_comparisons,
     save_results,
@@ -64,9 +64,9 @@ def main() -> None:
     evaluate_parser.add_argument(
         "--save",
         action="store_true",
-        help=f"also write the results to {RESULTS_DIRECTORY}/ and {BETTER_RESULTS_FILE}",
+        help=f"also write the results to {RESULTS_DIRECTORY}/ and {FOUND_FILMS_RESULTS_FILE}",
     )
-    add_pick_better_results(commands.add_parser("pick-better-results", help="have results judged"))
+    add_judge_found_films(commands.add_parser("judge-found-films", help="have results judged"))
     arguments = parser.parse_args()
 
     match arguments.command:
@@ -78,15 +78,15 @@ def main() -> None:
             run_embed()
         case "evaluate":
             run_evaluate(arguments.save)
-        case "pick-better-results" if arguments.step == "prepare":
+        case "judge-found-films" if arguments.step == "prepare":
             run_prepare(arguments.queries, arguments.discard)
-        case "pick-better-results":
+        case "judge-found-films":
             run_record(arguments.judge)
         case _:
             parser.error(f"unknown command: {arguments.command}")
 
 
-def add_pick_better_results(parser: argparse.ArgumentParser) -> None:
+def add_judge_found_films(parser: argparse.ArgumentParser) -> None:
     steps = parser.add_subparsers(dest="step", required=True)
     prepare_parser = steps.add_parser(
         "prepare", help="write a packet for the judges for every comparison without a valid verdict"
@@ -179,21 +179,21 @@ def run_evaluate(save: bool) -> None:
     if save:
         now = datetime.now(UTC)
         files = save_results(RESULTS_DIRECTORY, now, films, embedder.model, outcomes)
-        save_comparisons(BETTER_RESULTS_FILE, now, films, embedder.model, verdicts)
-        files.append(BETTER_RESULTS_FILE)
+        save_comparisons(FOUND_FILMS_RESULTS_FILE, now, films, embedder.model, verdicts)
+        files.append(FOUND_FILMS_RESULTS_FILE)
         print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
 
 
 def judged_comparisons(connection: psycopg.Connection, embedder: Embedder) -> list[Verdict]:
     """Compare the searches as they are now, with the verdicts that are still valid."""
-    queries = read_comparison_queries(BETTER_RESULTS_QUERIES_FILE)
+    queries = read_comparison_queries(FOUND_FILMS_QUERIES_FILE)
     comparisons = compare_searches(connection, embedder, queries)
     return decide(comparisons, read_judgements(JUDGE_ANSWERS_FILE))
 
 
 def packets_directory() -> Path:
     # In the data directory, which Git ignores, because the packets contain plots.
-    return get_settings().data_directory / "pick-better-results"
+    return get_settings().data_directory / "judge-found-films"
 
 
 def run_prepare(queries: int | None, discard: bool) -> None:
@@ -239,7 +239,7 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
 
 
 def print_verdicts(verdicts: list[Verdict]) -> None:
-    print("\nPick better results: a search wins a query when the judges prefer it in both rounds")
+    print("\nJudge found films: a search wins a query when the judges prefer it in both rounds")
     for first, second in PAIRS:
         pair = of_pair(verdicts, first, second)
         winner = clear_winner(pair)
