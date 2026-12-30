@@ -9,9 +9,9 @@ There are two tests. Each has its own folder and its own 30 queries:
 | Test | What happens | What the LLM does |
 |---|---|---|
 | [`find-expected-films/`](find-expected-films) | Each search runs alone. We count how many films from a fixed list it found. | Made the list, before the test |
-| [`pick-better-results/`](pick-better-results) (not built yet, only its queries exist) | Two searches run the same query. The better list of results wins. | Picks the winner, during the test |
+| [`pick-better-results/`](pick-better-results) (built, but nothing is judged yet) | Two searches run the same query. The better list of results wins. | Picks the winner, during the test |
 
-In both folders, `queries.yaml` is what goes in, and `results` is what comes out.
+In both folders, `queries.yaml` is what goes in, and `results` (a folder or a file) is what comes out.
 
 # Test 1: find expected films
 
@@ -86,9 +86,15 @@ times differ.
 
 # Test 2: pick better results
 
-This test is not built yet. It will show an LLM the results of two searches and ask which are better. Its 30 queries,
-in [`queries.yaml`](pick-better-results/queries.yaml), are different from those of the first test, and again there are
-ten of each kind:
+Two searches answer the same query, and an LLM reads both top tens and says which list is better. Every pair of
+searches is compared this way: keyword against semantic, keyword against hybrid, and semantic against hybrid.
+
+This test is built, but no results have been judged yet.
+
+## The queries
+
+The 30 queries, in [`queries.yaml`](pick-better-results/queries.yaml), are different from those of the first test, and
+again there are ten of each kind:
 
 - **Plot and exact queries were written from films drawn at random**, so that they are not all famous. Claude
   read the first 50 films of a random order, most of them only in part, and chose 20 with a distinct story or a
@@ -99,6 +105,54 @@ ten of each kind:
 
 To repeat the draw, sort the films by `md5(id || '-side-by-side')`, without the expected films of the first
 test and these three, which were on its list at the time: 1099277, 4667507 and 13413539.
+
+## The judging
+
+- **The judge does not know which search made which list.** It sees only "A" and "B", with the plots of all the films,
+  and follows [`judge-instructions.md`](pick-better-results/judge-instructions.md).
+- **Every comparison is judged twice, by different judges**, the second time with A and B swapped, because an LLM may
+  favour the list it reads first. A search wins only if both rounds prefer it. Anything else is a tie.
+- **Two identical lists are a tie** without a judge.
+- **A verdict counts only while both searches still return the same ten films in the same order.** After that, the
+  comparison is "not judged" until somebody judges it again.
+
+`filmseek evaluate` counts the wins and ties of each pair. It names a better search only when every comparison is judged
+and the difference is unlikely to be luck (a sign test with p < 0.05). With 30 queries and no ties, that takes a
+score of about 21 to 9. Otherwise it says "no clear winner".
+
+| File in [`pick-better-results/`](pick-better-results) | What it holds |
+|---|---|
+| `judge-answers.yaml` (after the first judging) | what the judges answered in both rounds, with their reasons |
+| `results.json` (after the next `evaluate --save`) | the counts, and for every query the top tens and the verdicts |
+
+## Running the judging
+
+The judges are subagents in a Claude Code session, so there is no command that does it all. These are the steps for the
+agent that runs the session:
+
+1. Run `docker compose run --rm app filmseek pick-better-results prepare --queries 6`. It writes packets to
+   `data/pick-better-results/round-1/` and `round-2/`, only for comparisons that have no valid verdict.
+2. Start fresh subagents, all with the same model, for about 10 packets each. Give each one only the path of
+   `judge-instructions.md`, the paths of its packets, and the path of the YAML file to write its answers to, in the
+   folder of its packets, such as `round-1/answers-1.yaml`. Give it packets from one round only: a packet has the same
+   number in both rounds, so nobody then judges a comparison twice.
+3. Do not mention `pairs.json`, which says which search made which list, or what you expect.
+4. Run `docker compose run --rm app filmseek pick-better-results record --judge MODEL`, with the id of the model that
+   judged. If an answer is missing, unknown, repeated or malformed, it says where and records nothing. Let a
+   subagent correct its own file; never write a verdict yourself.
+5. After the first batch, tell the owner how much of the Claude plan it used, and wait for their yes. Then repeat from
+   step 1 for the rest, in batches of a size that they agree to.
+6. Run `docker compose run --rm app filmseek evaluate --save`.
+
+`prepare` empties the folder first. It refuses while the folder holds answers that are not recorded, unless you add
+`--discard`.
+
+## How far to trust it
+
+- **It says only which list is better.** Both lists can be bad, and the judge cannot see a good film that both searches
+  missed.
+- **The judge is an LLM**, and no person has checked its verdicts. Judging again could give other ones.
+- **"No clear winner" does not mean "equally good".** Thirty queries cannot show a small difference.
 
 # Further reading
 

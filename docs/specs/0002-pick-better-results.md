@@ -147,7 +147,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
       0001, `evaluation/README.md` and the comment in `api.py`, and add saving the results to T6-T8 of spec 0001
       (R1, R2). **Before T6 of spec 0001.**
 - [x] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
-- [ ] T3. `pick-better-results prepare` and `record`, the verdicts in `evaluate` and in `evaluation/pick-better-results/results.json`, and the judge's
+- [x] T3. `pick-better-results prepare` and `record`, the verdicts in `evaluate` and in `evaluation/pick-better-results/results.json`, and the judge's
       instructions (R4-R8).
 - [ ] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
 - [ ] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).

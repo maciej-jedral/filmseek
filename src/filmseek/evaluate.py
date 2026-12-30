@@ -3,6 +3,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean, median
+from typing import Protocol
 
 import psycopg
 import yaml
@@ -184,13 +185,19 @@ def evaluate(
     return outcomes
 
 
-def by_category(outcomes: list[Outcome]) -> dict[str, list[Outcome]]:
-    """Group the outcomes: first all of them as "overall", then those of each category."""
+class HasCategory(Protocol):
+    """Anything with a category: a class need not name this one to fit, unlike a PHP interface."""
+
+    @property
+    def category(self) -> str: ...
+
+
+def by_category[T: HasCategory](items: list[T]) -> dict[str, list[T]]:
+    """Group the items: first all of them as "overall", then those of each category."""
     # dict.fromkeys removes duplicates and, unlike a set, keeps the order.
-    categories = dict.fromkeys(outcome.category for outcome in outcomes)
-    return {"overall": outcomes} | {
-        category: [outcome for outcome in outcomes if outcome.category == category]
-        for category in categories
+    categories = dict.fromkeys(item.category for item in items)
+    return {"overall": items} | {
+        category: [item for item in items if item.category == category] for category in categories
     }
 
 
