@@ -94,7 +94,8 @@ Films that fit count, and count more near the top. The answer is `A`, `B` or `ti
 names films, not "A" or "B", so that it still makes sense after the sides are resolved. Answers are YAML files
 beside the packets.
 
-The first run reads up to roughly 1.5 million tokens of the owner's Claude plan. It therefore starts with `prepare
+The first run was expected to read roughly 1.5 million tokens of the owner's Claude plan, and took about 2.5 million. It
+therefore starts with `prepare
 --queries 6`, which is judged and recorded, and the agent reports the usage before continuing. Later batches work
 the same way, so an interrupted run loses at most one batch.
 
@@ -149,5 +150,5 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
 - [x] T3. `pick-better-results prepare` and `record`, the verdicts in `evaluate` and in `evaluation/pick-better-results/results.json`, and the judge's
       instructions (R4-R8).
-- [ ] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
+- [x] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
 - [ ] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).

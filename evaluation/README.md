@@ -9,7 +9,7 @@ There are two tests. Each has its own folder and its own 30 queries:
 | Test | What happens | What the LLM does |
 |---|---|---|
 | [`find-expected-films/`](find-expected-films) | Each search runs alone. We count how many films from a fixed list it found. | Made the list, before the test |
-| [`pick-better-results/`](pick-better-results) (built, but nothing is judged yet) | Two searches run the same query. The better list of results wins. | Picks the winner, during the test |
+| [`pick-better-results/`](pick-better-results) | Two searches run the same query. The better list of results wins. | Picks the winner, during the test |
 
 In both folders, `queries.yaml` is what goes in, and `results` (a folder or a file) is what comes out.
 
@@ -55,8 +55,7 @@ the list, and would then score too low.
 Precision is low for every search, because most queries have only a few expected films: a query with one cannot score
 above 0.1. Use it only to compare searches.
 
-Keyword search is the default for now. It was chosen before hybrid search existed, because it then had the highest
-recall@10; hybrid search now scores higher. The project's owner will choose again once the second test has run.
+The [README](../README.md#which-search-is-best) shows the latest scores.
 
 ## The saved results
 
@@ -89,7 +88,23 @@ times differ.
 Two searches answer the same query, and an LLM reads both top tens and says which list is better. Every pair of
 searches is compared this way: keyword against semantic, keyword against hybrid, and semantic against hybrid.
 
-This test is built, but no results have been judged yet.
+## The results
+
+| Pair | First wins | Second wins | Ties | Result |
+|---|---|---|---|---|
+| keyword against semantic | 4 | 14 | 12 | semantic is better |
+| keyword against hybrid | 4 | 16 | 10 | hybrid is better |
+| semantic against hybrid | 8 | 7 | 15 | no clear winner |
+
+- **Themes decide it.** Keyword search won none of the ten theme queries, against either of the others. On exact names,
+  every pair came out even.
+- **Most plot descriptions are ties.** The first test shows the same weakness: no search found any expected film for its
+  plot descriptions.
+- **The judging is steady.** Both rounds gave the same answer in 88 of 90 comparisons.
+
+**The default is hybrid search.** The project's owner chose it after seeing both tests: it beats keyword search in both,
+and it finds more expected films than semantic search. The tests disagree about semantic search: it finds fewer
+expected films than keyword search, but the judge prefers its results.
 
 ## The queries
 
@@ -122,8 +137,10 @@ score of about 21 to 9. Otherwise it says "no clear winner".
 
 | File in [`pick-better-results/`](pick-better-results) | What it holds |
 |---|---|
-| `judge-answers.yaml` (after the first judging) | what the judges answered in both rounds, with their reasons |
-| `results.json` (after the next `evaluate --save`) | the counts, and for every query the top tens and the verdicts |
+| [`judge-answers.yaml`](pick-better-results/judge-answers.yaml) | what the judges answered in both rounds, with their reasons |
+| [`results.json`](pick-better-results/results.json) | the counts, and for every query the top tens and the verdicts |
+
+Claude Opus 5.6 judged all the comparisons. The 180 packets took 20 judges and about 2.5 million tokens.
 
 ## Running the judging
 
