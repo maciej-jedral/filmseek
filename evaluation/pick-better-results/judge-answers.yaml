@@ -1,0 +1,232 @@
+# What the judges of the pick-better-results test answered, after "A" and "B" were replaced by the
+# searches they stood for. Written by `filmseek pick-better-results record`: do not edit it.
+- query: Knights who say Ni
+  top:
+    keyword: [19528112, 16143348, 29083380, 4039693, 23094610, 12092931, 2540713, 21702693, 4702014, 16071798]
+    hybrid: [16143348, 4702014, 22087976, 23094610, 17382714, 6787518, 13138495, 29083380, 236497, 65669]
+  rounds:
+  - {answer: tie, reason: 'The query quotes one comedy about King Arthur''s knights that neither list
+      has, and films such as Gawain and the Green Knight or Say It with Sables only share words with it.'}
+  - {answer: tie, reason: 'The query quotes one particular comedy about King Arthur''s knights, and neither
+      list has it, only other films with knights or the word "say".'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: Knights who say Ni
+  top:
+    semantic: [22087976, 65669, 30084641, 25725626, 701781, 19664197, 17382714, 26814429, 26609228, 4702014]
+    hybrid: [16143348, 4702014, 22087976, 23094610, 17382714, 6787518, 13138495, 29083380, 236497, 65669]
+  rounds:
+  - {answer: tie, reason: 'The query quotes one particular film that neither list has, and other knight
+      films such as Knighty Knight Bugs or A Knight for a Day do not contain the knights who say Ni.'}
+  - {answer: hybrid, reason: 'Neither list has the film with the knights who say Ni, but one is almost
+      entirely about knights, many of them Arthurian or comic like Knighty Knight Bugs and A Knight in
+      Camelot, while the other is half filled with unrelated films such as Pony Soldier and Michael Collins.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: Knights who say Ni
+  top:
+    keyword: [19528112, 16143348, 29083380, 4039693, 23094610, 12092931, 2540713, 21702693, 4702014, 16071798]
+    semantic: [22087976, 65669, 30084641, 25725626, 701781, 19664197, 17382714, 26814429, 26609228, 4702014]
+  rounds:
+  - {answer: tie, reason: 'The query quotes one particular comedy about King Arthur''s knights that neither
+      list has, and other knight films such as Gawain and the Green Knight or A Knight''s Tale do not
+      contain the knights who say Ni.'}
+  - {answer: tie, reason: 'Neither list has the comedy with the knights who say Ni, and each offers only
+      about four other films about knights, such as A Knight''s Tale on one side and Gawain and the Green
+      Knight on the other.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: Valletta
+  top:
+    keyword: [958387, 27365295, 6231202, 7917619]
+    hybrid: [6231202, 958387, 9463843, 27365295, 21699468, 7917619, 34536204, 16994806, 28960054, 2140657]
+  rounds:
+  - {answer: keyword, reason: 'Both lists have the four films with scenes in Valletta, but one has them
+      in the first four places, while the other puts the unrelated La Vallée and Ragazzi fuori above Hell
+      Boats and The Mackintosh Man.'}
+  - {answer: keyword, reason: 'Both lists have the same four films with scenes in Valletta, but one puts
+      Final Justice, Hell Boats, Malta Story and The Mackintosh Man in the first four places, while the
+      other mixes in unrelated films such as La Vallée and Ragazzi fuori.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: Valletta
+  top:
+    semantic: [6231202, 9463843, 21699468, 34536204, 16994806, 28960054, 2140657, 30296647, 35005629,
+      4593958]
+    hybrid: [6231202, 958387, 9463843, 27365295, 21699468, 7917619, 34536204, 16994806, 28960054, 2140657]
+  rounds:
+  - {answer: hybrid, reason: 'Malta Story, Final Justice, Hell Boats and The Mackintosh Man all have scenes
+      in Valletta, while the other list has only Malta Story.'}
+  - {answer: hybrid, reason: 'Final Justice, Hell Boats and The Mackintosh Man are all partly set in Valletta
+      and come in addition to Malta Story, which is the only film set there in the other list.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: Valletta
+  top:
+    keyword: [958387, 27365295, 6231202, 7917619]
+    semantic: [6231202, 9463843, 21699468, 34536204, 16994806, 28960054, 2140657, 30296647, 35005629,
+      4593958]
+  rounds:
+  - {answer: keyword, reason: 'Final Justice, Hell Boats, Malta Story and The Mackintosh Man all have
+      scenes in Valletta, while the other list has only Malta Story and then films that have nothing to
+      do with the city.'}
+  - {answer: keyword, reason: 'Final Justice, Hell Boats, Malta Story and The Mackintosh Man all have
+      scenes in Valletta, while the other list has only Malta Story and then films that have nothing to
+      do with the city.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
+    mankind
+  top:
+    keyword: [5495081, 3718428, 4131838, 24652213, 10990102, 1801472, 8945770, 12528729, 2010173, 14007128]
+    hybrid: [18586060, 15018795, 24652213, 5495081, 28645500, 3718428, 28947608, 3937957, 4131838, 10990102]
+  rounds:
+  - {answer: hybrid, reason: 'Neither list has the film described, but Where Have All The People Gone?
+      in second place is at least about a few survivors after mankind dies, while the other list is mostly
+      word matches such as The Left Handed Gun.'}
+  - {answer: hybrid, reason: 'Neither list has the film described, but Where Have All The People Gone?,
+      about the few survivors after nearly everyone dies, is a near match in second place, while the other
+      list mostly matches words such as "hand" and "left".'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
+    mankind
+  top:
+    semantic: [18586060, 28947608, 3937957, 15018795, 35557785, 4733466, 33390824, 30080805, 26736480,
+      34953031]
+    hybrid: [18586060, 15018795, 24652213, 5495081, 28645500, 3718428, 28947608, 3937957, 4131838, 10990102]
+  rounds:
+  - {answer: tie, reason: 'Neither list has the film about a germ and survivors in Antarctica, and both
+      offer only the same loose matches, such as Where Have All The People Gone? and Ice People.'}
+  - {answer: tie, reason: 'Neither list has the film about a germ and survivors in Antarctica, and both
+      offer the same nearest match, Where Have All The People Gone?, near the top.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
+    mankind
+  top:
+    keyword: [5495081, 3718428, 4131838, 24652213, 10990102, 1801472, 8945770, 12528729, 2010173, 14007128]
+    semantic: [18586060, 28947608, 3937957, 15018795, 35557785, 4733466, 33390824, 30080805, 26736480,
+      34953031]
+  rounds:
+  - {answer: semantic, reason: 'Neither list has the film described, but Where Have All The People Gone?
+      is at least about a few survivors after nearly everyone on Earth has died, while films such as The
+      Crawling Hand and The Left Handed Gun have no link to the query.'}
+  - {answer: semantic, reason: 'Neither list has the film described, but Where Have All The People Gone?
+      is about the few survivors after mankind dies and several others are set in Antarctica, while films
+      such as The Crawling Hand and The Left Handed Gun only share words with the query.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: childhood friends who have grown apart and no longer know what to say to each other
+  top:
+    keyword: [32955671, 23123057, 19238378, 5090583, 1305939, 32026934, 23019704, 2994941, 32535109, 5158792]
+    hybrid: [29829393, 32955671, 23123057, 37501922, 5521767, 19238378, 5090583, 37492363, 9901123, 544413]
+  rounds:
+  - {answer: hybrid, reason: 'Ten Year in first place, My Friend Pinto in second, and Cherries and Clover
+      and Dear Friends lower down are all about old friends who were separated, while the other list has
+      only My Friend Pinto and, in eighth place, Friend.'}
+  - {answer: hybrid, reason: 'Ten Year, about school friends reuniting after years apart, comes first
+      and is joined by My Friend Pinto, Cherries and Clover and Dear Friends, while the other list has
+      only My Friend Pinto and Friend among many films that do not fit.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: childhood friends who have grown apart and no longer know what to say to each other
+  top:
+    semantic: [29829393, 37501922, 5521767, 37492363, 544413, 29324670, 217825, 27869109, 20003779, 25896358]
+    hybrid: [29829393, 32955671, 23123057, 37501922, 5521767, 19238378, 5090583, 37492363, 9901123, 544413]
+  rounds:
+  - {answer: tie, reason: 'Both start with Ten Year and have Cherries and Clover, and My Friend Pinto
+      and Dear Friends on one side help about as much as Reunited and Silvester Home Run on the other.'}
+  - {answer: tie, reason: 'Both start with Ten Year and include Cherries and Clover, and My Friend Pinto
+      and Dear Friends on one side help about as much as Reunited and Silvester Home Run, about people
+      who cannot talk to each other, on the other.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: childhood friends who have grown apart and no longer know what to say to each other
+  top:
+    keyword: [32955671, 23123057, 19238378, 5090583, 1305939, 32026934, 23019704, 2994941, 32535109, 5158792]
+    semantic: [29829393, 37501922, 5521767, 37492363, 544413, 29324670, 217825, 27869109, 20003779, 25896358]
+  rounds:
+  - {answer: semantic, reason: 'Ten Year, Reunited and Cherries and Clover are about old friends meeting
+      again after years apart, with Ten Year in first place, while the other list has only My Friend Pinto
+      and, in eighth place, Friend.'}
+  - {answer: semantic, reason: 'Ten Year, Cherries and Clover and Reunited are about old friends meeting
+      again after years apart and Silvester Home Run is about people who cannot talk to each other, while
+      the other list has only My Friend Pinto and, in eighth place, Friend.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
+    his life policy
+  top:
+    keyword: [9234454, 30766597, 23172276, 2469205, 60164, 28462988, 23726874, 25292924, 32252, 9478609]
+    hybrid: [26499171, 2636543, 20259032, 5330839, 9234454, 17456456, 12200509, 30766597, 20125873, 23172276]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film about children who hide a father believed drowned to
+      collect his life insurance, and It''s a Wonderful Life only mentions a life insurance policy in
+      passing.'}
+  - {answer: tie, reason: 'Neither list has a film about children who hide a father believed drowned for
+      his life insurance, and It''s a Wonderful Life only mentions a life policy in passing.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
+    his life policy
+  top:
+    semantic: [5330839, 12200509, 20125873, 4362616, 12294476, 17674906, 26735500, 910742, 35645737, 9083492]
+    hybrid: [26499171, 2636543, 20259032, 5330839, 9234454, 17456456, 12200509, 30766597, 20125873, 23172276]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film about children who hide a father believed drowned to
+      collect his life insurance, and films such as Dad, Parents and Abouna only share the family theme.'}
+  - {answer: tie, reason: 'Neither list has a film about children who hide a father believed drowned for
+      his life insurance, and films such as Parents, Abouna and Dad only share the family theme.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
+    his life policy
+  top:
+    keyword: [9234454, 30766597, 23172276, 2469205, 60164, 28462988, 23726874, 25292924, 32252, 9478609]
+    semantic: [5330839, 12200509, 20125873, 4362616, 12294476, 17674906, 26735500, 910742, 35645737, 9083492]
+  rounds:
+  - {answer: tie, reason: Neither list has a film about children who hide a father believed drowned to
+      collect his life insurance.}
+  - {answer: tie, reason: Neither list has a film about children who hide a father believed drowned to
+      collect his life insurance.}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: the quiet grief of parents after the death of their child
+  top:
+    keyword: [2728573, 30957114, 20520879, 3732862, 2350630, 32603943, 33365554, 15370691, 3341217, 26038444]
+    hybrid: [2728573, 24396026, 3611352, 19024526, 23069508, 10050056, 20259032, 142482, 30957114, 20520879]
+  rounds:
+  - {answer: hybrid, reason: 'Antichrist in fourth place is about a couple grieving for their dead son
+      and Cries and Whispers has a mother who lost her daughter, while the other list has no film about
+      parents mourning a child.'}
+  - {answer: hybrid, reason: 'Antichrist is about a couple grieving for their dead son and Cries and Whispers
+      has a mother who lost her daughter, while the other list has no film about parents mourning a child.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: the quiet grief of parents after the death of their child
+  top:
+    semantic: [20259032, 142482, 23901929, 19992131, 24396026, 14836345, 4127710, 7093096, 23938010, 19905844]
+    hybrid: [2728573, 24396026, 3611352, 19024526, 23069508, 10050056, 20259032, 142482, 30957114, 20520879]
+  rounds:
+  - {answer: semantic, reason: 'The Mothering Heart and Left Luggage both show parents mourning a dead
+      child, while the other list has only Antichrist on this theme, and its grief turns into violent
+      horror and is not quiet.'}
+  - {answer: semantic, reason: 'The Mothering Heart and Left Luggage both show parents mourning a dead
+      child and Cries and Whispers, with its bereaved maid, is near the top, while the other list''s one
+      close film, Antichrist, turns that grief into violent horror.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'
+- query: the quiet grief of parents after the death of their child
+  top:
+    keyword: [2728573, 30957114, 20520879, 3732862, 2350630, 32603943, 33365554, 15370691, 3341217, 26038444]
+    semantic: [20259032, 142482, 23901929, 19992131, 24396026, 14836345, 4127710, 7093096, 23938010, 19905844]
+  rounds:
+  - {answer: semantic, reason: 'The Mothering Heart and Left Luggage show parents mourning a dead child
+      and Cries and Whispers has a maid who lost her daughter, while the other list has no film about
+      parents who lose a child and grieve.'}
+  - {answer: semantic, reason: 'The Mothering Heart and Left Luggage both show parents mourning a dead
+      child and Cries and Whispers has a maid who lost her daughter, while the other list has no film
+      about parents who lose a child in this way.'}
+  judge: claude-opus-5-6
+  judged_on: '2026-12-30'

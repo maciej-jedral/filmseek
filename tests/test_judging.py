@@ -120,6 +120,9 @@ def test_answers_are_recorded_under_the_name_of_the_search(
 
     assert record(packets, file, "a-model", TODAY) == 7
 
+    # Every entry has its own date, not a YAML reference to the first one.
+    assert file.read_text(encoding="utf-8").count("2026-12-30") == 7
+
     judgements = read_judgements(file)
     assert len(judgements) == 7
     for judgement in judgements:

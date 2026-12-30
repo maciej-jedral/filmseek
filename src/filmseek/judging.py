@@ -217,7 +217,9 @@ def resolve(answer: JudgeAnswer, sides: tuple[str, str]) -> RoundAnswer:
 
 def write_judgements(file: Path, judgements: list[Judgement]) -> None:
     # Sorted, so that a new batch does not move the older entries around in the Git diff.
-    entries = [entry.model_dump() for entry in sorted(judgements, key=lambda entry: entry.key)]
+    # mode="json" makes the dates text. YAML would replace a repeated date object by a reference.
+    ordered = sorted(judgements, key=lambda entry: entry.key)
+    entries = [entry.model_dump(mode="json") for entry in ordered]
     # default_flow_style=None writes the innermost lists on one line: [1, 2, 3].
     text = yaml.safe_dump(
         entries, allow_unicode=True, default_flow_style=None, sort_keys=False, width=100
