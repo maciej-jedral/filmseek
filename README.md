@@ -3,7 +3,7 @@
 Search films by meaning: describe a plot in your own words and find the film. A learning and portfolio
 project in Python, comparing keyword, semantic and hybrid search over about 42,000 film plots.
 
-Status: in progress. Keyword and semantic search work; hybrid search is not built yet. The first version is described in
+Status: in progress. Keyword, semantic and hybrid search work. The first version is described in
 [spec 0001](docs/specs/0001-film-search.md), whose task list shows what is done.
 
 ## Running it
@@ -31,7 +31,8 @@ docker compose run --rm app filmseek embed
 ```
 
 Now search by meaning: <http://localhost:8100/search?q=toys+come+alive+when+their+owner+leaves+the+room&mode=semantic>.
-Without `mode`, the search is by keyword, which works without embeddings.
+`mode=hybrid` merges the results by keyword and by meaning. Without `mode`, the search is by keyword, which works
+without embeddings.
 
 To measure how well each kind of search finds the expected films of the 30 queries in
 [`evaluation/expected-films.yaml`](evaluation/expected-films.yaml):

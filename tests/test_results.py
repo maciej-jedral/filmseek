@@ -46,7 +46,7 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
 
     files = save_results(directory, datetime(2026, 12, 30, 12, 0, tzinfo=UTC), 20, "fake", outcomes)
 
-    assert files == [directory / "keyword.json", directory / "semantic.json"]
+    assert files == [directory / f"{name}.json" for name in ["keyword", "semantic", "hybrid"]]
     keyword = json.loads(files[0].read_text(encoding="utf-8"))
     assert keyword["search"] == "keyword"
     assert keyword["saved_at"] == "2026-12-30T12:00:00+00:00"
@@ -107,7 +107,7 @@ def test_the_command_prints_the_report_and_saves_only_when_asked(
     run(monkeypatch, "evaluate", "--save")
     assert "semantic search, 2 queries" in capsys.readouterr().out
     files = sorted((project / "results").iterdir())
-    assert [file.name for file in files] == ["keyword.json", "semantic.json"]
+    assert [file.name for file in files] == ["hybrid.json", "keyword.json", "semantic.json"]
 
 
 def test_saving_again_replaces_the_files(project: Path, monkeypatch: pytest.MonkeyPatch) -> None:

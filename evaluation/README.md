@@ -49,8 +49,9 @@ both lists prefer the same kind of search, the result is easier to trust. When t
 - **What about a new kind of search?** Its films are judged in the same way before it is scored. Otherwise it
   would lose points for good films that nobody has judged yet.
 
-Every judgement is kept in [`judged-films.yaml`](judged-films.yaml). Of the 925 films judged for keyword and semantic search,
-3 fit and 22 partly fit. `filmseek unjudged` lists the films that still need a judgement.
+Every judgement is kept in [`judged-films.yaml`](judged-films.yaml). Of the 978 films judged so far,
+3 fit and 26 partly fit. Hybrid search brought 53 of them: none fits and 4 partly fit. `filmseek unjudged` lists the
+films that still need a judgement.
 
 ## The scores
 
@@ -62,9 +63,9 @@ Every judgement is kept in [`judged-films.yaml`](judged-films.yaml). Of the 925 
 
 Recall and precision are both needed: grading only the returned films would say nothing about the ones that were missed.
 
-Keyword search is the default for now, because it had the highest recall@10 on the extended list. The project's
-owner will choose again once a third test, described in [spec 0002](../docs/specs/0002-side-by-side-test.md), has
-compared the searches side by side.
+Keyword search is the default for now. It was chosen before hybrid search existed, because it then had the highest
+recall@10 on the extended list; hybrid search now scores higher. The project's owner will choose again once a
+third test, described in [spec 0002](../docs/specs/0002-side-by-side-test.md), has compared the searches side by side.
 
 ## The saved results
 
@@ -74,6 +75,7 @@ compared the searches side by side.
 |---|---|
 | [`keyword.json`](results/keyword.json) | keyword search |
 | [`semantic.json`](results/semantic.json) | semantic search on whole plots |
+| [`hybrid.json`](results/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
 
 A file holds the scores and median times, overall and per category, and for every query the top ten, the missed
 films and the films that nobody has judged. Saving again replaces all the files, so their times always come from the
@@ -98,7 +100,9 @@ times differ.
   each idea makes this smaller.
 - **The wider independent lists were made after the first scores were seen**, along with some search results for six queries.
   Films known only from those results are not on the independent list.
-- **Hiding the search is not perfect.** Results that repeat the query's words look like keyword search.
+- **Hiding the search is not perfect.** Results that repeat the query's words look like keyword search. The 53 films
+  judged for hybrid search could only come from it, because those of the other two were judged before. The second
+  judge has not checked these 53.
 
 ## Further reading
 

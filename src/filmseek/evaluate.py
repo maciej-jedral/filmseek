@@ -9,7 +9,7 @@ import yaml
 from pydantic import BaseModel, Field, TypeAdapter
 
 from filmseek.embedder import Embedder
-from filmseek.search import SearchResult, keyword_search, semantic_search
+from filmseek.search import SearchResult, hybrid_search, keyword_search, semantic_search
 
 EXPECTED_FILMS_FILE = Path("evaluation/expected-films.yaml")
 JUDGED_FILMS_FILE = Path("evaluation/judged-films.yaml")
@@ -24,6 +24,7 @@ type Search = Callable[[psycopg.Connection, Embedder, str, int], list[SearchResu
 VARIANTS: dict[str, Search] = {
     "keyword": lambda connection, _embedder, query, limit: keyword_search(connection, query, limit),
     "semantic": semantic_search,
+    "hybrid": hybrid_search,
 }
 
 
