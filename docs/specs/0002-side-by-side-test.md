@@ -146,7 +146,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T1. `evaluate --save`, and the saved results of keyword and semantic search. Change the `mode` rule in spec
       0001, `evaluation/README.md` and the comment in `api.py`, and add saving the results to T6-T8 of spec 0001
       (R1, R2). **Before T6 of spec 0001.**
-- [ ] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
+- [x] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
 - [ ] T3. `side-by-side prepare` and `record`, the verdicts in `evaluate` and in `side-by-side.json`, and the judge's
       instructions (R4-R8).
 - [ ] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).

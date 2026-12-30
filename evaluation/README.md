@@ -82,6 +82,20 @@ films and the films that nobody has judged. Saving again replaces all the files,
 same run; Git keeps the older ones. On the same films, embeddings and code the scores stay the same, and only the
 times differ.
 
+## The queries for the side-by-side test
+
+A third test, which is not built yet, will show an LLM the results of two searches and ask which are better. It has its
+own 30 queries in [`side-by-side-queries.yaml`](side-by-side-queries.yaml), again ten of each kind:
+
+- **Plot and exact queries were written from films drawn at random**, so that they are not all famous. Claude
+  read the first 50 films of a random order, most of them only in part, and chose 20 with a distinct story or a
+  rare name. Films on an extended list were not in the draw. Each query names the film it was written from,
+  but that film is not the only right answer.
+- **Theme queries were not written from any film**, though Claude had just read those 50.
+- **No search had run these queries when they were written**, and their wording never changes.
+
+To repeat the draw, sort the films by `md5(id || '-side-by-side')`, without those on an extended list.
+
 ## How far to trust it
 
 - **No person has checked the judgements.** An LLM made them, and researchers disagree on whether that can
