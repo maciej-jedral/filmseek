@@ -64,8 +64,8 @@ the search.
 **Saved files.** Each is JSON with: the kind of search, date and time, number of films, embedding model; the scores and
 times overall and per category; and for each of the 30 queries the top ten and the missed films. The Git commit
 that changes a file shows which code made it. A comparison result belongs to two searches, so once that test exists,
-`--save` also writes `evaluation/judge-found-films/results.json`: the counts, and for each of its 30 queries the top tens, the verdicts and the
-reasons.
+`--save` also writes one file for each pair, such as `evaluation/judge-found-films/results/keyword-vs-hybrid.json`: the
+counts, and for each of its 30 queries the verdict, the reasons and both top tens.
 
 **Queries.** The agent writes them. For plot and exact queries it starts from films drawn at random from the
 database, so that they are not all famous; it skips a film whose plot is too thin for a query. Theme queries are
@@ -124,7 +124,8 @@ index do not change.
   not one.
 - **The owner decides, not a formula** — two tests can disagree. Writing the reason down keeps the choice honest.
 - **One file per kind of search, not per milestone** — each result is stored once, and a new search is a new file. All
-  files are rewritten together, so that the times come from one run.
+  files are rewritten together, so that the times come from one run. Pairs of searches have a file each as well, which is
+  easier to read, although it stores each top ten twice.
 - **Results in Git** — free, versioned with the code, and readable by the page of spec 0003.
 - **30 new queries, not 100** — cheaper and quicker. Without ties, a clear winner needs about 21 to 9, so a small
   difference ends as "no clear winner". New ones rather than those of the first test, so that the tests cover 60 queries
@@ -148,7 +149,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
       0001, `evaluation/README.md` and the comment in `api.py`, and add saving the results to T6-T8 of spec 0001
       (R1, R2). **Before T6 of spec 0001.**
 - [x] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
-- [x] T3. `judge-found-films prepare` and `record`, the verdicts in `evaluate` and in `evaluation/judge-found-films/results.json`, and the judge's
+- [x] T3. `judge-found-films prepare` and `record`, the verdicts in `evaluate` and in `evaluation/judge-found-films/results/`, and the judge's
       instructions (R4-R8).
 - [x] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
 - [ ] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).

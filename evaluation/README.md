@@ -11,7 +11,7 @@ There are two tests. Each has its own folder and its own 30 queries:
 | [`find-expected-films/`](find-expected-films) | Each search runs alone. We count how many films from a fixed list it found. | Made the list, before the test |
 | [`judge-found-films/`](judge-found-films) | Two searches run the same query. The better list of results wins. | Picks the winner, during the test |
 
-In both folders, `queries.yaml` is what goes in, and `results` (a folder or a file) is what comes out.
+In both folders, `queries.yaml` is what goes in, and `results/` is what comes out.
 
 # Test 1: find expected films
 
@@ -138,7 +138,7 @@ score of about 21 to 9. Otherwise it says "no clear winner".
 | File in [`judge-found-films/`](judge-found-films) | What it holds |
 |---|---|
 | [`judge-answers.yaml`](judge-found-films/judge-answers.yaml) | what the judges answered in both rounds, with their reasons |
-| [`results.json`](judge-found-films/results.json) | the counts, and for every query the top tens and the verdicts |
+| [`results/`](judge-found-films/results) | a file for each pair of searches, such as [`keyword-vs-hybrid.json`](judge-found-films/results/keyword-vs-hybrid.json): the counts, and for every query the verdict, the reasons and both top tens |
 
 Claude Opus 5.6 judged all the comparisons. The 180 packets took 20 judges and about 2.5 million tokens.
 

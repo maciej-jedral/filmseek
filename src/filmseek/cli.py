@@ -43,8 +43,8 @@ from filmseek.judging import JudgingError, prepare, record
 from filmseek.load import MINIMUM_WORDS, load
 from filmseek.migrate import migrate
 from filmseek.results import (
-    FOUND_FILMS_RESULTS_FILE,
-    RESULTS_DIRECTORY,
+    EXPECTED_FILMS_RESULTS,
+    FOUND_FILMS_RESULTS,
     save_comparisons,
     save_results,
 )
@@ -64,7 +64,7 @@ def main() -> None:
     evaluate_parser.add_argument(
         "--save",
         action="store_true",
-        help=f"also write the results to {RESULTS_DIRECTORY}/ and {FOUND_FILMS_RESULTS_FILE}",
+        help=f"also write the results to {EXPECTED_FILMS_RESULTS}/ and {FOUND_FILMS_RESULTS}/",
     )
     add_judge_found_films(commands.add_parser("judge-found-films", help="have results judged"))
     arguments = parser.parse_args()
@@ -178,9 +178,8 @@ def run_evaluate(save: bool) -> None:
     # Only now, so that all the files come from one complete run.
     if save:
         now = datetime.now(UTC)
-        files = save_results(RESULTS_DIRECTORY, now, films, embedder.model, outcomes)
-        save_comparisons(FOUND_FILMS_RESULTS_FILE, now, films, embedder.model, verdicts)
-        files.append(FOUND_FILMS_RESULTS_FILE)
+        files = save_results(EXPECTED_FILMS_RESULTS, now, films, embedder.model, outcomes)
+        files += save_comparisons(FOUND_FILMS_RESULTS, now, films, embedder.model, verdicts)
         print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
 
 

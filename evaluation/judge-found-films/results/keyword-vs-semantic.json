@@ -1,0 +1,3044 @@
+{
+  "first": "keyword",
+  "second": "semantic",
+  "saved_at": "2026-12-30T19:32:06+00:00",
+  "films": 41892,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "clear_winner": "semantic",
+  "tallies": {
+    "overall": {
+      "first_wins": 4,
+      "second_wins": 14,
+      "ties": 12,
+      "not_judged": 0
+    },
+    "plot": {
+      "first_wins": 1,
+      "second_wins": 2,
+      "ties": 7,
+      "not_judged": 0
+    },
+    "exact": {
+      "first_wins": 3,
+      "second_wins": 3,
+      "ties": 4,
+      "not_judged": 0
+    },
+    "theme": {
+      "first_wins": 0,
+      "second_wins": 9,
+      "ties": 1,
+      "not_judged": 0
+    }
+  },
+  "rounds_agree": 29,
+  "judged_in_two_rounds": 30,
+  "queries": [
+    {
+      "category": "plot",
+      "query": "a handful of people on the frozen continent are all that is left after a stolen germ wipes out mankind",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Neither list has the film described, but Where Have All The People Gone? is at least about a few survivors after nearly everyone on Earth has died, while films such as The Crawling Hand and The Left Handed Gun have no link to the query."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Neither list has the film described, but Where Have All The People Gone? is about the few survivors after mankind dies and several others are set in Antarctica, while films such as The Crawling Hand and The Left Handed Gun only share words with the query."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 5495081,
+            "title": "The Crawling Hand (1963)"
+          },
+          {
+            "id": 3718428,
+            "title": "Left Behind: The Movie (2001)"
+          },
+          {
+            "id": 4131838,
+            "title": "The Left Hand of God (1955)"
+          },
+          {
+            "id": 24652213,
+            "title": "The Lost Continent (1968)"
+          },
+          {
+            "id": 10990102,
+            "title": "The Left Handed Gun (1958)"
+          },
+          {
+            "id": 1801472,
+            "title": "The Hand of Fear (1976)"
+          },
+          {
+            "id": 8945770,
+            "title": "The Stolen Jools (1931)"
+          },
+          {
+            "id": 12528729,
+            "title": "Left For Dead (2007)"
+          },
+          {
+            "id": 2010173,
+            "title": "Return to the Batcave: The Misadventures of Adam and Burt (2003)"
+          },
+          {
+            "id": 14007128,
+            "title": "The Frozen North (1922)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 18586060,
+            "title": "Ice People (2008)"
+          },
+          {
+            "id": 28947608,
+            "title": "Hibernatus (1969)"
+          },
+          {
+            "id": 3937957,
+            "title": "The People That Time Forgot (1977)"
+          },
+          {
+            "id": 15018795,
+            "title": "Where Have All The People Gone? (1974)"
+          },
+          {
+            "id": 35557785,
+            "title": "Nazis at the Center of the Earth (2012)"
+          },
+          {
+            "id": 4733466,
+            "title": "Sometimes They Come Back… for More (1999)"
+          },
+          {
+            "id": 33390824,
+            "title": "Humanity's End (2009)"
+          },
+          {
+            "id": 30080805,
+            "title": "Ice Bound (2003)"
+          },
+          {
+            "id": 26736480,
+            "title": "Peopletoys (1974)"
+          },
+          {
+            "id": 34953031,
+            "title": "Hasaki Ya Suda (2011)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on his life policy",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about children who hide a father believed drowned to collect his life insurance."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about children who hide a father believed drowned to collect his life insurance."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 9234454,
+            "title": "The Best Day of My Life (2002)"
+          },
+          {
+            "id": 30766597,
+            "title": "Grown-Ups (1980)"
+          },
+          {
+            "id": 23172276,
+            "title": "Hide and Seek (1964)"
+          },
+          {
+            "id": 2469205,
+            "title": "Life Is Ruff (2005)"
+          },
+          {
+            "id": 60164,
+            "title": "It's a Wonderful Life (1946)"
+          },
+          {
+            "id": 28462988,
+            "title": "Replacing Dad (1999)"
+          },
+          {
+            "id": 23726874,
+            "title": "Spy School (2008)"
+          },
+          {
+            "id": 25292924,
+            "title": "Mano Po 6: A Mother's Love (2009)"
+          },
+          {
+            "id": 32252,
+            "title": "Unbreakable (2000)"
+          },
+          {
+            "id": 9478609,
+            "title": "The Secret Life of Walter Mitty (1947)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 5330839,
+            "title": "Parents (1989)"
+          },
+          {
+            "id": 12200509,
+            "title": "Abouna (2004)"
+          },
+          {
+            "id": 20125873,
+            "title": "And You Thought Your Parents Were Weird (1991)"
+          },
+          {
+            "id": 4362616,
+            "title": "Mallboy (2001)"
+          },
+          {
+            "id": 12294476,
+            "title": "Pray (2005)"
+          },
+          {
+            "id": 17674906,
+            "title": "My Father My Lord (2007)"
+          },
+          {
+            "id": 26735500,
+            "title": "All the Kind Strangers (1974)"
+          },
+          {
+            "id": 910742,
+            "title": "Real Life (1979)"
+          },
+          {
+            "id": 35645737,
+            "title": "Baby police (2003)"
+          },
+          {
+            "id": 9083492,
+            "title": "Lies My Father Told Me (1975)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither search found the described film; Playing for Keeps has a former athlete with a son, but no lost ID and no sick mother, and Mother and Son has only a sick mother."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film about a lost ID and a son's sick mother; Playing for Keeps shares only a former athlete with a son, and Mother and Son only a sick mother."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 13295969,
+            "title": "Any Mother's Son (1997)"
+          },
+          {
+            "id": 25790377,
+            "title": "Mother and Son (1997)"
+          },
+          {
+            "id": 13473620,
+            "title": "Son of Rambow (2008)"
+          },
+          {
+            "id": 15518145,
+            "title": "Frozen Stupid (2006)"
+          },
+          {
+            "id": 24001036,
+            "title": "The Only Son (1936)"
+          },
+          {
+            "id": 21811510,
+            "title": "My Son, My Son, What Have Ye Done (2009)"
+          },
+          {
+            "id": 26298466,
+            "title": "Ekam - Son of Soil (2010)"
+          },
+          {
+            "id": 18957939,
+            "title": "Shopworn (1932)"
+          },
+          {
+            "id": 5747187,
+            "title": "A Mother's Instinct (1996)"
+          },
+          {
+            "id": 3533153,
+            "title": "Hail the Conquering Hero (1944)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 31703341,
+            "title": "Playing for Keeps (2012)"
+          },
+          {
+            "id": 19773923,
+            "title": "Kiddie Kure (1940)"
+          },
+          {
+            "id": 1405743,
+            "title": "Fever Pitch (1985)"
+          },
+          {
+            "id": 23400589,
+            "title": "Big Fan (2009)"
+          },
+          {
+            "id": 25062138,
+            "title": "Hero"
+          },
+          {
+            "id": 20674415,
+            "title": "Personal Effects (2009)"
+          },
+          {
+            "id": 1175762,
+            "title": "Hero (1992)"
+          },
+          {
+            "id": 8889869,
+            "title": "Apne (2007)"
+          },
+          {
+            "id": 15336744,
+            "title": "18 Again! (1988)"
+          },
+          {
+            "id": 8276181,
+            "title": "Forget Paris (1995)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "See No Evil, Hear No Evil in first place is exactly the described film and Andipatti Arasampatti in third has the same story, while the other list has only 123, which has a blind and a deaf friend but no crooks or cops."
+        },
+        {
+          "answer": "semantic",
+          "reason": "See No Evil, Hear No Evil in first place and Andipatti Arasampatti in third both follow a blind man and a deaf man chased by criminals and police, while the other list has no film with such a chase."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 1273515,
+            "title": "One of Our Aircraft is Missing (1942)"
+          },
+          {
+            "id": 17120757,
+            "title": "One Tough Cop (1998)"
+          },
+          {
+            "id": 13663937,
+            "title": "See How They Run (1964)"
+          },
+          {
+            "id": 21880834,
+            "title": "Two Fists, One Heart (2009)"
+          },
+          {
+            "id": 9431893,
+            "title": "The Taking of Pelham One Two Three"
+          },
+          {
+            "id": 6006929,
+            "title": "Cop (1988)"
+          },
+          {
+            "id": 20868663,
+            "title": "One: On the Run (2003)"
+          },
+          {
+            "id": 8443094,
+            "title": "One Stone Two Birds (2005)"
+          },
+          {
+            "id": 9483286,
+            "title": "123 (2002)"
+          },
+          {
+            "id": 77598,
+            "title": "Here Comes Mr. Jordan (1941)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 2056480,
+            "title": "See No Evil, Hear No Evil (1989)"
+          },
+          {
+            "id": 2367298,
+            "title": "If You Could See What I Hear (1982)"
+          },
+          {
+            "id": 35790646,
+            "title": "Andipatti Arasampatti (2002)"
+          },
+          {
+            "id": 32558509,
+            "title": "Blind (2011)"
+          },
+          {
+            "id": 6169082,
+            "title": "Cop and a Half (1993)"
+          },
+          {
+            "id": 29213267,
+            "title": "Doctor Syn"
+          },
+          {
+            "id": 24491418,
+            "title": "Double Bang (2001)"
+          },
+          {
+            "id": 33757147,
+            "title": "Seven Psychopaths (2012)"
+          },
+          {
+            "id": 30146066,
+            "title": "Rampart (2011)"
+          },
+          {
+            "id": 5955514,
+            "title": "Fled (1996)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film in either list is about a jilted Frenchwoman who ruins a flyer and then employs him; Somewhere in France shares only a Frenchwoman who ruins an officer in a spy story."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film about a jilted Frenchwoman and a flyer; Somewhere in France has a Frenchwoman who ruins an officer, but she is a spy who discards him and it is his brother who works for her."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 6057891,
+            "title": "The Girl He Left Behind (1956)"
+          },
+          {
+            "id": 2661422,
+            "title": "Jaanemann (2006)"
+          },
+          {
+            "id": 14280823,
+            "title": "How to Lose Friends & Alienate People (2008)"
+          },
+          {
+            "id": 18766380,
+            "title": "Third Finger, Left Hand (1940)"
+          },
+          {
+            "id": 29327755,
+            "title": "The Kid from Left Field (1953)"
+          },
+          {
+            "id": 12230524,
+            "title": "Cold Steel (1987)"
+          },
+          {
+            "id": 1166501,
+            "title": "Mifune's Last Song (1999)"
+          },
+          {
+            "id": 24021571,
+            "title": "Just Wright (2010)"
+          },
+          {
+            "id": 16686440,
+            "title": "All in a Night's Work (1961)"
+          },
+          {
+            "id": 33626986,
+            "title": "The Year of Getting to Know Us (2008)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 15841116,
+            "title": "La Garçonne (1936)"
+          },
+          {
+            "id": 3987540,
+            "title": "The Flying Deuces (1939)"
+          },
+          {
+            "id": 6296845,
+            "title": "Arch of Triumph (1948)"
+          },
+          {
+            "id": 27861014,
+            "title": "À l'aventure (2009)"
+          },
+          {
+            "id": 4201126,
+            "title": "The Job (2003)"
+          },
+          {
+            "id": 26974355,
+            "title": "Somewhere in France"
+          },
+          {
+            "id": 33935599,
+            "title": "The Female"
+          },
+          {
+            "id": 6764425,
+            "title": "Under Two Flags (1936)"
+          },
+          {
+            "id": 9731588,
+            "title": "Jeanne Eagels (1957)"
+          },
+          {
+            "id": 4147240,
+            "title": "Goodbye, New York (1985)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "a woman spends years proving that the charmer who shared her home killed her elderly relative",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither search found the film about a woman proving a charming housemate's guilt; Betrayal has an elderly victim and Beneath a suspicious relative, but neither tells the described story."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film about a woman proving that a charming housemate killed her relative; Betrayal and A Case of Murder have an elderly victim but nobody who spends years proving the crime."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 24501467,
+            "title": "I Am My Own Woman (1994)"
+          },
+          {
+            "id": 28260594,
+            "title": "At Home by Myself...With You (2009)"
+          },
+          {
+            "id": 161874,
+            "title": "Divorce, Italian Style (1962)"
+          },
+          {
+            "id": 25340278,
+            "title": "The Merchant of Four Seasons (1972)"
+          },
+          {
+            "id": 3932157,
+            "title": "Beneath (2007)"
+          },
+          {
+            "id": 17917662,
+            "title": "The Notebook (2004)"
+          },
+          {
+            "id": 22264734,
+            "title": "Veerana (1988)"
+          },
+          {
+            "id": 76641,
+            "title": "Woman of the Year (1942)"
+          },
+          {
+            "id": 171029,
+            "title": "Cape Fear (1962)"
+          },
+          {
+            "id": 29539622,
+            "title": "Viruthan Shanku (1968)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 34776932,
+            "title": "Betrayal (1974)"
+          },
+          {
+            "id": 6196950,
+            "title": "Cordélia (1980)"
+          },
+          {
+            "id": 24389074,
+            "title": "The Beloved (1973)"
+          },
+          {
+            "id": 1931788,
+            "title": "Hannie Caulder (1971)"
+          },
+          {
+            "id": 19155004,
+            "title": "A Woman's Vengeance (1948)"
+          },
+          {
+            "id": 2188459,
+            "title": "The Stalking of Laurie Show (2000)"
+          },
+          {
+            "id": 31305787,
+            "title": "The Red Queen Kills Seven Times (1972)"
+          },
+          {
+            "id": 31531490,
+            "title": "Mausoleum (1983)"
+          },
+          {
+            "id": 25902448,
+            "title": "Vaa Arugil Vaa (1991)"
+          },
+          {
+            "id": 18988278,
+            "title": "A Case of Murder"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about a clergyman who sells a miser a fake trip to paradise, or anything close to it."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about a clergyman selling a miser a fake trip to paradise, and films such as Monsignor and Paradise Murdered match only single words or ideas."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 11432032,
+            "title": "Come Sweet Death (2000)"
+          },
+          {
+            "id": 10344059,
+            "title": "Paradise Murdered (2007)"
+          },
+          {
+            "id": 32895091,
+            "title": "The Tide of Death (1912)"
+          },
+          {
+            "id": 24301630,
+            "title": "Pirates of the Great Salt Lake (2006)"
+          },
+          {
+            "id": 4446720,
+            "title": "Paradise (1991)"
+          },
+          {
+            "id": 14025276,
+            "title": "Come Come Come Upward (1989)"
+          },
+          {
+            "id": 5251346,
+            "title": "Take A Chance (2006)"
+          },
+          {
+            "id": 27232037,
+            "title": "Come Out of the Pantry (1935)"
+          },
+          {
+            "id": 3258852,
+            "title": "Don't Come Knocking (2005)"
+          },
+          {
+            "id": 8608263,
+            "title": "Come Look at Me"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 1364899,
+            "title": "The Saint in London (1939)"
+          },
+          {
+            "id": 22984649,
+            "title": "I Sell The Dead (2008)"
+          },
+          {
+            "id": 20904680,
+            "title": "Shodh (1981)"
+          },
+          {
+            "id": 10538405,
+            "title": "Death Defying Acts (2008)"
+          },
+          {
+            "id": 1059716,
+            "title": "Monsignor (1982)"
+          },
+          {
+            "id": 25079889,
+            "title": "Sinners in Paradise (1938)"
+          },
+          {
+            "id": 2982138,
+            "title": "The Man Who Sued God (2001)"
+          },
+          {
+            "id": 28875276,
+            "title": "Crucible of Terror (1971)"
+          },
+          {
+            "id": 9862787,
+            "title": "Genuine (1920)"
+          },
+          {
+            "id": 2367161,
+            "title": "The Thomas Crown Affair (1999)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her husband",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about an officer who lets a disabled aristocrat believe out of pity that he will marry her, and films such as The Female and The Story of Esther Costello share only a disabled woman with the query."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about an officer whose pity makes a disabled aristocrat believe he will marry her, and films such as The Female and The Story of Esther Costello share only a disabled woman with the query."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 4913880,
+            "title": "The Safety of Objects (2001)"
+          },
+          {
+            "id": 16044362,
+            "title": "Bienvenue chez les Ch'tis (2008)"
+          },
+          {
+            "id": 18758476,
+            "title": "Saas bahu aur Sensex (2008)"
+          },
+          {
+            "id": 9652328,
+            "title": "As Young as You Feel (1951)"
+          },
+          {
+            "id": 5349271,
+            "title": "The Accidental Husband (2008)"
+          },
+          {
+            "id": 864614,
+            "title": "Moscow Does Not Believe In Tears (1979)"
+          },
+          {
+            "id": 27792643,
+            "title": "For Colored Girls (2010)"
+          },
+          {
+            "id": 33575471,
+            "title": "The Stranger Within (1990)"
+          },
+          {
+            "id": 2083964,
+            "title": "Let's Scare Jessica to Death (1971)"
+          },
+          {
+            "id": 5995658,
+            "title": "Main Tulsi Tere Aangan Ki (1978)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 22863237,
+            "title": "Police Story (1979)"
+          },
+          {
+            "id": 12883423,
+            "title": "Normal Life (1996)"
+          },
+          {
+            "id": 10387338,
+            "title": "She Married Her Boss (1935)"
+          },
+          {
+            "id": 2772791,
+            "title": "Shame (1968)"
+          },
+          {
+            "id": 25516274,
+            "title": "If Someone Had Known (1995)"
+          },
+          {
+            "id": 27767451,
+            "title": "Operation Bullshine (1959)"
+          },
+          {
+            "id": 24992429,
+            "title": "Pdei La'o"
+          },
+          {
+            "id": 24559797,
+            "title": "The Lieutenant Wore Skirts (1956)"
+          },
+          {
+            "id": 33935599,
+            "title": "The Female"
+          },
+          {
+            "id": 11693369,
+            "title": "The Story of Esther Costello (1957)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects to meet",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film about con artists scaring an American visitor to Moscow, and near matches such as Bednye Rodstvenniki, The Experts and The Yankee Consul tell clearly different stories."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film about an American in Moscow scared by con artists in disguise; Bednye Rodstvenniki and The Experts only share the idea of tricking visitors, with a different story."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 25187012,
+            "title": "The Con Artist (2010)"
+          },
+          {
+            "id": 32427485,
+            "title": "Cherry (2012)"
+          },
+          {
+            "id": 18600705,
+            "title": "Artists and Models Abroads (1938)"
+          },
+          {
+            "id": 3267959,
+            "title": "Sólo con tu pareja (1991)"
+          },
+          {
+            "id": 32071061,
+            "title": "Blondie Meets the Boss"
+          },
+          {
+            "id": 29395410,
+            "title": "Rascals (2011)"
+          },
+          {
+            "id": 16038391,
+            "title": "'Til We Meet Again (1940)"
+          },
+          {
+            "id": 1622296,
+            "title": "Scared Stiff (1953)"
+          },
+          {
+            "id": 31874889,
+            "title": "The Yankee Consul"
+          },
+          {
+            "id": 32883062,
+            "title": "My Little Pony: Meet the Ponies (2008)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 8582101,
+            "title": "Bednye Rodstvenniki (2005)"
+          },
+          {
+            "id": 6577108,
+            "title": "The Seven-Ups (1973)"
+          },
+          {
+            "id": 374885,
+            "title": "Moscow on the Hudson (1984)"
+          },
+          {
+            "id": 17188776,
+            "title": "The Experts (1989)"
+          },
+          {
+            "id": 13756540,
+            "title": "Gulag (1985)"
+          },
+          {
+            "id": 3657604,
+            "title": "The Defector (1966)"
+          },
+          {
+            "id": 25841008,
+            "title": "Con Express (2002)"
+          },
+          {
+            "id": 11656901,
+            "title": "Konservy (2007)"
+          },
+          {
+            "id": 35394284,
+            "title": "Imaginum (2005)"
+          },
+          {
+            "id": 15797817,
+            "title": "Mute Witness (1994)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "plot",
+      "query": "a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive",
+      "better": "keyword",
+      "rounds": [
+        {
+          "answer": "keyword",
+          "reason": "Dulhan Wahi Jo Piya Man Bhaye, in third place, has a girl posing as another young woman for a dying grandfather, which is close to the query, while the other list has nothing like it."
+        },
+        {
+          "answer": "keyword",
+          "reason": "Dulhan Wahi Jo Piya Man Bhaye has a girl who poses as another woman for a dying grandfather, which is close to the query, while nothing in the other list, such as Restless or Norman, has such an impersonation."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 5169996,
+            "title": "The Man in the Iron Mask (1998)"
+          },
+          {
+            "id": 11058754,
+            "title": "Girl with Green Eyes (1964)"
+          },
+          {
+            "id": 10637370,
+            "title": "Dulhan Wahi Jo Piya Man Bhaye (1977)"
+          },
+          {
+            "id": 1670656,
+            "title": "8 Million Ways to Die (1986)"
+          },
+          {
+            "id": 21206525,
+            "title": "Weather Girl (2009)"
+          },
+          {
+            "id": 28777800,
+            "title": "The Englishman and the Girl (1910)"
+          },
+          {
+            "id": 22667885,
+            "title": "The Family Friend (2006)"
+          },
+          {
+            "id": 7893461,
+            "title": "The Girl (2001)"
+          },
+          {
+            "id": 21533456,
+            "title": "The Aryan (1915)"
+          },
+          {
+            "id": 4292601,
+            "title": "Hollow Man 2 (2006)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 26889567,
+            "title": "Restless (2011)"
+          },
+          {
+            "id": 8916073,
+            "title": "Mr Ya Miss (2005)"
+          },
+          {
+            "id": 25080803,
+            "title": "Bad Karma (2002)"
+          },
+          {
+            "id": 29107564,
+            "title": "Norman (2010)"
+          },
+          {
+            "id": 3909547,
+            "title": "Infection (2004)"
+          },
+          {
+            "id": 3861321,
+            "title": "Dead Friend (2004)"
+          },
+          {
+            "id": 34631031,
+            "title": "Dead Funny (1994)"
+          },
+          {
+            "id": 9179202,
+            "title": "Evelyn: The Cutest Evil Dead Girl (2002)"
+          },
+          {
+            "id": 7744004,
+            "title": "Krasue Valentine"
+          },
+          {
+            "id": 3875986,
+            "title": "Geethanjali (1989)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Knights who say Ni",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "The query quotes one particular comedy about King Arthur's knights that neither list has, and other knight films such as Gawain and the Green Knight or A Knight's Tale do not contain the knights who say Ni."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has the comedy with the knights who say Ni, and each offers only about four other films about knights, such as A Knight's Tale on one side and Gawain and the Green Knight on the other."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 19528112,
+            "title": "One Droopy Knight (1957)"
+          },
+          {
+            "id": 16143348,
+            "title": "Gawain and the Green Knight (1973)"
+          },
+          {
+            "id": 29083380,
+            "title": "Say It with Sables (1928)"
+          },
+          {
+            "id": 4039693,
+            "title": "50 Ways of Saying Fabulous (2005)"
+          },
+          {
+            "id": 23094610,
+            "title": "Knights of Bloodsteel (2009)"
+          },
+          {
+            "id": 12092931,
+            "title": "Say it in Russian (2007)"
+          },
+          {
+            "id": 2540713,
+            "title": "Phileine Says Sorry (2003)"
+          },
+          {
+            "id": 21702693,
+            "title": "Airlock Or How To Say Goodbye In Space (2007)"
+          },
+          {
+            "id": 4702014,
+            "title": "Sword of the Valiant: The Legend of Sir Gawain and the Green Knight (1984)"
+          },
+          {
+            "id": 16071798,
+            "title": "She Couldn't Say No (1954)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 22087976,
+            "title": "A Knight for a Day (1946)"
+          },
+          {
+            "id": 65669,
+            "title": "A Knight's Tale (2001)"
+          },
+          {
+            "id": 30084641,
+            "title": "Faeries (1981)"
+          },
+          {
+            "id": 25725626,
+            "title": "Pony Soldier (1952)"
+          },
+          {
+            "id": 701781,
+            "title": "Rob Roy (1995)"
+          },
+          {
+            "id": 19664197,
+            "title": "Beloved Enemy (1936)"
+          },
+          {
+            "id": 17382714,
+            "title": "Knight-mare Hare (1955)"
+          },
+          {
+            "id": 26814429,
+            "title": "Letter with Feather (1954)"
+          },
+          {
+            "id": 26609228,
+            "title": "Michael Collins (1996)"
+          },
+          {
+            "id": 4702014,
+            "title": "Sword of the Valiant: The Legend of Sir Gawain and the Green Knight (1984)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Valletta",
+      "better": "keyword",
+      "rounds": [
+        {
+          "answer": "keyword",
+          "reason": "Final Justice, Hell Boats, Malta Story and The Mackintosh Man all have scenes in Valletta, while the other list has only Malta Story and then films that have nothing to do with the city."
+        },
+        {
+          "answer": "keyword",
+          "reason": "Final Justice, Hell Boats, Malta Story and The Mackintosh Man all have scenes in Valletta, while the other list has only Malta Story and then films that have nothing to do with the city."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 958387,
+            "title": "Final Justice (1984)"
+          },
+          {
+            "id": 27365295,
+            "title": "Hell Boats (1970)"
+          },
+          {
+            "id": 6231202,
+            "title": "Malta Story (1953)"
+          },
+          {
+            "id": 7917619,
+            "title": "The Mackintosh Man (1973)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 6231202,
+            "title": "Malta Story (1953)"
+          },
+          {
+            "id": 9463843,
+            "title": "La Vallée (1972)"
+          },
+          {
+            "id": 21699468,
+            "title": "Ragazzi fuori (1990)"
+          },
+          {
+            "id": 34536204,
+            "title": "Valley of Saints (2012)"
+          },
+          {
+            "id": 16994806,
+            "title": "Music Is Magic (1935)"
+          },
+          {
+            "id": 28960054,
+            "title": "Sortie 67 (2010)"
+          },
+          {
+            "id": 2140657,
+            "title": "Azadi"
+          },
+          {
+            "id": 30296647,
+            "title": "Castle in the Desert (1942)"
+          },
+          {
+            "id": 35005629,
+            "title": "Victoire Terminus (2008)"
+          },
+          {
+            "id": 4593958,
+            "title": "The Maltese Falcon (1941)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "planet Sakaar",
+      "better": "keyword",
+      "rounds": [
+        {
+          "answer": "keyword",
+          "reason": "Planet Hulk, in fourth place, is set on the planet Sakaar, while the other list has no film about that planet."
+        },
+        {
+          "answer": "keyword",
+          "reason": "Planet Hulk, in fourth place, is the only film set on the planet Sakaar, and the other list does not have it."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 24090103,
+            "title": "Planet Raptor (2009)"
+          },
+          {
+            "id": 8108710,
+            "title": "The Mystery of the Third Planet"
+          },
+          {
+            "id": 21697982,
+            "title": "Fight for the Planet (2009)"
+          },
+          {
+            "id": 17288991,
+            "title": "Planet Hulk (2010)"
+          },
+          {
+            "id": 33623750,
+            "title": "The Loneliest Planet (2011)"
+          },
+          {
+            "id": 5336170,
+            "title": "What Planet Are You From? (2000)"
+          },
+          {
+            "id": 3526227,
+            "title": "Voyage to the Planet of Prehistoric Women (1968)"
+          },
+          {
+            "id": 14680001,
+            "title": "Ultraman Cosmos 2: The Blue Planet"
+          },
+          {
+            "id": 20869935,
+            "title": "Battle Planet (2008)"
+          },
+          {
+            "id": 4053827,
+            "title": "The Strange World of Planet X (1957)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 28074180,
+            "title": "Planeta Bur (1962)"
+          },
+          {
+            "id": 3577909,
+            "title": "Black Magic M-66 (1987)"
+          },
+          {
+            "id": 33269878,
+            "title": "Saarathi"
+          },
+          {
+            "id": 32294620,
+            "title": "Manika (1986)"
+          },
+          {
+            "id": 15808758,
+            "title": "Patalghar (2003)"
+          },
+          {
+            "id": 24090103,
+            "title": "Planet Raptor (2009)"
+          },
+          {
+            "id": 21406077,
+            "title": "Kathantara (2007)"
+          },
+          {
+            "id": 19286380,
+            "title": "Vettaikkaaran (1964)"
+          },
+          {
+            "id": 5204875,
+            "title": "Gadar: Ek Prem Katha (2001)"
+          },
+          {
+            "id": 19286279,
+            "title": "Kalai Arasi (1963)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "motocross race",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Motocrossed comes first and is joined by Free Style, Spetters and C.C. and Company, all with motocross, while the other list has only Motocrossed, in seventh place, among unrelated films with race in the title."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Motocrossed comes first and is joined by Free Style, Spetters and C.C. and Company, which all have motocross, while the other list has only Motocrossed, in seventh place."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 31192938,
+            "title": "Race to Nowhere"
+          },
+          {
+            "id": 7637711,
+            "title": "Barney Oldfield's Race for a Life (1913)"
+          },
+          {
+            "id": 31796428,
+            "title": "Racing Luck (1941)"
+          },
+          {
+            "id": 34213003,
+            "title": "Death Race: Inferno (2012)"
+          },
+          {
+            "id": 5319581,
+            "title": "Dorf Goes Auto Racing (1990)"
+          },
+          {
+            "id": 5667770,
+            "title": "The Birth of a Race (1918)"
+          },
+          {
+            "id": 3520906,
+            "title": "Motocrossed (2001)"
+          },
+          {
+            "id": 32744379,
+            "title": "The Race (2002)"
+          },
+          {
+            "id": 18348747,
+            "title": "The French, They Are a Funny Race"
+          },
+          {
+            "id": 15075444,
+            "title": "Charlie Chan at the Race Track (1936)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 3520906,
+            "title": "Motocrossed (2001)"
+          },
+          {
+            "id": 35028178,
+            "title": "Fast Charlie... the Moonbeam Rider (1979)"
+          },
+          {
+            "id": 18098742,
+            "title": "Free Style (2009)"
+          },
+          {
+            "id": 5214669,
+            "title": "Swarm and Destroy (2002)"
+          },
+          {
+            "id": 361135,
+            "title": "Spetters (1980)"
+          },
+          {
+            "id": 31806250,
+            "title": "C.C. and Company (1970)"
+          },
+          {
+            "id": 4343392,
+            "title": "Across the Tracks (1991)"
+          },
+          {
+            "id": 31509437,
+            "title": "Checkered Flag or Crash (1977)"
+          },
+          {
+            "id": 10746524,
+            "title": "Remp-It (2006)"
+          },
+          {
+            "id": 2400444,
+            "title": "Six Pack (1982)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Captain Chaos",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither search found a film called Captain Chaos or with a character of that name; Captain Jack, Captain Midnight and Hollywood Chaos match only one of the words."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film named Captain Chaos or a character of that name, only other captains such as Captain Jack and films such as Hollywood Chaos that share a word."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 21149094,
+            "title": "The Immortal Voyage of Captain Drake (2009)"
+          },
+          {
+            "id": 36038941,
+            "title": "Hollywood Chaos (1989)"
+          },
+          {
+            "id": 30932339,
+            "title": "Relative Chaos"
+          },
+          {
+            "id": 14144230,
+            "title": "The Great Adventures of Captain Kidd (1953)"
+          },
+          {
+            "id": 26287729,
+            "title": "Captain Scarlett (1953)"
+          },
+          {
+            "id": 21308895,
+            "title": "Captain Jack (1999)"
+          },
+          {
+            "id": 21013036,
+            "title": "Captain Pirate (1952)"
+          },
+          {
+            "id": 28450318,
+            "title": "You Me and Captain Longbridge"
+          },
+          {
+            "id": 3549468,
+            "title": "Captain Video: Master of the Stratosphere (1951)"
+          },
+          {
+            "id": 19031611,
+            "title": "Captain Pantoja and the Special Services (2000)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 19163688,
+            "title": "The Captain's Table (1959)"
+          },
+          {
+            "id": 21308895,
+            "title": "Captain Jack (1999)"
+          },
+          {
+            "id": 14143579,
+            "title": "Captain Midnight (1942)"
+          },
+          {
+            "id": 13075708,
+            "title": "The Wackiest Ship In the Army (1960)"
+          },
+          {
+            "id": 16724406,
+            "title": "Dark Soldier D (2004)"
+          },
+          {
+            "id": 5305725,
+            "title": "The Adventures of Captain Africa"
+          },
+          {
+            "id": 2312853,
+            "title": "The Captain's Paradise (1953)"
+          },
+          {
+            "id": 2523915,
+            "title": "Going Overboard (1989)"
+          },
+          {
+            "id": 7307622,
+            "title": "Captain Valedor (2006)"
+          },
+          {
+            "id": 2686582,
+            "title": "From Hare To Eternity"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Bungle Bungles",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about the Bungle Bungles, only comedies and crime films about bungling such as Homegrown on one side and unrelated cartoons such as Hare Tonic on the other."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film called Bungle Bungles or one about the place, only rabbit cartoons such as Hare Tonic or comedies and crime films such as Homegrown whose plots merely mention bungling."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 2898822,
+            "title": "The Masquerader (1914)"
+          },
+          {
+            "id": 11251963,
+            "title": "Homegrown (1998)"
+          },
+          {
+            "id": 7014541,
+            "title": "If You Go Down in the Woods Today (1981)"
+          },
+          {
+            "id": 35790646,
+            "title": "Andipatti Arasampatti (2002)"
+          },
+          {
+            "id": 19963092,
+            "title": "We're Talking Serious Money (1992)"
+          },
+          {
+            "id": 34454332,
+            "title": "A Co-respondent's Course (1931)"
+          },
+          {
+            "id": 1370930,
+            "title": "Cul-de-Sac (1966)"
+          },
+          {
+            "id": 25851079,
+            "title": "Meet the Baron (1933)"
+          },
+          {
+            "id": 9995174,
+            "title": "The Return of the Tall Blond Man with One Black Shoe (1974)"
+          },
+          {
+            "id": 2450375,
+            "title": "Painted Lady (1997)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 2020210,
+            "title": "Hare-um Scare-um"
+          },
+          {
+            "id": 32545395,
+            "title": "The Ginger Bread Boy (1934)"
+          },
+          {
+            "id": 2020220,
+            "title": "Prest-O Change-O (1939)"
+          },
+          {
+            "id": 31527445,
+            "title": "The Plumber (1933)"
+          },
+          {
+            "id": 31879389,
+            "title": "The Shriek (1933)"
+          },
+          {
+            "id": 32503910,
+            "title": "Ham and Eggs (1933)"
+          },
+          {
+            "id": 31751448,
+            "title": "Weary Willies (1929)"
+          },
+          {
+            "id": 1241475,
+            "title": "Fresh Hare (1942)"
+          },
+          {
+            "id": 3980891,
+            "title": "Hare Tonic (1945)"
+          },
+          {
+            "id": 29881363,
+            "title": "Yummy Yummy (1998)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Tommy Gnosis",
+      "better": "keyword",
+      "rounds": [
+        {
+          "answer": "keyword",
+          "reason": "Hedwig and the Angry Inch, the film in which Tommy Gnosis is a character, is found in only one of the lists, while the other has only unrelated Tommys."
+        },
+        {
+          "answer": "keyword",
+          "reason": "Hedwig and the Angry Inch is the film in which Tommy Gnosis is a character, and the other list does not have it, only unrelated people called Tommy."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 9952965,
+            "title": "Tailspin Tommy (1934)"
+          },
+          {
+            "id": 35733178,
+            "title": "The Tommy Steele Story (1957)"
+          },
+          {
+            "id": 5603801,
+            "title": "A/k/a Tommy Chong (2006)"
+          },
+          {
+            "id": 15904586,
+            "title": "Fighting Tommy Riley (2005)"
+          },
+          {
+            "id": 817516,
+            "title": "Tommy Boy (1995)"
+          },
+          {
+            "id": 15782460,
+            "title": "Hedwig and the Angry Inch (2001)"
+          },
+          {
+            "id": 12567618,
+            "title": "Tomboy (1985)"
+          },
+          {
+            "id": 23700037,
+            "title": "Keep 'Em Slugging (1943)"
+          },
+          {
+            "id": 8830696,
+            "title": "Hatley High (2003)"
+          },
+          {
+            "id": 26318071,
+            "title": "His Royal Highness (1932)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 26195831,
+            "title": "Footlight Serenade (1942)"
+          },
+          {
+            "id": 26318071,
+            "title": "His Royal Highness (1932)"
+          },
+          {
+            "id": 4206673,
+            "title": "Black Caesar (1973)"
+          },
+          {
+            "id": 3555951,
+            "title": "10th & Wolf (2006)"
+          },
+          {
+            "id": 28314445,
+            "title": "Hold That Hypnotist (1957)"
+          },
+          {
+            "id": 8265606,
+            "title": "Dick Tracy's G-Men (1939)"
+          },
+          {
+            "id": 2201463,
+            "title": "The Sorcerers (1967)"
+          },
+          {
+            "id": 6166201,
+            "title": "Return to Innocence (2001)"
+          },
+          {
+            "id": 36116590,
+            "title": "Thomas, Thomas (2010)"
+          },
+          {
+            "id": 5603801,
+            "title": "A/k/a Tommy Chong (2006)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Texas Western Miners",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Glory Road is exactly about the Texas Western Miners basketball team, and the other list does not have it, only westerns and films with Texas in the title."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Glory Road is the story of the Texas Western Miners basketball team, while the other list has only unrelated westerns and films with Texas in the title."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 12070585,
+            "title": "Texas, Adios (1967)"
+          },
+          {
+            "id": 24142265,
+            "title": "Texas to Bataan (1942)"
+          },
+          {
+            "id": 31943270,
+            "title": "East Lynne on the Western Front (1931)"
+          },
+          {
+            "id": 16690709,
+            "title": "Algie the Miner (1912)"
+          },
+          {
+            "id": 32048260,
+            "title": "Young Guns of Texas (1962)"
+          },
+          {
+            "id": 27350714,
+            "title": "Texas (1941)"
+          },
+          {
+            "id": 6017242,
+            "title": "King of Texas (2002)"
+          },
+          {
+            "id": 29102633,
+            "title": "Texas Lightning (1981)"
+          },
+          {
+            "id": 21618156,
+            "title": "The Heart of Texas Movie (2009)"
+          },
+          {
+            "id": 12349229,
+            "title": "Texas Terror (1935)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 32120555,
+            "title": "The Broken Spur (1992)"
+          },
+          {
+            "id": 3920193,
+            "title": "No Country for Old Men (2007)"
+          },
+          {
+            "id": 25917990,
+            "title": "Curse of the Forty-Niner (2003)"
+          },
+          {
+            "id": 23691144,
+            "title": "Bells of San Angelo (1947)"
+          },
+          {
+            "id": 2004939,
+            "title": "Glory Road (2006)"
+          },
+          {
+            "id": 5589674,
+            "title": "Western Union (1941)"
+          },
+          {
+            "id": 30366792,
+            "title": "Round-Up Time in Texas (1937)"
+          },
+          {
+            "id": 22915104,
+            "title": "Buchanan Rides Alone (1958)"
+          },
+          {
+            "id": 24142265,
+            "title": "Texas to Bataan (1942)"
+          },
+          {
+            "id": 3755302,
+            "title": "Man of the West (1958)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Largo al factotum",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "The query names the opera aria about the barber of Seville, and nothing in either list is about it or its opera, as Factotum only shares a word."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about the Figaro aria or The Barber of Seville, and Factotum only shares a word with the query."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 11192670,
+            "title": "Al's Lads (2001)"
+          },
+          {
+            "id": 8583537,
+            "title": "Al Filo de la Ley (1992)"
+          },
+          {
+            "id": 27744297,
+            "title": "Al-Ra'i wal Nisaa (1991)"
+          },
+          {
+            "id": 8050436,
+            "title": "Al-Yateematain (1949)"
+          },
+          {
+            "id": 8628355,
+            "title": "Al-Millionairah al-Saghirah (1948)"
+          },
+          {
+            "id": 10406957,
+            "title": "Al-Zawjah al-Azra' (1958)"
+          },
+          {
+            "id": 10405434,
+            "title": "Al-Tareeq al-Masdood (1958)"
+          },
+          {
+            "id": 35570826,
+            "title": "Un'estate al mare (2008)"
+          },
+          {
+            "id": 9110821,
+            "title": "Al-Malak al-Zalem"
+          },
+          {
+            "id": 8591538,
+            "title": "Abu Zayd al-Hilali (1947)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 35002635,
+            "title": "Al-Madina (2010)"
+          },
+          {
+            "id": 2436901,
+            "title": "Factotum (2005)"
+          },
+          {
+            "id": 25644474,
+            "title": "Luna Caliente (2009)"
+          },
+          {
+            "id": 34953728,
+            "title": "La puerta de no retorno (2010)"
+          },
+          {
+            "id": 4767370,
+            "title": "José Rizal (1998)"
+          },
+          {
+            "id": 21464156,
+            "title": "Pitões, aldeia do Barroso"
+          },
+          {
+            "id": 30356467,
+            "title": "Laila Majnu (1949)"
+          },
+          {
+            "id": 34985332,
+            "title": "L'Arbre aux esprits (2005)"
+          },
+          {
+            "id": 23212131,
+            "title": "Amanecer (2009)"
+          },
+          {
+            "id": 23687866,
+            "title": "La Figlia del diavolo (1952)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "exact",
+      "query": "Loch Ness monster",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "It has all four Loch Ness films that the other list has, and adds The Water Horse: Legend of the Deep and The Ballad Of Nessie at the top."
+        },
+        {
+          "answer": "semantic",
+          "reason": "It has six films about the Loch Ness monster in the first six places, including The Water Horse and The Ballad Of Nessie, while the other list has only four."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 7966219,
+            "title": "Scooby-Doo and the Loch Ness Monster (2004)"
+          },
+          {
+            "id": 1714514,
+            "title": "Incident at Loch Ness (2004)"
+          },
+          {
+            "id": 6559084,
+            "title": "Loch Ness (1996)"
+          },
+          {
+            "id": 14977038,
+            "title": "Beyond Loch Ness (2008)"
+          },
+          {
+            "id": 5844491,
+            "title": "The Lady and the Monster (1944)"
+          },
+          {
+            "id": 10050502,
+            "title": "The Milpitas Monster (1975)"
+          },
+          {
+            "id": 4362261,
+            "title": "Monster Night (2006)"
+          },
+          {
+            "id": 37289691,
+            "title": "Monster High: Ghouls Rule (2012)"
+          },
+          {
+            "id": 14143898,
+            "title": "The Monster and the Ape (1945)"
+          },
+          {
+            "id": 9457226,
+            "title": "Monster on the Campus (1958)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 36956792,
+            "title": "The Water Horse: Legend of the Deep (2007)"
+          },
+          {
+            "id": 15190087,
+            "title": "The Ballad Of Nessie (2011)"
+          },
+          {
+            "id": 6559084,
+            "title": "Loch Ness (1996)"
+          },
+          {
+            "id": 14977038,
+            "title": "Beyond Loch Ness (2008)"
+          },
+          {
+            "id": 1714514,
+            "title": "Incident at Loch Ness (2004)"
+          },
+          {
+            "id": 7966219,
+            "title": "Scooby-Doo and the Loch Ness Monster (2004)"
+          },
+          {
+            "id": 10502224,
+            "title": "The Monster of Piedras Blancas (1959)"
+          },
+          {
+            "id": 10133874,
+            "title": "Behemoth, the Sea Monster (1959)"
+          },
+          {
+            "id": 21985080,
+            "title": "Monster Shark (1984)"
+          },
+          {
+            "id": 23974943,
+            "title": "Bog (1984)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "childhood friends who have grown apart and no longer know what to say to each other",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Ten Year, Reunited and Cherries and Clover are about old friends meeting again after years apart, with Ten Year in first place, while the other list has only My Friend Pinto and, in eighth place, Friend."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Ten Year, Cherries and Clover and Reunited are about old friends meeting again after years apart and Silvester Home Run is about people who cannot talk to each other, while the other list has only My Friend Pinto and, in eighth place, Friend."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 32955671,
+            "title": "My Friend Pinto (2011)"
+          },
+          {
+            "id": 23123057,
+            "title": "Fanfan (1993)"
+          },
+          {
+            "id": 19238378,
+            "title": "Nuvve Kavali (2000)"
+          },
+          {
+            "id": 5090583,
+            "title": "C.I.D. (1956)"
+          },
+          {
+            "id": 1305939,
+            "title": "Uptown Girls (2003)"
+          },
+          {
+            "id": 32026934,
+            "title": "Seeking a Friend for the End of the World (2012)"
+          },
+          {
+            "id": 23019704,
+            "title": "Apartment 1303 (2007)"
+          },
+          {
+            "id": 2994941,
+            "title": "Friend (2001)"
+          },
+          {
+            "id": 32535109,
+            "title": "The Journals of Musan (2011)"
+          },
+          {
+            "id": 5158792,
+            "title": "Def by Temptation (1990)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 29829393,
+            "title": "Ten Year (2010)"
+          },
+          {
+            "id": 37501922,
+            "title": "Terminal Bliss (1992)"
+          },
+          {
+            "id": 5521767,
+            "title": "Friends (1971)"
+          },
+          {
+            "id": 37492363,
+            "title": "Cherries and Clover (2011)"
+          },
+          {
+            "id": 544413,
+            "title": "Speak (2004)"
+          },
+          {
+            "id": 29324670,
+            "title": "Background (1953)"
+          },
+          {
+            "id": 217825,
+            "title": "Speak to Me of Love (2002)"
+          },
+          {
+            "id": 27869109,
+            "title": "Reunited"
+          },
+          {
+            "id": 20003779,
+            "title": "Silvester Home Run (2008)"
+          },
+          {
+            "id": 25896358,
+            "title": "Happythankyoumoreplease (2010)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "the quiet grief of parents after the death of their child",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "The Mothering Heart and Left Luggage show parents mourning a dead child and Cries and Whispers has a maid who lost her daughter, while the other list has no film about parents who lose a child and grieve."
+        },
+        {
+          "answer": "semantic",
+          "reason": "The Mothering Heart and Left Luggage both show parents mourning a dead child and Cries and Whispers has a maid who lost her daughter, while the other list has no film about parents who lose a child in this way."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 2728573,
+            "title": "Life is a long quiet river (1988)"
+          },
+          {
+            "id": 30957114,
+            "title": "Daku Hasina (1987)"
+          },
+          {
+            "id": 20520879,
+            "title": "Shootfighter: Fight to the Death (1993)"
+          },
+          {
+            "id": 3732862,
+            "title": "Jack and Sarah (1995)"
+          },
+          {
+            "id": 2350630,
+            "title": "Wake of Death (2004)"
+          },
+          {
+            "id": 32603943,
+            "title": "The Heart of a Child (1915)"
+          },
+          {
+            "id": 33365554,
+            "title": "A Child for Sale (1920)"
+          },
+          {
+            "id": 15370691,
+            "title": "A Soldier Speaks after Death (1966)"
+          },
+          {
+            "id": 3341217,
+            "title": "Christmas Child (2003)"
+          },
+          {
+            "id": 26038444,
+            "title": "Kaliyoonjal (1997)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 20259032,
+            "title": "The Children (2008)"
+          },
+          {
+            "id": 142482,
+            "title": "Cries and Whispers (1972)"
+          },
+          {
+            "id": 23901929,
+            "title": "The Sacrament (1990)"
+          },
+          {
+            "id": 19992131,
+            "title": "After.Life (2009)"
+          },
+          {
+            "id": 24396026,
+            "title": "The Quiet Room (1996)"
+          },
+          {
+            "id": 14836345,
+            "title": "The Mothering Heart (1913)"
+          },
+          {
+            "id": 4127710,
+            "title": "Left Luggage (1998)"
+          },
+          {
+            "id": 7093096,
+            "title": "Taste of Fear (1961)"
+          },
+          {
+            "id": 23938010,
+            "title": "Baby Blues (2008)"
+          },
+          {
+            "id": 19905844,
+            "title": "Dog (2001)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "finding a new purpose in life after retirement",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Common Places, about a professor who starts a lavender farm after forced retirement, fits exactly and comes with The Salt of Life, while the other results have only The Salt of Life, though higher."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Common Places, about a retired professor who starts a lavender farm, fits the query exactly and stands beside The Salt of Life, which is the only film about retirement in the other list."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 31632887,
+            "title": "A New Life (1988)"
+          },
+          {
+            "id": 18752872,
+            "title": "Where There's Life (1947)"
+          },
+          {
+            "id": 34139896,
+            "title": "The Salt of Life (2011)"
+          },
+          {
+            "id": 27002245,
+            "title": "A Brand New Life (2009)"
+          },
+          {
+            "id": 6184646,
+            "title": "The Life of the Party (1930)"
+          },
+          {
+            "id": 31910718,
+            "title": "A Beautiful Life (2011)"
+          },
+          {
+            "id": 31417999,
+            "title": "Henry's Crime (2010)"
+          },
+          {
+            "id": 10641551,
+            "title": "Life Gamble (1979)"
+          },
+          {
+            "id": 30952655,
+            "title": "Life of Pi (2012)"
+          },
+          {
+            "id": 10589504,
+            "title": "Life in a Day (1999)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 34193772,
+            "title": "Yesterday, Today, Tomorrow (2011)"
+          },
+          {
+            "id": 32840421,
+            "title": "Air of Paris"
+          },
+          {
+            "id": 31157214,
+            "title": "With Love... From The Age Of Reason (2010)"
+          },
+          {
+            "id": 3303622,
+            "title": "Father of the Bride Part II (1995)"
+          },
+          {
+            "id": 3384976,
+            "title": "Galpa Holeo Satyi (1966)"
+          },
+          {
+            "id": 34139896,
+            "title": "The Salt of Life (2011)"
+          },
+          {
+            "id": 5230828,
+            "title": "The New Land (1972)"
+          },
+          {
+            "id": 15922861,
+            "title": "Common Places"
+          },
+          {
+            "id": 24160887,
+            "title": "Welcome Home (1989)"
+          },
+          {
+            "id": 1405054,
+            "title": "The R.M. (2003)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "greed slowly turns friends against each other",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Sour Grapes shows a jackpot turning two close cousins into bitter enemies and Lak Yawm Ya Zalem has a greedy man betraying his friend, while the other results, such as True Friends and Turning 30, have nothing about greed dividing friends."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Sour Grapes is about a jackpot that sets two close cousins against each other and Lak Yawm Ya Zalem is about a greedy man who betrays his friend, while the other list mostly has films that share the words \"turn\" or \"friend\"."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 33171729,
+            "title": "True Friends (1954)"
+          },
+          {
+            "id": 27546169,
+            "title": "Turn of Faith (2001)"
+          },
+          {
+            "id": 1699911,
+            "title": "Turn Left, Turn Right (2003)"
+          },
+          {
+            "id": 4306406,
+            "title": "My Best Friend Is a Vampire (1988)"
+          },
+          {
+            "id": 28293855,
+            "title": "Turning 30 (2011)"
+          },
+          {
+            "id": 7642474,
+            "title": "The Turning (1992)"
+          },
+          {
+            "id": 24577926,
+            "title": "The Boy Friend (1926)"
+          },
+          {
+            "id": 26941666,
+            "title": "Tomka and His Friends (1977)"
+          },
+          {
+            "id": 35630780,
+            "title": "Turn Me On, Goddammit (2011)"
+          },
+          {
+            "id": 24975131,
+            "title": "Turn on to Love (1969)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 34943174,
+            "title": "Area Boys (2008)"
+          },
+          {
+            "id": 8855335,
+            "title": "Lak Yawm Ya Zalem"
+          },
+          {
+            "id": 25507521,
+            "title": "Made for Each Other (2009)"
+          },
+          {
+            "id": 2262145,
+            "title": "Sour Grapes (1998)"
+          },
+          {
+            "id": 28875276,
+            "title": "Crucible of Terror (1971)"
+          },
+          {
+            "id": 23174965,
+            "title": "The Butler's Dilemma (1943)"
+          },
+          {
+            "id": 15025803,
+            "title": "Headrush (2003)"
+          },
+          {
+            "id": 30899685,
+            "title": "The Lesser Evil (1998)"
+          },
+          {
+            "id": 2177168,
+            "title": "Chain of Fools (2000)"
+          },
+          {
+            "id": 31326554,
+            "title": "The Bad Bunch (1973)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "the children of immigrants, torn between their parents' traditions and the life around them",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Everywhere and Nowhere is exactly about a young man between his Pakistani family and London life, and Festival of Lights, Left Luggage and Children of the Stork come close, while the other list has only Children of Invention."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Everywhere and Nowhere is exactly about a young man between his Pakistani family's traditions and London life, and Festival of Lights and Left Luggage come close, while the other list has only Children of Invention about an immigrant family."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 29281218,
+            "title": "Torn (2009)"
+          },
+          {
+            "id": 26896223,
+            "title": "All My Life (2008)"
+          },
+          {
+            "id": 25780238,
+            "title": "Children of Invention (2009)"
+          },
+          {
+            "id": 9234454,
+            "title": "The Best Day of My Life (2002)"
+          },
+          {
+            "id": 10300664,
+            "title": "Children (2006)"
+          },
+          {
+            "id": 2728573,
+            "title": "Life is a long quiet river (1988)"
+          },
+          {
+            "id": 9328245,
+            "title": "Life of the Party (2005)"
+          },
+          {
+            "id": 24543059,
+            "title": "Mukhaputa"
+          },
+          {
+            "id": 33030261,
+            "title": "Around the Boree Log (1925)"
+          },
+          {
+            "id": 28030619,
+            "title": "Slices of Life (2010)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 17062866,
+            "title": "Times and Winds (2006)"
+          },
+          {
+            "id": 2728573,
+            "title": "Life is a long quiet river (1988)"
+          },
+          {
+            "id": 31207302,
+            "title": "Festival of Lights (2010)"
+          },
+          {
+            "id": 20259032,
+            "title": "The Children (2008)"
+          },
+          {
+            "id": 35013163,
+            "title": "Semillas que el mar arrastra (2008)"
+          },
+          {
+            "id": 31601288,
+            "title": "Everywhere and Nowhere (2011)"
+          },
+          {
+            "id": 1688639,
+            "title": "They're a Weird Mob (1966)"
+          },
+          {
+            "id": 26735500,
+            "title": "All the Kind Strangers (1974)"
+          },
+          {
+            "id": 4127710,
+            "title": "Left Luggage (1998)"
+          },
+          {
+            "id": 32440494,
+            "title": "Children of the Stork"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "the loneliness of a long journey through space",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Love, Solaris and Gravity, all about isolation in space, take the first three places, while the other list has mostly unrelated journeys and only Space Battleship Yamato as a long space voyage."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Love, Solaris and Gravity, all about isolation in space, take the first three places, while the other list has mostly unrelated films such as Long Day's Journey into Night and only Space Battleship Yamato has a long space voyage."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 31306817,
+            "title": "Long Day's Journey into Night (1973)"
+          },
+          {
+            "id": 25127240,
+            "title": "Space Chimps 2: Zartog Strikes Back (2010)"
+          },
+          {
+            "id": 16686643,
+            "title": "One Small Step: The Story of the Space Chimps (1995)"
+          },
+          {
+            "id": 27852285,
+            "title": "The Final Journey (2010)"
+          },
+          {
+            "id": 21062404,
+            "title": "The long way out (2009)"
+          },
+          {
+            "id": 10943778,
+            "title": "Love's Long Journey (2005)"
+          },
+          {
+            "id": 5527653,
+            "title": "Space Amoeba (1970)"
+          },
+          {
+            "id": 2681496,
+            "title": "Such a Long Journey (1998)"
+          },
+          {
+            "id": 19139672,
+            "title": "Space Battleship Yamato (1977)"
+          },
+          {
+            "id": 22649123,
+            "title": "The Wind Journeys (2009)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 4845813,
+            "title": "Love (2011)"
+          },
+          {
+            "id": 20181213,
+            "title": "Solaris (1972)"
+          },
+          {
+            "id": 30294906,
+            "title": "Gravity (2013)"
+          },
+          {
+            "id": 12698909,
+            "title": "Journey to the 7th Planet (1962)"
+          },
+          {
+            "id": 16593269,
+            "title": "Moscow-Cassiopeia (1974)"
+          },
+          {
+            "id": 4338909,
+            "title": "Countdown (1968)"
+          },
+          {
+            "id": 26587696,
+            "title": "Orkkuka Vallappozhum (2009)"
+          },
+          {
+            "id": 17024723,
+            "title": "The Book of Stars (2000)"
+          },
+          {
+            "id": 18382722,
+            "title": "PROXIMA"
+          },
+          {
+            "id": 33623750,
+            "title": "The Loneliest Planet (2011)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "a small town where everybody keeps the same guilty secret",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Never Take Sweets from a Stranger, in second place, shows a small town closing ranks to protect a guilty man, while the other list mostly has films that only share the words \"small town\" or \"secret\"."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Never Take Sweets from a Stranger, in second place, shows a small town closing ranks to protect a guilty man, while the other list mostly just repeats the words \"small town\" or \"secret\"."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 9362655,
+            "title": "Small Town Gay Bar (2006)"
+          },
+          {
+            "id": 22037963,
+            "title": "Small Town Saturday Night (2009)"
+          },
+          {
+            "id": 1290182,
+            "title": "Everybody Has a Little Secret (2004)"
+          },
+          {
+            "id": 23917609,
+            "title": "A Killing in a Small Town (1990)"
+          },
+          {
+            "id": 9253157,
+            "title": "Small Town Girl (1936)"
+          },
+          {
+            "id": 16927051,
+            "title": "Small Town Girl (1953)"
+          },
+          {
+            "id": 15830828,
+            "title": "The Embryo Hunts In Secret (1966)"
+          },
+          {
+            "id": 14954930,
+            "title": "New In Town (2009)"
+          },
+          {
+            "id": 4853679,
+            "title": "Everybody Famous! (2000)"
+          },
+          {
+            "id": 6455349,
+            "title": "Spring in a Small Town (1948)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 16937946,
+            "title": "Our Town (2007)"
+          },
+          {
+            "id": 28145596,
+            "title": "Never Take Sweets from a Stranger (1960)"
+          },
+          {
+            "id": 8863232,
+            "title": "The Town (1945)"
+          },
+          {
+            "id": 3055521,
+            "title": "Magic Town (1947)"
+          },
+          {
+            "id": 19932254,
+            "title": "Wanted (1967)"
+          },
+          {
+            "id": 17372206,
+            "title": "Bunker Hill"
+          },
+          {
+            "id": 4650872,
+            "title": "Disorganized Crime (1989)"
+          },
+          {
+            "id": 31095423,
+            "title": "Caught Plastered (1931)"
+          },
+          {
+            "id": 23917609,
+            "title": "A Killing in a Small Town (1990)"
+          },
+          {
+            "id": 25922706,
+            "title": "Fog Island (1945)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "the guilt of a soldier who came home when his comrades did not",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Identity Unknown, about the only survivor of four soldiers visiting the families of the dead, and The Rack, about a guilt-ridden returned prisoner, come close to the query, while the other list is mostly unrelated films such as They Came From Beyond Space."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Identity Unknown, The Rack and Coming Home are about troubled soldiers who return from war, the first as the only survivor of his group, while the other list is mostly unrelated films such as Along Came Jones and Father Came Too!"
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 15370691,
+            "title": "A Soldier Speaks after Death (1966)"
+          },
+          {
+            "id": 34444042,
+            "title": "Coming Home (2012)"
+          },
+          {
+            "id": 30804626,
+            "title": "The Soldier's Food (1942)"
+          },
+          {
+            "id": 25232018,
+            "title": "They Came From Beyond Space (1967)"
+          },
+          {
+            "id": 12706080,
+            "title": "Along Came Jones (1945)"
+          },
+          {
+            "id": 13457871,
+            "title": "Father Came Too! (1964)"
+          },
+          {
+            "id": 6392747,
+            "title": "A Home Too Far (1990)"
+          },
+          {
+            "id": 28260594,
+            "title": "At Home by Myself...With You (2009)"
+          },
+          {
+            "id": 7241577,
+            "title": "Home, Sweet Home (1914)"
+          },
+          {
+            "id": 25072141,
+            "title": "Returned: Child Soldiers of Nepal's Maoist Army (2008)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 34088384,
+            "title": "Return (2010)"
+          },
+          {
+            "id": 15221159,
+            "title": "Bumbarash (1971)"
+          },
+          {
+            "id": 22292130,
+            "title": "Flashback (1969)"
+          },
+          {
+            "id": 18571155,
+            "title": "When Johnny Comes Marching Home (1942)"
+          },
+          {
+            "id": 26736842,
+            "title": "Identity Unknown (1945)"
+          },
+          {
+            "id": 5257744,
+            "title": "Some Kind of Hero (1982)"
+          },
+          {
+            "id": 23150423,
+            "title": "The Rack (1956)"
+          },
+          {
+            "id": 103011,
+            "title": "Coming Home (1978)"
+          },
+          {
+            "id": 10514354,
+            "title": "Ezra (2007)"
+          },
+          {
+            "id": 15264095,
+            "title": "Springfield Rifle (1952)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "an unlikely friendship between a grumpy old person and a child",
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Three Quarter Moon is exactly about a grumpy ageing taxi driver befriended by a six-year-old girl, while the other list has only looser friendships with adults who are not old and grumpy, such as A Very Serious Person and Just Like the Son."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Three Quarter Moon is exactly about a grumpy ageing taxi driver and a six-year-old girl, while A Very Serious Person, Just Like the Son and My First Mister have unlikely friendships but no grumpy old person."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 21605606,
+            "title": "The Sleeping Child (2004)"
+          },
+          {
+            "id": 15749688,
+            "title": "A Very Serious Person (2006)"
+          },
+          {
+            "id": 27671577,
+            "title": "Eighteen Year-Old, Uniform's Breast (2003)"
+          },
+          {
+            "id": 14452341,
+            "title": "Bureau of Missing Persons (1933)"
+          },
+          {
+            "id": 26729192,
+            "title": "Cathy's Child (1979)"
+          },
+          {
+            "id": 32068821,
+            "title": "Old School New School (2011)"
+          },
+          {
+            "id": 20138604,
+            "title": "Old Sequoia (1945)"
+          },
+          {
+            "id": 22768591,
+            "title": "Just Like the Son (2006)"
+          },
+          {
+            "id": 2676601,
+            "title": "Dickie Roberts: Former Child Star (2003)"
+          },
+          {
+            "id": 3016738,
+            "title": "My First Mister (2001)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 33124,
+            "title": "Wild Strawberries (1957)"
+          },
+          {
+            "id": 21165146,
+            "title": "Grumpy (1930)"
+          },
+          {
+            "id": 561350,
+            "title": "Children on Their Birthdays (2002)"
+          },
+          {
+            "id": 33597212,
+            "title": "Three Quarter Moon (2011)"
+          },
+          {
+            "id": 23438376,
+            "title": "Paper Man (2009)"
+          },
+          {
+            "id": 11135832,
+            "title": "Kitaab (1977)"
+          },
+          {
+            "id": 11855663,
+            "title": "Peppermint Soda (1977)"
+          },
+          {
+            "id": 26889567,
+            "title": "Restless (2011)"
+          },
+          {
+            "id": 1934018,
+            "title": "Grumpy Old Men (1993)"
+          },
+          {
+            "id": 22465691,
+            "title": "Lovers and Lollipops (1956)"
+          }
+        ]
+      }
+    },
+    {
+      "category": "theme",
+      "query": "a warm, funny Christmas with a chaotic family",
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "All I Want for Christmas, The Most Wonderful Time of the Year, The Perfect Holiday and Christmas in Paradise are warm comedies about messy families at Christmas, while the other list has mainly A Flintstone Family Christmas and fills its top places with dramas such as The Christmas Wish and Christmas at Maxwell's."
+        },
+        {
+          "answer": "keyword",
+          "reason": "A Flintstone Family Christmas is a warm, funny Christmas in a chaotic family and Christmas Do-Over is a family comedy in second place, while the other list opens with three dramas before reaching The Most Wonderful Time of the Year and All I Want for Christmas."
+        }
+      ],
+      "top": {
+        "keyword": [
+          {
+            "id": 25065935,
+            "title": "The Christmas Wish (1998)"
+          },
+          {
+            "id": 8487305,
+            "title": "Christmas Do-Over (2006)"
+          },
+          {
+            "id": 8545989,
+            "title": "A Christmas Carol (2000)"
+          },
+          {
+            "id": 11021486,
+            "title": "Christmas at Maxwell's (2006)"
+          },
+          {
+            "id": 12211624,
+            "title": "A Flintstone Family Christmas (1993)"
+          },
+          {
+            "id": 25083700,
+            "title": "Christmas in Canaan (2009)"
+          },
+          {
+            "id": 5639713,
+            "title": "Casper's Haunted Christmas (2000)"
+          },
+          {
+            "id": 20267384,
+            "title": "Christmas Story (2007)"
+          },
+          {
+            "id": 25040465,
+            "title": "Stealing Christmas (2003)"
+          },
+          {
+            "id": 25052421,
+            "title": "A Dennis the Menace Christmas (2007)"
+          }
+        ],
+        "semantic": [
+          {
+            "id": 29717684,
+            "title": "Christmas with a Capital C (2010)"
+          },
+          {
+            "id": 2261684,
+            "title": "One Magic Christmas (1985)"
+          },
+          {
+            "id": 20267384,
+            "title": "Christmas Story (2007)"
+          },
+          {
+            "id": 25557070,
+            "title": "The Most Wonderful Time of the Year (2008)"
+          },
+          {
+            "id": 12813263,
+            "title": "All I Want for Christmas (1991)"
+          },
+          {
+            "id": 12121822,
+            "title": "A Christmas Carol (2009)"
+          },
+          {
+            "id": 16639443,
+            "title": "Reckless (1995)"
+          },
+          {
+            "id": 30476388,
+            "title": "Christmas in Paradise (2007)"
+          },
+          {
+            "id": 31769079,
+            "title": "Lovely, Still (2008)"
+          },
+          {
+            "id": 13861985,
+            "title": "The Perfect Holiday (2007)"
+          }
+        ]
+      }
+    }
+  ]
+}
