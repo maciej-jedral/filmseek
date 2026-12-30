@@ -9,21 +9,17 @@ from filmseek.download import DownloadError, download
 from filmseek.embed import count_missing_embeddings, embed_films
 from filmseek.embedder import get_embedder
 from filmseek.evaluate import (
-    FILMS_FOUND_BY_LLM_FILE,
-    FILMS_FOUND_BY_SEARCH_FILE,
+    EXPECTED_FILMS_QUERIES_FILE,
     VARIANTS,
     Outcome,
     QueriesError,
-    answer_keys,
     by_category,
     check_films_exist,
     evaluate,
-    find_unjudged,
-    read_judgements,
     read_queries,
     summarise,
 )
-from filmseek.films import count_films, find_film
+from filmseek.films import count_films
 from filmseek.load import MINIMUM_WORDS, load
 from filmseek.migrate import migrate
 from filmseek.results import RESULTS_DIRECTORY, save_results
@@ -45,9 +41,6 @@ def main() -> None:
         action="store_true",
         help=f"also write the results to {RESULTS_DIRECTORY}/, one file for each kind of search",
     )
-    commands.add_parser(
-        "unjudged", help="print the films that searches found and nobody has judged"
-    )
     arguments = parser.parse_args()
 
     match arguments.command:
@@ -59,8 +52,6 @@ def main() -> None:
             run_embed()
         case "evaluate":
             run_evaluate(arguments.save)
-        case "unjudged":
-            run_unjudged()
         case _:
             parser.error(f"unknown command: {arguments.command}")
 
@@ -112,12 +103,11 @@ def run_evaluate(save: bool) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
-            keys = answer_keys(queries, read_judgements(FILMS_FOUND_BY_SEARCH_FILE))
-            check_films_exist(connection, keys)
+            queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
+            check_films_exist(connection, queries)
             outcomes: dict[str, list[Outcome]] = {}
             for name, search in VARIANTS.items():
-                outcomes[name] = evaluate(connection, embedder, queries, keys, search)
+                outcomes[name] = evaluate(connection, embedder, queries, search)
                 print_evaluation(name, outcomes[name])
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))
@@ -131,40 +121,20 @@ def run_evaluate(save: bool) -> None:
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
     print(f"\n{name} search, {len(outcomes)} queries; times are medians in milliseconds")
-    print(f"{'':10}{'independent list':>18}{'extended list':>18}")
     print(
-        f"{'':10}{'recall@10':>10}{'MRR@10':>8}{'recall@10':>10}{'MRR@10':>8}{'precision@10':>14}"
+        f"{'':10}{'recall@10':>10}{'MRR@10':>8}{'precision@10':>14}"
         f"{'total':>7}{'embed':>7}{'database':>10}"
     )
     for label, group in by_category(outcomes).items():
         summary = summarise(group)
         print(
-            f"{label:10}{summary.independent.recall:10.2f}{summary.independent.reciprocal_rank:8.2f}"
-            f"{summary.extended.recall:10.2f}{summary.extended.reciprocal_rank:8.2f}"
+            f"{label:10}{summary.score.recall:10.2f}{summary.score.reciprocal_rank:8.2f}"
             f"{summary.precision:14.2f}"
             f"{summary.total_ms:7.0f}{summary.embedding_ms:7.0f}{summary.database_ms:10.0f}"
         )
 
-    print(f"Films in the top 10 that nobody has judged: {sum(len(o.unjudged) for o in outcomes)}")
     print("Missed:")
     for outcome in outcomes:
         if outcome.missed:
             titles = ", ".join(film.title for film in outcome.missed)
             print(f"  [{outcome.category}] {outcome.query}: {titles}")
-
-
-def run_unjudged() -> None:
-    embedder = get_embedder()
-    with connect(get_settings().database_url) as connection:
-        try:
-            queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
-            keys = answer_keys(queries, read_judgements(FILMS_FOUND_BY_SEARCH_FILE))
-            unjudged = find_unjudged(connection, embedder, queries, keys)
-        except (QueriesError, EmbeddingsMissingError) as error:
-            sys.exit(str(error))
-        for query, film_ids in unjudged.items():
-            print(f"\n## {query}")
-            for film_id in film_ids:
-                film = find_film(connection, film_id)
-                assert film is not None
-                print(f"{film.id} {film.title} ({film.year}): {film.plot}")

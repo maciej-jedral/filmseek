@@ -35,16 +35,17 @@ Now search by meaning: <http://localhost:8100/search?q=toys+come+alive+when+thei
 without embeddings.
 
 To measure how well each kind of search finds the expected films of the 30 queries in
-[`evaluation/answer-key/films-found-by-llm.yaml`](evaluation/answer-key/films-found-by-llm.yaml):
+[`evaluation/find-expected-films/queries.yaml`](evaluation/find-expected-films/queries.yaml):
 
 ```sh
 docker compose run --rm app filmseek evaluate
 ```
 
-Add `--save` to keep the results as files in [`evaluation/results/`](evaluation/results).
+Add `--save` to keep the results as files in [`evaluation/find-expected-films/results/`](evaluation/find-expected-films/results).
 
-[The search test](evaluation/README.md) describes the queries, the expected films and the reasons behind them.
-Many of the expected films are judged by an LLM, and no person has checked those judgements.
+A second test, which is not built yet, will let an LLM pick the better of two lists of results.
+[The search tests](evaluation/README.md) describes both, and the reasons behind them.
+An LLM found the expected films, and no person has checked each of them.
 
 The checks that CI runs:
 

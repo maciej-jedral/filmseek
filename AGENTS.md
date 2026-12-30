@@ -9,24 +9,23 @@ and ideas that nobody has agreed to build in `docs/ideas.md`.
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
-Spec `docs/specs/0002-compare-searches.md` adds a second search test and saved results; its T1 and
+Spec `docs/specs/0002-pick-better-results.md` adds a second search test and saved results; its T1 and
 T2 are built.
 
 ## Code and commands
 
 - `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
   `settings.py`, `films.py` and `search.py` (queries). Embeddings: `embedder.py` (the model), `embed.py`.
-  Measuring: `evaluate.py`, with the queries in `evaluation/answer-key/films-found-by-llm.yaml`; `results.py` saves the results.
-  `compare_searches.py` reads the queries of the compare-searches test, `evaluation/compare-searches/queries.yaml`: never reword
+  Measuring: `evaluate.py`, with the queries in `evaluation/find-expected-films/queries.yaml`; `results.py` saves the results.
+  `pick_better_results.py` reads the queries of the pick-better-results test, `evaluation/pick-better-results/queries.yaml`: never reword
   them, and run none of them through a search before they are merged.
   Loading: `download.py`, `corpus.py`, `cleaning.py`, `load.py`. A schema change is a new numbered SQL file in `migrations/`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
 - `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
-  a query or remove an expected film; films are added only as `evaluation/README.md` describes.
-  `filmseek unjudged` lists the films that a search found and nobody has judged.
-  `evaluate --save` rewrites `evaluation/results/`, one file per kind of search. Each step that changes the search
+  a query or change its expected films.
+  `evaluate --save` rewrites `evaluation/find-expected-films/results/`, one file per kind of search. Each step that changes the search
   saves again and lists a new file in `evaluation/README.md`.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
   `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.

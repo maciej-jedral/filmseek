@@ -1,64 +1,48 @@
 {
   "search": "hybrid",
-  "saved_at": "2026-12-30T16:42:52+00:00",
+  "saved_at": "2026-12-30T17:48:03+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
     "overall": {
-      "independent": {
+      "score": {
         "recall": 0.3638888888888889,
         "reciprocal_rank": 0.28809523809523807
       },
-      "extended": {
-        "recall": 0.3726190476190476,
-        "reciprocal_rank": 0.2992063492063492
-      },
-      "precision": 0.08666666666666667,
-      "total_ms": 336.3326664998567,
-      "embedding_ms": 24.063333500180306,
-      "database_ms": 311.4356029996088
+      "precision": 0.07666666666666667,
+      "total_ms": 476.2359700007437,
+      "embedding_ms": 38.85390300001745,
+      "database_ms": 331.95735100071033
     },
     "plot": {
-      "independent": {
-        "recall": 0.0,
-        "reciprocal_rank": 0.0
-      },
-      "extended": {
+      "score": {
         "recall": 0.0,
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 692.8506740000557,
-      "embedding_ms": 22.162776000186568,
-      "database_ms": 666.9560764999005
+      "total_ms": 769.9066600007427,
+      "embedding_ms": 43.54049050016329,
+      "database_ms": 726.3445490007143
     },
     "exact": {
-      "independent": {
+      "score": {
         "recall": 0.9,
         "reciprocal_rank": 0.6476190476190476
       },
-      "extended": {
-        "recall": 0.9,
-        "reciprocal_rank": 0.6476190476190476
-      },
-      "precision": 0.17,
-      "total_ms": 97.4356905003333,
-      "embedding_ms": 24.308559000473906,
-      "database_ms": 61.75405049998517
+      "precision": 0.16,
+      "total_ms": 96.84806550103531,
+      "embedding_ms": 27.910285499274323,
+      "database_ms": 74.64118800089636
     },
     "theme": {
-      "independent": {
+      "score": {
         "recall": 0.19166666666666665,
         "reciprocal_rank": 0.21666666666666667
       },
-      "extended": {
-        "recall": 0.21785714285714286,
-        "reciprocal_rank": 0.25
-      },
-      "precision": 0.09000000000000001,
-      "total_ms": 490.3805710000597,
-      "embedding_ms": 25.246145999972214,
-      "database_ms": 461.81324100052734
+      "precision": 0.07,
+      "total_ms": 571.9745900005364,
+      "embedding_ms": 58.662960000219755,
+      "database_ms": 522.4211690001539
     }
   },
   "queries": [
@@ -120,8 +104,7 @@
           "id": 18640799,
           "title": "Ghajini (2008)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -173,8 +156,7 @@
           "id": 232711,
           "title": "The Truman Show (1998)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -226,8 +208,7 @@
           "id": 31351,
           "title": "The Straight Story (1999)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -279,8 +260,7 @@
           "id": 24048632,
           "title": "Buried (2010)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -332,8 +312,7 @@
           "id": 12685170,
           "title": "Lars and the Real Girl (2007)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -385,8 +364,7 @@
           "id": 401839,
           "title": "Good bye, Lenin! (2003)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -438,8 +416,7 @@
           "id": 350908,
           "title": "Kind Hearts and Coronets (1949)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -491,8 +468,7 @@
           "id": 7074043,
           "title": "Misery (1990)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -544,8 +520,7 @@
           "id": 14941280,
           "title": "Ratatouille (2007)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "plot",
@@ -597,8 +572,7 @@
           "id": 3754316,
           "title": "Waking Ned Devine (1998)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "exact",
@@ -645,8 +619,7 @@
           "title": "Yandé Codou, la griotte de Senghor (2008)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -693,8 +666,7 @@
           "title": "Short Night of the Glass Dolls (1971)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -746,8 +718,7 @@
           "id": 3746,
           "title": "Blade Runner (1982)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "exact",
@@ -794,8 +765,7 @@
           "title": "Cosmic Voyage (1996)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -842,8 +812,7 @@
           "title": "1941 (1979)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -890,8 +859,7 @@
           "title": "The Fox of Glenarvon (1941)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -938,8 +906,7 @@
           "title": "Snow Buddies (2008)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -986,8 +953,7 @@
           "title": "Fragile Machine (2005)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -1034,8 +1000,7 @@
           "title": "White Mane (1952)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "exact",
@@ -1082,8 +1047,7 @@
           "title": "Gas (1981)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "theme",
@@ -1143,8 +1107,7 @@
           "id": 7053488,
           "title": "The Story of Three Loves (1953)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1216,8 +1179,7 @@
           "id": 905533,
           "title": "The Bedford Incident (1965)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1264,8 +1226,7 @@
           "title": "Uncommon Women and Others (1978)"
         }
       ],
-      "missed": [],
-      "unjudged": []
+      "missed": []
     },
     {
       "category": "theme",
@@ -1341,8 +1302,7 @@
           "id": 25016098,
           "title": "U Me Aur Hum (2008)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1402,8 +1362,7 @@
           "id": 23904207,
           "title": "Guzaarish (2010)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1455,8 +1414,7 @@
           "id": 1765026,
           "title": "Chocolat (2000)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1524,8 +1482,7 @@
           "id": 2964301,
           "title": "Together (2003)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1577,8 +1534,7 @@
           "id": 369682,
           "title": "Lost in Translation (2003)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1642,8 +1598,7 @@
           "id": 8505878,
           "title": "Electric Shadows (2005)"
         }
-      ],
-      "unjudged": []
+      ]
     },
     {
       "category": "theme",
@@ -1703,8 +1658,7 @@
           "id": 5307150,
           "title": "The Lost Battalion (2001)"
         }
-      ],
-      "unjudged": []
+      ]
     }
   ]
 }
