@@ -1,5 +1,5 @@
-# What the judges of the pick-better-results test answered, after "A" and "B" were replaced by the
-# searches they stood for. Written by `filmseek pick-better-results record`: do not edit it.
+# What the judges of the judge-found-films test answered, after "A" and "B" were replaced by the
+# searches they stood for. Written by `filmseek judge-found-films record`: do not edit it.
 - query: Bungle Bungles
   top:
     keyword: [2898822, 11251963, 7014541, 35790646, 19963092, 34454332, 1370930, 25851079, 9995174, 2450375]

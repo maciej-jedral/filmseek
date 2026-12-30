@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from filmseek.evaluate import FilmTitle, Outcome, Summary, by_category, summarise
-from filmseek.pick_better_results import (
+from filmseek.judge_found_films import (
     PAIRS,
     RoundAnswer,
     Tally,
@@ -18,7 +18,7 @@ from filmseek.pick_better_results import (
 )
 
 RESULTS_DIRECTORY = Path("evaluation/find-expected-films/results")
-BETTER_RESULTS_FILE = Path("evaluation/pick-better-results/results.json")
+FOUND_FILMS_RESULTS_FILE = Path("evaluation/judge-found-films/results.json")
 
 
 @dataclass(frozen=True)
@@ -78,7 +78,7 @@ class ComparedQuery:
 
 @dataclass(frozen=True)
 class SavedComparisons:
-    """The content of the file of the pick-better-results test."""
+    """The content of the file of the judge-found-films test."""
 
     saved_at: str
     films: int
@@ -122,7 +122,7 @@ def save_comparisons(
     embedding_model: str,
     verdicts: list[Verdict],
 ) -> None:
-    """Write the results of the pick-better-results test, over any older ones."""
+    """Write the results of the judge-found-films test, over any older ones."""
     rounds_agree, judged_in_two_rounds = count_agreements(verdicts)
     by_query: dict[str, list[Verdict]] = {}
     for verdict in verdicts:

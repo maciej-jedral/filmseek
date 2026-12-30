@@ -27,7 +27,7 @@ plot:
 """
 
 
-BETTER_RESULTS_QUERIES = """
+FOUND_FILMS_QUERIES = """
 plot:
   - query: winter
 exact:
@@ -88,12 +88,10 @@ def project(
     (tmp_path / "queries.yaml").write_text(QUERIES, encoding="utf-8")
     monkeypatch.setattr(cli, "EXPECTED_FILMS_QUERIES_FILE", tmp_path / "queries.yaml")
     monkeypatch.setattr(cli, "RESULTS_DIRECTORY", tmp_path / "results")
-    (tmp_path / "better-results-queries.yaml").write_text(BETTER_RESULTS_QUERIES, encoding="utf-8")
-    monkeypatch.setattr(
-        cli, "BETTER_RESULTS_QUERIES_FILE", tmp_path / "better-results-queries.yaml"
-    )
+    (tmp_path / "found-films-queries.yaml").write_text(FOUND_FILMS_QUERIES, encoding="utf-8")
+    monkeypatch.setattr(cli, "FOUND_FILMS_QUERIES_FILE", tmp_path / "found-films-queries.yaml")
     monkeypatch.setattr(cli, "JUDGE_ANSWERS_FILE", tmp_path / "judge-answers.yaml")
-    monkeypatch.setattr(cli, "BETTER_RESULTS_FILE", tmp_path / "better-results.json")
+    monkeypatch.setattr(cli, "FOUND_FILMS_RESULTS_FILE", tmp_path / "found-films-results.json")
     monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
     monkeypatch.setattr(cli, "get_settings", lambda: settings)
     return tmp_path
@@ -127,16 +125,16 @@ def test_saving_again_replaces_the_files(project: Path, monkeypatch: pytest.Monk
     assert json.loads(file.read_text(encoding="utf-8"))["films"] == 20
 
 
-def test_the_commands_of_the_pick_better_results_test_work_together(
+def test_the_commands_of_the_judge_found_films_test_work_together(
     project: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     # For both queries, semantic and hybrid search give identical lists; the other 4 differ.
-    run(monkeypatch, "pick-better-results", "prepare", "--queries", "1")
+    run(monkeypatch, "judge-found-films", "prepare", "--queries", "1")
     output = capsys.readouterr().out
     assert "Wrote 2 packets" in output
     assert "2 more comparisons need a verdict" in output
 
-    packets = project / "data/pick-better-results"
+    packets = project / "data/judge-found-films"
     pairs = json.loads((packets / "pairs.json").read_text(encoding="utf-8"))
     for number in (1, 2):
         # The judges always prefer what is not keyword search.
@@ -149,13 +147,13 @@ def test_the_commands_of_the_pick_better_results_test_work_together(
             for packet in pairs
         ]
         (packets / f"round-{number}/answers.yaml").write_text(json.dumps(given), encoding="utf-8")
-    run(monkeypatch, "pick-better-results", "record", "--judge", "a-model")
+    run(monkeypatch, "judge-found-films", "record", "--judge", "a-model")
     assert "Recorded 2 comparisons" in capsys.readouterr().out
 
     run(monkeypatch, "evaluate", "--save")
     assert "keyword against semantic, 2 queries: no clear winner" in capsys.readouterr().out
 
-    text = (project / "better-results.json").read_text(encoding="utf-8")
+    text = (project / "found-films-results.json").read_text(encoding="utf-8")
     saved = json.loads(text)
     assert (saved["films"], saved["embedding_model"]) == (20, "fake")
     assert (saved["rounds_agree"], saved["judged_in_two_rounds"]) == (2, 2)
@@ -190,5 +188,5 @@ def test_the_number_of_queries_to_prepare_must_be_positive(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     with pytest.raises(SystemExit):
-        run(monkeypatch, "pick-better-results", "prepare", "--queries", "0")
+        run(monkeypatch, "judge-found-films", "prepare", "--queries", "0")
     assert "--queries" in capsys.readouterr().err

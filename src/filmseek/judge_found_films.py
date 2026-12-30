@@ -1,4 +1,4 @@
-"""The pick-better-results test: which of two searches gives the better results?
+"""The judge-found-films test: which of two searches gives the better results?
 
 This module knows the comparisons and what their verdicts add up to. judging.py exchanges files with
 the judges.
@@ -17,8 +17,8 @@ from pydantic import BaseModel, Field, TypeAdapter
 from filmseek.embedder import Embedder
 from filmseek.evaluate import TOP, VARIANTS, FilmTitle, film_title
 
-BETTER_RESULTS_QUERIES_FILE = Path("evaluation/pick-better-results/queries.yaml")
-JUDGE_ANSWERS_FILE = Path("evaluation/pick-better-results/judge-answers.yaml")
+FOUND_FILMS_QUERIES_FILE = Path("evaluation/judge-found-films/queries.yaml")
+JUDGE_ANSWERS_FILE = Path("evaluation/judge-found-films/judge-answers.yaml")
 
 # The searches that are compared, by their fixed names in VARIANTS. A verdict is about these names,
 # so it stays valid when another search becomes the default.
@@ -108,7 +108,7 @@ class Tally:
 
 
 def read_comparison_queries(file: Path) -> dict[str, list[ComparisonQuery]]:
-    """Read the queries of the pick-better-results test, grouped by category."""
+    """Read the queries of the judge-found-films test, grouped by category."""
     adapter = TypeAdapter(dict[str, list[ComparisonQuery]])
     return adapter.validate_python(yaml.safe_load(file.read_text(encoding="utf-8")))
 

@@ -40,7 +40,7 @@ Two tests compare the searches, each with its own 30 queries: descriptions of a 
 
 - **Find expected films:** each query has a fixed list of films that a good search should return. Recall@10 is the share
   of them in the top ten. MRR@10 shows how high the first one is.
-- **Pick better results:** an LLM reads the top tens of two searches, without knowing which search made which, and picks
+- **Judge found films:** an LLM reads the top tens of two searches, without knowing which search made which, and picks
   the better one. It judges twice, with the two lists swapped, and a search wins only if it is picked both times.
 
 | Search | Recall@10 | MRR@10 | Median time | Wins against keyword | Wins against semantic |
