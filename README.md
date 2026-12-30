@@ -44,7 +44,7 @@ docker compose run --rm app filmseek evaluate
 Add `--save` to keep the results as files in [`evaluation/results/`](evaluation/results).
 
 [The search test](evaluation/README.md) describes the queries, the expected films and the reasons behind them.
-Many of the expected films are judged by an LLM, and no person has checked those judgements.
+An LLM found the expected films, and no person has checked each of them.
 
 The checks that CI runs:
 

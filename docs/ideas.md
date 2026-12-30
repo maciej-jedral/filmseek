@@ -13,7 +13,7 @@ Rough ideas for better search. None is agreed or planned: to build one, talk it 
 | **Better keyword ranking** (BM25) | Rare words count for more than common ones, which Postgres does not do by itself | Which Postgres extension does it need? |
 
 An LLM could also do the re-ranking. It is slower and usually paid, and the test might favour it, because an LLM
-judged many of the expected films.
+found the expected films.
 
 **Testing them.** Try one idea at a time. The more ideas are tested on the same 30 queries, the more likely one wins
 by luck. The 30 new queries of [spec 0002](specs/0002-compare-searches.md) will help.

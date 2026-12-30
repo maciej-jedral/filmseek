@@ -9,9 +9,7 @@ from filmseek import cli
 from filmseek.embed import embed_films
 from filmseek.evaluate import (
     VARIANTS,
-    Judgements,
     TestQuery,
-    answer_keys,
     evaluate,
 )
 from filmseek.results import save_results
@@ -34,13 +32,11 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
 ) -> None:
     list(embed_films(sample_films, embedder))
     queries = {
-        "exact": [TestQuery(query="policeman", films={5: "Dust (1932)"})],
+        "exact": [TestQuery(query="policeman", films={4: "Copper (1978)", 5: "Dust (1932)"})],
         "plot": [TestQuery(query="winter", films={8: "Snowed In (2003)"})],
     }
-    keys = answer_keys(queries, [Judgements(query="policeman", fits={4: "Copper (1978)"})])
     outcomes = {
-        name: evaluate(sample_films, embedder, queries, keys, search)
-        for name, search in VARIANTS.items()
+        name: evaluate(sample_films, embedder, queries, search) for name, search in VARIANTS.items()
     }
     directory = tmp_path / "results"
 
@@ -53,8 +49,7 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
     assert (keyword["films"], keyword["embedding_model"]) == (20, "fake")
     assert list(keyword["summaries"]) == ["overall", "exact", "plot"]
     exact = keyword["summaries"]["exact"]
-    assert exact["independent"] == {"recall": 0, "reciprocal_rank": 0}
-    assert exact["extended"] == {"recall": 0.5, "reciprocal_rank": 1}
+    assert exact["score"] == {"recall": 0.5, "reciprocal_rank": 1}
     assert exact["precision"] == 0.1
     assert exact["total_ms"] > 0 and exact["database_ms"] > 0 and exact["embedding_ms"] == 0
     assert keyword["queries"][0] == {
@@ -62,13 +57,12 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
         "query": "policeman",
         "top": [{"id": 4, "title": "Copper (1978)"}],
         "missed": [{"id": 5, "title": "Dust (1932)"}],
-        "unjudged": [],
     }
 
     text = files[1].read_text(encoding="utf-8")
     winter = json.loads(text)["queries"][1]
     assert winter["top"][0] == {"id": 8, "title": "Snowed In (2003)"}
-    assert (len(winter["top"]), len(winter["unjudged"])) == (10, 9)
+    assert len(winter["top"]) == 10
     assert not any(film.plot in text for film in SAMPLE_FILMS)
 
 
@@ -83,9 +77,7 @@ def project(
     """A folder with small test queries, which the command line uses with the invented films."""
     list(embed_films(sample_films, embedder))
     (tmp_path / "films-found-by-llm.yaml").write_text(QUERIES, encoding="utf-8")
-    (tmp_path / "films-found-by-search.yaml").write_text("[]", encoding="utf-8")
     monkeypatch.setattr(cli, "FILMS_FOUND_BY_LLM_FILE", tmp_path / "films-found-by-llm.yaml")
-    monkeypatch.setattr(cli, "FILMS_FOUND_BY_SEARCH_FILE", tmp_path / "films-found-by-search.yaml")
     monkeypatch.setattr(cli, "RESULTS_DIRECTORY", tmp_path / "results")
     monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
     monkeypatch.setattr(cli, "get_settings", lambda: Settings(database_url=database_url))

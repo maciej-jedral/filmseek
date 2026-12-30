@@ -24,8 +24,7 @@ T2 are built.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
 - `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
-  a query or remove an expected film; films are added only as `evaluation/README.md` describes.
-  `filmseek unjudged` lists the films that a search found and nobody has judged.
+  a query or change its expected films.
   `evaluate --save` rewrites `evaluation/results/`, one file per kind of search. Each step that changes the search
   saves again and lists a new file in `evaluation/README.md`.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,

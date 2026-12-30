@@ -65,7 +65,7 @@ def search(
     connection: DatabaseConnection,
     embedder: Annotated[Embedder, Depends(get_embedder)],
     q: SearchText,
-    # Stays keyword until the owner picks a default from the three search tests of spec 0002.
+    # Stays keyword until the owner picks a default from both search tests of spec 0002.
     mode: SearchMode = SearchMode.KEYWORD,
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
 ) -> list[SearchResult]:

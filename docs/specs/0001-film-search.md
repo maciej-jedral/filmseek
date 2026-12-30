@@ -58,8 +58,8 @@ fails at it, and anyone who watches films can judge the results.
 **Measuring**
 
 - **R12.** One command runs every test query through every kind of search and prints, overall and per category:
-  recall@10 and MRR@10 on the independent and on the extended list, precision@10, and the median response time.
-  It also prints the queries where an expected film was missed, and how many top-10 films nobody has judged.
+  recall@10, MRR@10, precision@10, and the median response time. It also prints the queries where an expected film
+  was missed.
   From T7 it covers semantic and hybrid with whole plots and with chunks, and from T8 exact search against the
   index. Every variant stays runnable here after a default is chosen.
 - **R13.** The README reports those numbers for every kind of search, with and without chunking, and for exact
@@ -123,26 +123,15 @@ names or terms, and themes or moods. The agent drafts them; the owner corrects a
 scores are looked at. The wording of the queries never changes after that. `evaluation/README.md`
 describes the test and the reasons behind it.
 
-**Expected films.** Each query has two lists, and both are reported:
-
-- *Independent*: films the agent finds by reading and text-searching the raw plots with many different words, not
-  with the project's own search. The owner accepts the list, and then it is frozen. The first version was
-  made before any scores were seen; the more thorough second one was made after. Films the agent knows only from
-  search results do not go in.
-- *Extended*: the independent list plus the films that the searches found and the agent judged to fit. The agent
-  takes the top 30 of each kind of search for the theme queries and the top 10 for the others, mixes them, and
-  judges each film from its plot without seeing which search found it: fits, partly fits, or does not fit.
-  Only "fits" counts. Films are added, never removed. T6-T8 do the same for the films their new kind of
-  search brings, before its scores are looked at.
-
-`filmseek unjudged` lists the films to judge, and every judgement is kept in `evaluation/answer-key/films-found-by-search.yaml`. No
-person checks them; the agent judges a random 40 a second time without seeing its first answers, and
-`evaluation/README.md` reports how often the two agree.
+**Expected films.** The agent finds them by reading and text-searching the raw plots with many different words, not
+with the project's own search. The owner accepts the list, and then it is frozen. The first version was made before
+any scores were seen; the more thorough second one was made after. Films the agent knows only from search results do
+not go in.
 
 **Measures.** Recall@10 is the share of a query's expected films found in the top 10; a query with more than
 ten expected films counts as having ten, because no search could find more. MRR@10 averages `1 / position` of
 the first expected film, or 0 if there is none in the top 10. Precision@10 is the share of the top 10 that is
-on the extended list. It compares kinds of search only: a query that one film fits cannot score above 0.1.
+expected. It compares kinds of search only: a query that one film fits cannot score above 0.1.
 All are averaged over queries.
 
 **Chunking.** Plots that do not fit the model are split into pieces of at most 400 tokens, overlapping by 50,
@@ -156,10 +145,8 @@ pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and 
 
 **Choosing defaults.** Fixed before measuring, so that noise does not decide:
 
-- Recall@10 and MRR@10 below are those on the extended list. If the independent list points the other way, the
-  README says that there is no clear winner.
 - `mode` is keyword in T3 and semantic in T4. From T5 it is keyword, which had the highest recall@10. It stays so
-  until the owner picks the default from all three search tests, as
+  until the owner picks the default from both search tests, as
   [spec 0002](0002-compare-searches.md) describes.
 - Chunking becomes the default only if it raises semantic recall@10 by at least 0.05.
 - The index is kept only if it cuts the median total time by at least 20% and returns at least 95% of exact
@@ -181,10 +168,9 @@ locally.
   terms restrict use with AI.
 - **Measure before improving** — test queries come before hybrid, chunking and the index, so each of those is
   judged by numbers.
-- **Two lists of expected films** — the independent one does not depend on our searches but misses good films; the
-  extended one credits those, but only the ones a search found. Together they show how far to trust a result.
-- **The agent judges, not the owner** — quicker, and needs no paid API. The cost is that no person has checked
-  the judgements, and the README says so.
+- **One list of expected films** — it does not depend on our searches, but misses good films. A second list, with the
+  fitting films that the searches found, was tried and removed: of 978 judged films only 3 fitted, and the order of
+  the searches stayed the same.
 - **About 30 queries** — enough to see large differences and small enough to check by hand. The README says
   that small differences prove nothing at this size.
 
@@ -208,8 +194,8 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T2. Download, clean and load the films; `GET /films/{id}` (R1-R4, R7).
 - [x] T3. Keyword search (R5, R6).
 - [x] T4. Embeddings and semantic search. Time a sample before the full run (R8, R10, R11).
-- [x] T5. Test queries, checked by the owner, the two lists of expected films, and `evaluate` (R12).
-- [x] T6. Hybrid search, its new films judged, measured, the results saved with `evaluate --save`.
-- [ ] T7. Chunking, its new films judged, measured, the results saved.
-- [ ] T8. HNSW index, its new films judged, measured, the results saved.
+- [x] T5. Test queries, checked by the owner, the expected films, and `evaluate` (R12).
+- [x] T6. Hybrid search, measured, the results saved with `evaluate --save`.
+- [ ] T7. Chunking, measured, the results saved.
+- [ ] T8. HNSW index, measured, the results saved.
 - [ ] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.

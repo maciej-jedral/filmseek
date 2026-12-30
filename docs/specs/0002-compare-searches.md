@@ -15,15 +15,15 @@ the search.
 
 ## Goals
 
-- A third test: on 30 new queries, an LLM says which of two result lists is better.
-- Three results shown together: independent list, extended list, compare searches. The owner picks the default.
+- A second test: on 30 new queries, an LLM says which of two result lists is better.
+- Both results shown together: expected films and compare searches. The owner picks the default.
 - The latest results of every kind of search kept in the repo, and the earlier ones in its Git history.
 - A visitor understands from the README how the searches are tested and how far to trust it.
 
 ## Non-goals
 
 - A results page. That is spec 0003, which reads the files saved here.
-- One combined score for the three tests.
+- One combined score for the two tests.
 - A command or CI job that calls an LLM, and paid APIs. The judging happens in a Claude Code session.
 - A person checking the verdicts.
 - Comparing the results of the vector index from T8 of spec 0001. It is meant to make search faster, not better.
@@ -40,7 +40,7 @@ the search.
 
 - **R3.** `evaluation/compare-searches/queries.yaml` holds 30 queries: 10 plot, 10 exact, 10 theme. It is merged
   before any search runs them, and their wording never changes. None repeats a query of
-  `films-found-by-llm.yaml`, or was written from a film on an extended list.
+  `films-found-by-llm.yaml`, or was written from one of its expected films.
 - **R4.** `filmseek compare-searches prepare` writes a packet for every comparison that has no valid verdict, twice,
   with the sides swapped the second time. A packet does not say which search made which list. `--queries N` limits
   this to the first N queries that still need a verdict, taken evenly from the three categories.
@@ -56,13 +56,13 @@ the search.
 
 **Explaining it**
 
-- **R9.** The README has a table with the latest results of the three tests and says in a few sentences how each
+- **R9.** The README has a table with the latest results of the two tests and says in a few sentences how each
   works. `evaluation/README.md` has the details, the limits and how to run the compare-searches test.
 
 ## Design
 
 **Saved files.** Each is JSON with: the kind of search, date and time, number of films, embedding model; the scores and
-times overall and per category; and for each of the 30 queries the top ten, missed and unjudged films. The Git commit
+times overall and per category; and for each of the 30 queries the top ten and the missed films. The Git commit
 that changes a file shows which code made it. A comparison result belongs to two searches, so once that test exists,
 `--save` also writes `compare-searches.json`: the counts, and for each of its 30 queries the top tens, the verdicts and the
 reasons.
@@ -106,8 +106,8 @@ saved result need not be measured again; only the times differ. The vector index
 approximate, and rebuilding it can change a few results, so the compare-searches test always uses exact search. Judging
 again could give other verdicts, which is why they are saved. The README reports how often the two rounds agree.
 
-**Choosing the default `mode`.** This replaces the `mode` rule in spec 0001: the owner decides after seeing all
-three results, and the README gives the reason in one or two sentences. When the tests disagree, it says so. Until
+**Choosing the default `mode`.** This replaces the `mode` rule in spec 0001: the owner decides after seeing
+both results, and the README gives the reason in one or two sentences. When the tests disagree, it says so. Until
 the owner decides, the default stays as it is. The owner may decide again after T7. The rules for chunking and the
 index do not change.
 
@@ -115,13 +115,13 @@ index do not change.
 
 - **Compare lists, do not grade films** — grading films repeats precision@10. A comparison judges the list as a
   person sees it.
-- **Only a relative result** — the judge cannot see a good film that both searches missed. The two lists of
-  expected films cover that.
+- **Only a relative result** — the judge cannot see a good film that both searches missed. The expected
+  films cover that.
 - **Judge in a Claude Code session** — no script or API key to maintain. The cost is that a visitor cannot repeat
   the judging with one command, so the instructions and every verdict are in the repo.
 - **Two rounds with swapped sides** — LLM judges can favour a position. A preference that changes with the order is
   not one.
-- **The owner decides, not a formula** — three tests can disagree. Writing the reason down keeps the choice honest.
+- **The owner decides, not a formula** — two tests can disagree. Writing the reason down keeps the choice honest.
 - **One file per kind of search, not per milestone** — each result is stored once, and a new search is a new file. All
   files are rewritten together, so that the times come from one run.
 - **Results in Git** — free, versioned with the code, and readable by the page of spec 0003.

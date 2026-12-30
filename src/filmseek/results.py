@@ -16,7 +16,6 @@ class QueryResult:
     query: str
     top: list[FilmTitle]
     missed: list[FilmTitle]
-    unjudged: list[FilmTitle]
 
 
 @dataclass(frozen=True)
@@ -66,5 +65,4 @@ def query_result(outcome: Outcome) -> QueryResult:
         query=outcome.query,
         top=outcome.top,
         missed=outcome.missed,
-        unjudged=outcome.unjudged,
     )
