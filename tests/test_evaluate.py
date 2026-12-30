@@ -4,8 +4,8 @@ import pytest
 from filmseek.cli import print_evaluation
 from filmseek.embed import embed_films
 from filmseek.evaluate import (
-    EXPECTED_FILMS_FILE,
-    JUDGED_FILMS_FILE,
+    FILMS_FOUND_BY_LLM_FILE,
+    FILMS_FOUND_BY_SEARCH_FILE,
     VARIANTS,
     FilmTitle,
     Judgements,
@@ -177,8 +177,8 @@ def test_an_expected_film_that_is_not_loaded_is_refused(
 
 
 def test_the_projects_queries_and_judgements_can_be_read() -> None:
-    queries = read_queries(EXPECTED_FILMS_FILE)
+    queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
 
     assert list(queries) == ["plot", "exact", "theme"]
     assert all(len(group) == 10 for group in queries.values())
-    assert len(answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))) == 30
+    assert len(answer_keys(queries, read_judgements(FILMS_FOUND_BY_SEARCH_FILE))) == 30

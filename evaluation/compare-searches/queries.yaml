@@ -1,0 +1,66 @@
+# The queries of the compare-searches test (docs/specs/0002-compare-searches.md). No search had run them when they
+# were written, and their wording never changes. ../README.md tells how they were made.
+#
+# written_from is the film that a query was written from. It only shows that the two sets of queries do not
+# overlap: it is not an expected film, and the judges never see it.
+
+# Plot descriptions that avoid the plot's own words.
+plot:
+  - query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out mankind
+    written_from: {id: 7055037, title: Fukkatsu no hi (1980)}
+  - query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on his life policy
+    written_from: {id: 26699606, title: Santhanagopalam (1994)}
+  - query: a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son
+    written_from: {id: 16768321, title: The Open Road (2008)}
+  - query: two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops
+    written_from: {id: 35790646, title: Andipatti Arasampatti (2002)}
+  - query: a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her
+    written_from: {id: 18932671, title: The Other Side of Midnight (1977)}
+  - query: a woman spends years proving that the charmer who shared her home killed her elderly relative
+    written_from: {id: 23746718, title: Citizen Jane (2009)}
+  - query: a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking
+    written_from: {id: 15820119, title: Even Pigeons Go To Heaven (2007)}
+  - query: an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her husband
+    written_from: {id: 30217005, title: Beware of Pity (1946)}
+  - query: con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects to meet
+    written_from:
+      id: 20026897
+      title: The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks (1924)
+  - query: a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive
+    written_from: {id: 26847622, title: Revathikkoru Pavakkutty (1986)}
+
+# Exact names or terms that belong to the film's story.
+exact:
+  - query: Knights who say Ni
+    written_from: {id: 19701, title: Monty Python and the Holy Grail (1974)}
+  - query: Valletta
+    written_from: {id: 958387, title: Final Justice (1984)}
+  - query: planet Sakaar
+    written_from: {id: 17288991, title: Planet Hulk (2010)}
+  - query: motocross race
+    written_from: {id: 2572733, title: "You're a Good Sport, Charlie Brown (1975)"}
+  - query: Captain Chaos
+    written_from: {id: 555629, title: The Cannonball Run (1981)}
+  - query: Bungle Bungles
+    written_from: {id: 35003456, title: The Outback (2012)}
+  - query: Tommy Gnosis
+    written_from: {id: 15782460, title: Hedwig and the Angry Inch (2001)}
+  - query: Texas Western Miners
+    written_from: {id: 2004939, title: Glory Road (2006)}
+  - query: Largo al factotum
+    written_from: {id: 10597070, title: The Barber of Seville (1944)}
+  - query: Loch Ness monster
+    written_from: {id: 1771007, title: The Private Life of Sherlock Holmes (1970)}
+
+# Themes and moods, not written from any film.
+theme:
+  - query: childhood friends who have grown apart and no longer know what to say to each other
+  - query: the quiet grief of parents after the death of their child
+  - query: finding a new purpose in life after retirement
+  - query: greed slowly turns friends against each other
+  - query: the children of immigrants, torn between their parents' traditions and the life around them
+  - query: the loneliness of a long journey through space
+  - query: a small town where everybody keeps the same guilty secret
+  - query: the guilt of a soldier who came home when his comrades did not
+  - query: an unlikely friendship between a grumpy old person and a child
+  - query: a warm, funny Christmas with a chaotic family

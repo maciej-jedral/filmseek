@@ -1,4 +1,4 @@
-# 0002. Side-by-side test and saved results
+# 0002. Compare-searches test and saved results
 
 - **Status:** Accepted
 - **Date:** 2026-12-30
@@ -16,7 +16,7 @@ the search.
 ## Goals
 
 - A third test: on 30 new queries, an LLM says which of two result lists is better.
-- Three results shown together: independent list, extended list, side by side. The owner picks the default.
+- Three results shown together: independent list, extended list, compare searches. The owner picks the default.
 - The latest results of every kind of search kept in the repo, and the earlier ones in its Git history.
 - A visitor understands from the README how the searches are tested and how far to trust it.
 
@@ -26,7 +26,7 @@ the search.
 - One combined score for the three tests.
 - A command or CI job that calls an LLM, and paid APIs. The judging happens in a Claude Code session.
 - A person checking the verdicts.
-- Side-by-side comparison of the vector index from T8 of spec 0001. It is meant to make search faster, not better.
+- Comparing the results of the vector index from T8 of spec 0001. It is meant to make search faster, not better.
 
 ## Requirements
 
@@ -36,15 +36,15 @@ the search.
   kind of search, `evaluation/results/<search>.json`, such as `keyword.json`. It replaces older files.
 - **R2.** The files hold what the Design lists, with film ids and titles but never plots.
 
-**Side-by-side test**
+**Compare-searches test**
 
-- **R3.** `evaluation/side-by-side-queries.yaml` holds 30 queries: 10 plot, 10 exact, 10 theme. It is merged
+- **R3.** `evaluation/compare-searches/queries.yaml` holds 30 queries: 10 plot, 10 exact, 10 theme. It is merged
   before any search runs them, and their wording never changes. None repeats a query of
-  `expected-films.yaml`, or was written from a film on an extended list.
-- **R4.** `filmseek side-by-side prepare` writes a packet for every comparison that has no valid verdict, twice,
+  `films-found-by-llm.yaml`, or was written from a film on an extended list.
+- **R4.** `filmseek compare-searches prepare` writes a packet for every comparison that has no valid verdict, twice,
   with the sides swapped the second time. A packet does not say which search made which list. `--queries N` limits
   this to the first N queries that still need a verdict, taken evenly from the three categories.
-- **R5.** `filmseek side-by-side record` adds the judges' answers to `evaluation/side-by-side.yaml`. If an answer
+- **R5.** `filmseek compare-searches record` adds the judges' answers to `evaluation/compare-searches/judge-answers.yaml`. If an answer
   to a prepared packet is missing, unknown, repeated or malformed, it names the problem and writes nothing.
 - **R6.** A search wins a comparison only when both rounds prefer it. Anything else is a tie. Two identical lists
   are a tie without being judged.
@@ -57,14 +57,14 @@ the search.
 **Explaining it**
 
 - **R9.** The README has a table with the latest results of the three tests and says in a few sentences how each
-  works. `evaluation/README.md` has the details, the limits and how to run the side-by-side test.
+  works. `evaluation/README.md` has the details, the limits and how to run the compare-searches test.
 
 ## Design
 
 **Saved files.** Each is JSON with: the kind of search, date and time, number of films, embedding model; the scores and
 times overall and per category; and for each of the 30 queries the top ten, missed and unjudged films. The Git commit
-that changes a file shows which code made it. A side-by-side result belongs to two searches, so once that test exists,
-`--save` also writes `side-by-side.json`: the counts, and for each of its 30 queries the top tens, the verdicts and the
+that changes a file shows which code made it. A comparison result belongs to two searches, so once that test exists,
+`--save` also writes `compare-searches.json`: the counts, and for each of its 30 queries the top tens, the verdicts and the
 reasons.
 
 **Queries.** The agent writes them. For plot and exact queries it starts from films drawn at random from the
@@ -81,13 +81,13 @@ make a verdict outdated. Each list is a search's top ten; a shorter or empty lis
 - After T7: chunked semantic against semantic, chunked hybrid against hybrid, and the two chunked ones against each
   other. That is another 180 packets. The first verdicts stay valid, because whole-plot search does not change.
 
-**Packets.** Markdown files under `data/side-by-side/` (git-ignored, because they contain plots), in one folder per
+**Packets.** Markdown files under `data/compare-searches/` (git-ignored, because they contain plots), in one folder per
 round. A packet has a number, the query, lists A and B as titles in order, and then each different film once, with
 its year, genres and whole plot. The sides are random in round 1 and swapped in round 2. A separate file,
 `pairs.json`, holds which search is on which side and the top tens; the judges are not told about it. `prepare`
 empties the folder first, and refuses while it holds answers that are not recorded, unless given `--discard`.
 
-**Judging.** `evaluation/side-by-side.md` holds the judge's instructions, and the steps for the agent that runs the
+**Judging.** `evaluation/compare-searches/README.md` holds the judge's instructions, and the steps for the agent that runs the
 test. Fresh subagents judge about 10 packets each, given only those instructions and their packets. No subagent
 gets both rounds of a comparison. The question is: which list would help more the person who typed this query?
 Films that fit count, and count more near the top. The answer is `A`, `B` or `tie`, with a one-sentence reason that
@@ -98,12 +98,12 @@ The first run reads up to roughly 1.5 million tokens of the owner's Claude plan.
 --queries 6`, which is judged and recorded, and the agent reports the usage before continuing. Later batches work
 the same way, so an interrupted run loses at most one batch.
 
-**Verdict file.** `side-by-side.yaml` has one entry per comparison: the query, the two searches, their top tens as
+**Judge answers file.** `judge-answers.yaml` has one entry per comparison: the query, the two searches, their top tens as
 ids, both rounds' answers and reasons, the judge model and the date. A new verdict replaces the outdated one.
 
 **Repeatability.** Exact search returns the same films while the films, embeddings and code stay the same, so a
 saved result need not be measured again; only the times differ. The vector index from T8 of spec 0001 is
-approximate, and rebuilding it can change a few results, so the side-by-side test always uses exact search. Judging
+approximate, and rebuilding it can change a few results, so the compare-searches test always uses exact search. Judging
 again could give other verdicts, which is why they are saved. The README reports how often the two rounds agree.
 
 **Choosing the default `mode`.** This replaces the `mode` rule in spec 0001: the owner decides after seeing all
@@ -133,7 +133,7 @@ index do not change.
 ## Verification
 
 - R1, R2: tests with the invented films: one file per search, its content, no plot in it, an older file replaced.
-- R3: a test reads the file and checks the counts, duplicates and overlap with `expected-films.yaml`.
+- R3: a test reads the file and checks the counts, duplicates and overlap with `films-found-by-llm.yaml`.
 - R4-R8: tests with the fake embedder: swapped sides, no search name in a packet, each kind of bad answer, two
   rounds that disagree, identical lists, an outdated verdict, a recorded batch that the next `prepare --queries`
   does not repeat, and the sign test at its limit.
@@ -146,8 +146,8 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T1. `evaluate --save`, and the saved results of keyword and semantic search. Change the `mode` rule in spec
       0001, `evaluation/README.md` and the comment in `api.py`, and add saving the results to T6-T8 of spec 0001
       (R1, R2). **Before T6 of spec 0001.**
-- [ ] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
-- [ ] T3. `side-by-side prepare` and `record`, the verdicts in `evaluate` and in `side-by-side.json`, and the judge's
+- [x] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
+- [ ] T3. `compare-searches prepare` and `record`, the verdicts in `evaluate` and in `compare-searches.json`, and the judge's
       instructions (R4-R8).
 - [ ] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
 - [ ] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).

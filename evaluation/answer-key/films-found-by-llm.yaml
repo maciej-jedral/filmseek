@@ -1,6 +1,6 @@
 # The test queries for `filmseek evaluate`, each with its independent list of expected films: id -> title.
 # The films were found by text-searching and reading the plots, not with this project's searches.
-# This file is frozen. README.md tells why, and judged-films.yaml holds the films that were added later.
+# This file is frozen. ../README.md tells why, and films-found-by-search.yaml holds the films that were added later.
 
 # Plot descriptions that avoid the plot's own words.
 plot:

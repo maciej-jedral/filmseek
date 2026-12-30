@@ -11,8 +11,8 @@ from pydantic import BaseModel, Field, TypeAdapter
 from filmseek.embedder import Embedder
 from filmseek.search import SearchResult, hybrid_search, keyword_search, semantic_search
 
-EXPECTED_FILMS_FILE = Path("evaluation/expected-films.yaml")
-JUDGED_FILMS_FILE = Path("evaluation/judged-films.yaml")
+FILMS_FOUND_BY_LLM_FILE = Path("evaluation/answer-key/films-found-by-llm.yaml")
+FILMS_FOUND_BY_SEARCH_FILE = Path("evaluation/answer-key/films-found-by-search.yaml")
 # The 10 in recall@10 and MRR@10.
 TOP = 10
 # How many films of each search are judged. Themes have more films that fit, so they go deeper.
