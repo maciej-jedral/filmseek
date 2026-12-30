@@ -5,8 +5,8 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
-from filmseek.evaluate import FilmTitle, Outcome, Summary, by_category, summarise
-from filmseek.judge_found_films import (
+from filmseek.evaluation.evaluate import FilmTitle, Outcome, Summary, by_category, summarise
+from filmseek.evaluation.judge_found_films import (
     PAIRS,
     RoundAnswer,
     Tally,
@@ -17,6 +17,7 @@ from filmseek.judge_found_films import (
     tally,
 )
 
+# Relative to the working directory, which is the repo, not to this folder.
 EXPECTED_FILMS_RESULTS = Path("evaluation/find-expected-films/results")
 FOUND_FILMS_RESULTS = Path("evaluation/judge-found-films/results")
 

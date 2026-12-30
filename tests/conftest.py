@@ -6,9 +6,9 @@ from fastapi.testclient import TestClient
 from psycopg.conninfo import make_conninfo
 
 from filmseek.api import app
-from filmseek.database import connect
-from filmseek.embedder import get_embedder
-from filmseek.migrate import migrate
+from filmseek.database.connection import connect
+from filmseek.database.migrate import migrate
+from filmseek.search.embedder import get_embedder
 from filmseek.settings import Settings, get_settings
 from tests.fake_embedder import FakeEmbedder
 from tests.sample_films import SAMPLE_FILMS

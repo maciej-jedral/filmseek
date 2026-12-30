@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from filmseek.download import DownloadError, download
+from filmseek.loading.download import DownloadError, download
 
 CONTENT = b"forty-two thousand films"
 SHA256 = hashlib.sha256(CONTENT).hexdigest()

@@ -3,7 +3,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from filmseek.migrate import migrate
+from filmseek.database.migrate import migrate
 
 
 def table_exists(connection: psycopg.Connection, name: str) -> bool:

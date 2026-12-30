@@ -2,8 +2,8 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
-from filmseek.embed import embed_films
-from filmseek.search import SearchResult, fuse
+from filmseek.search.embed import embed_films
+from filmseek.search.search import SearchResult, fuse
 from tests.fake_embedder import FakeEmbedder
 
 

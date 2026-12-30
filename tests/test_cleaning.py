@@ -1,6 +1,6 @@
 import pytest
 
-from filmseek.cleaning import clean_plot, clean_text
+from filmseek.loading.cleaning import clean_plot, clean_text
 
 
 @pytest.mark.parametrize(

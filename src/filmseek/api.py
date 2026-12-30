@@ -6,10 +6,10 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import StringConstraints
 
-from filmseek.database import connect
-from filmseek.embedder import Embedder, get_embedder
+from filmseek.database.connection import connect
 from filmseek.films import Film, find_film
-from filmseek.search import (
+from filmseek.search.embedder import Embedder, get_embedder
+from filmseek.search.search import (
     EmbeddingsMissingError,
     SearchMode,
     SearchResult,

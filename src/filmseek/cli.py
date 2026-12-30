@@ -7,12 +7,9 @@ from pathlib import Path
 
 import psycopg
 
-from filmseek.corpus import CORPUS_SHA256, CORPUS_URL
-from filmseek.database import connect
-from filmseek.download import DownloadError, download
-from filmseek.embed import count_missing_embeddings, embed_films
-from filmseek.embedder import Embedder, get_embedder
-from filmseek.evaluate import (
+from filmseek.database.connection import connect
+from filmseek.database.migrate import migrate
+from filmseek.evaluation.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
     VARIANTS,
     Outcome,
@@ -23,8 +20,7 @@ from filmseek.evaluate import (
     read_queries,
     summarise,
 )
-from filmseek.films import count_films
-from filmseek.judge_found_films import (
+from filmseek.evaluation.judge_found_films import (
     FOUND_FILMS_QUERIES_FILE,
     JUDGE_ANSWERS_FILE,
     PAIRS,
@@ -39,16 +35,20 @@ from filmseek.judge_found_films import (
     still_to_judge,
     tally,
 )
-from filmseek.judging import JudgingError, prepare, record
-from filmseek.load import MINIMUM_WORDS, load
-from filmseek.migrate import migrate
-from filmseek.results import (
+from filmseek.evaluation.judging import JudgingError, prepare, record
+from filmseek.evaluation.results import (
     EXPECTED_FILMS_RESULTS,
     FOUND_FILMS_RESULTS,
     save_comparisons,
     save_results,
 )
-from filmseek.search import EmbeddingsMissingError
+from filmseek.films import count_films
+from filmseek.loading.corpus import CORPUS_SHA256, CORPUS_URL
+from filmseek.loading.download import DownloadError, download
+from filmseek.loading.load import MINIMUM_WORDS, load
+from filmseek.search.embed import count_missing_embeddings, embed_films
+from filmseek.search.embedder import Embedder, get_embedder
+from filmseek.search.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
 
 

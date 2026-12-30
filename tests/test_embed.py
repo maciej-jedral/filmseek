@@ -1,6 +1,6 @@
 import psycopg
 
-from filmseek.embed import count_missing_embeddings, embed_films
+from filmseek.search.embed import count_missing_embeddings, embed_films
 from tests.fake_embedder import FakeEmbedder
 
 
