@@ -44,7 +44,7 @@ the search.
 - **R4.** `filmseek compare-searches prepare` writes a packet for every comparison that has no valid verdict, twice,
   with the sides swapped the second time. A packet does not say which search made which list. `--queries N` limits
   this to the first N queries that still need a verdict, taken evenly from the three categories.
-- **R5.** `filmseek compare-searches record` adds the judges' answers to `evaluation/compare-searches/verdicts.yaml`. If an answer
+- **R5.** `filmseek compare-searches record` adds the judges' answers to `evaluation/compare-searches/judge-answers.yaml`. If an answer
   to a prepared packet is missing, unknown, repeated or malformed, it names the problem and writes nothing.
 - **R6.** A search wins a comparison only when both rounds prefer it. Anything else is a tie. Two identical lists
   are a tie without being judged.
@@ -98,7 +98,7 @@ The first run reads up to roughly 1.5 million tokens of the owner's Claude plan.
 --queries 6`, which is judged and recorded, and the agent reports the usage before continuing. Later batches work
 the same way, so an interrupted run loses at most one batch.
 
-**Verdict file.** `verdicts.yaml` has one entry per comparison: the query, the two searches, their top tens as
+**Judge answers file.** `judge-answers.yaml` has one entry per comparison: the query, the two searches, their top tens as
 ids, both rounds' answers and reasons, the judge model and the date. A new verdict replaces the outdated one.
 
 **Repeatability.** Exact search returns the same films while the films, embeddings and code stay the same, so a
