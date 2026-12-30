@@ -1,5 +1,15 @@
 # What was decided about the films that searches found and that are not on the independent lists.
-# Judged by Claude, an LLM. No person has checked it. README.md tells how.
+#
+# How it was filled:
+# 1. Every kind of search ran every query: the best 30 films for a theme, the best 10 for the others.
+# 2. Films already on the independent list in expected-films.yaml were skipped.
+# 3. Claude, an LLM, judged the rest without seeing which search had found them. No person has checked it.
+# 4. Every decision was saved here, as id -> title:
+#      fits    added to the expected films, which makes the extended list
+#      partly  counts as wrong
+#      no      counts as wrong; kept so that the film is not reported as unjudged
+#
+# README.md tells the reasons, and how far to trust it.
 
 - query: a man who cannot hold on to anything he has just learned tracks down whoever took his beloved from him
   'no':
