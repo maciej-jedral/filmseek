@@ -1,6 +1,7 @@
 import argparse
 import sys
 import time
+from datetime import UTC, datetime
 
 from filmseek.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.database import connect
@@ -8,12 +9,13 @@ from filmseek.download import DownloadError, download
 from filmseek.embed import count_missing_embeddings, embed_films
 from filmseek.embedder import get_embedder
 from filmseek.evaluate import (
-    JUDGEMENTS_FILE,
-    QUERIES_FILE,
+    EXPECTED_FILMS_FILE,
+    JUDGED_FILMS_FILE,
     VARIANTS,
     Outcome,
     QueriesError,
     answer_keys,
+    by_category,
     check_films_exist,
     evaluate,
     find_unjudged,
@@ -21,9 +23,10 @@ from filmseek.evaluate import (
     read_queries,
     summarise,
 )
-from filmseek.films import find_film
+from filmseek.films import count_films, find_film
 from filmseek.load import MINIMUM_WORDS, load
 from filmseek.migrate import migrate
+from filmseek.results import RESULTS_DIRECTORY, save_results
 from filmseek.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
 
@@ -34,7 +37,14 @@ def main() -> None:
     commands.add_parser("migrate", help="bring the database schema up to date")
     commands.add_parser("load", help="download the films and load them into the database")
     commands.add_parser("embed", help="make embeddings for the films that have none")
-    commands.add_parser("evaluate", help="measure every kind of search with the test queries")
+    evaluate_parser = commands.add_parser(
+        "evaluate", help="measure every kind of search with the test queries"
+    )
+    evaluate_parser.add_argument(
+        "--save",
+        action="store_true",
+        help=f"also write the results to {RESULTS_DIRECTORY}/, one file for each kind of search",
+    )
     commands.add_parser(
         "unjudged", help="print the films that searches found and nobody has judged"
     )
@@ -48,7 +58,7 @@ def main() -> None:
         case "embed":
             run_embed()
         case "evaluate":
-            run_evaluate()
+            run_evaluate(arguments.save)
         case "unjudged":
             run_unjudged()
         case _:
@@ -98,38 +108,39 @@ def run_embed() -> None:
             )
 
 
-def run_evaluate() -> None:
+def run_evaluate(save: bool) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(QUERIES_FILE)
-            keys = answer_keys(queries, read_judgements(JUDGEMENTS_FILE))
+            queries = read_queries(EXPECTED_FILMS_FILE)
+            keys = answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))
             check_films_exist(connection, keys)
+            outcomes: dict[str, list[Outcome]] = {}
             for name, search in VARIANTS.items():
-                print_evaluation(name, evaluate(connection, embedder, queries, keys, search))
+                outcomes[name] = evaluate(connection, embedder, queries, keys, search)
+                print_evaluation(name, outcomes[name])
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))
+        films = count_films(connection)
+
+    # Only now, so that all the files come from one complete run.
+    if save:
+        files = save_results(RESULTS_DIRECTORY, datetime.now(UTC), films, embedder.model, outcomes)
+        print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
 
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
-    # dict.fromkeys removes duplicates and, unlike a set, keeps the order.
-    categories = dict.fromkeys(outcome.category for outcome in outcomes)
-    rows = {"overall": outcomes} | {
-        category: [outcome for outcome in outcomes if outcome.category == category]
-        for category in categories
-    }
-
     print(f"\n{name} search, {len(outcomes)} queries; times are medians in milliseconds")
-    print(f"{'':10}{'original list':>18}{'completed list':>18}")
+    print(f"{'':10}{'independent list':>18}{'extended list':>18}")
     print(
         f"{'':10}{'recall@10':>10}{'MRR@10':>8}{'recall@10':>10}{'MRR@10':>8}{'precision@10':>14}"
         f"{'total':>7}{'embed':>7}{'database':>10}"
     )
-    for label, group in rows.items():
+    for label, group in by_category(outcomes).items():
         summary = summarise(group)
         print(
-            f"{label:10}{summary.original.recall:10.2f}{summary.original.reciprocal_rank:8.2f}"
-            f"{summary.completed.recall:10.2f}{summary.completed.reciprocal_rank:8.2f}"
+            f"{label:10}{summary.independent.recall:10.2f}{summary.independent.reciprocal_rank:8.2f}"
+            f"{summary.extended.recall:10.2f}{summary.extended.reciprocal_rank:8.2f}"
             f"{summary.precision:14.2f}"
             f"{summary.total_ms:7.0f}{summary.embedding_ms:7.0f}{summary.database_ms:10.0f}"
         )
@@ -138,15 +149,16 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
     print("Missed:")
     for outcome in outcomes:
         if outcome.missed:
-            print(f"  [{outcome.category}] {outcome.query}: {', '.join(outcome.missed)}")
+            titles = ", ".join(film.title for film in outcome.missed)
+            print(f"  [{outcome.category}] {outcome.query}: {titles}")
 
 
 def run_unjudged() -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(QUERIES_FILE)
-            keys = answer_keys(queries, read_judgements(JUDGEMENTS_FILE))
+            queries = read_queries(EXPECTED_FILMS_FILE)
+            keys = answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))
             unjudged = find_unjudged(connection, embedder, queries, keys)
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))

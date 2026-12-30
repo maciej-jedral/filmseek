@@ -13,6 +13,12 @@ class Film:
     plot: str
 
 
+def count_films(connection: psycopg.Connection) -> int:
+    row = connection.execute("SELECT count(*) FROM films").fetchone()
+    assert row is not None
+    return row[0]
+
+
 def find_film(connection: psycopg.Connection, film_id: int) -> Film | None:
     # class_row builds a Film from each row, matching columns to fields by name.
     with connection.cursor(row_factory=class_row(Film)) as cursor:

@@ -4,9 +4,10 @@ import pytest
 from filmseek.cli import print_evaluation
 from filmseek.embed import embed_films
 from filmseek.evaluate import (
-    JUDGEMENTS_FILE,
-    QUERIES_FILE,
+    EXPECTED_FILMS_FILE,
+    JUDGED_FILMS_FILE,
     VARIANTS,
+    FilmTitle,
     Judgements,
     Outcome,
     QueriesError,
@@ -48,10 +49,10 @@ def test_the_answer_key_adds_only_the_films_that_fit() -> None:
 
     keys = answer_keys(queries, judgements)
 
-    assert keys["a"].original == {1: "One"}
-    assert keys["a"].completed == {1: "One", 2: "Two"}
+    assert keys["a"].independent == {1: "One"}
+    assert keys["a"].extended == {1: "One", 2: "Two"}
     assert keys["a"].judged == {1, 2, 3, 4}
-    assert keys["b"].completed == {9: "Nine"}
+    assert keys["b"].extended == {9: "Nine"}
 
 
 def test_a_judgement_of_an_unknown_query_is_refused() -> None:
@@ -76,13 +77,24 @@ def test_each_kind_of_search_is_measured(
     semantic = evaluate(sample_films, embedder, queries, keys, VARIANTS["semantic"])
 
     assert [outcome.category for outcome in keyword] == ["exact", "plot"]
-    # Keyword search finds only film 4, which is not on the original list.
-    assert keyword[0].original == Score(0, 0)
-    assert keyword[0].completed == Score(0.5, 1)
-    assert (keyword[0].precision, keyword[0].missed, keyword[0].unjudged) == (0.1, ["Dust"], [])
-    assert (keyword[1].completed, keyword[1].missed) == (Score(0, 0), ["Snowed In"])
-    assert (semantic[1].completed, semantic[1].missed) == (Score(1, 1), [])
+    # Keyword search finds only film 4, which is not on the independent list.
+    assert keyword[0].independent == Score(0, 0)
+    assert keyword[0].extended == Score(0.5, 1)
+    assert (keyword[0].precision, keyword[0].missed, keyword[0].unjudged) == (
+        0.1,
+        [FilmTitle(5, "Dust")],
+        [],
+    )
+    assert keyword[0].top == [FilmTitle(4, "Copper (1978)")]
+    assert (keyword[1].extended, keyword[1].missed) == (
+        Score(0, 0),
+        [FilmTitle(8, "Snowed In")],
+    )
+    assert (semantic[1].extended, semantic[1].missed) == (Score(1, 1), [])
     assert len(semantic[1].unjudged) == 9
+    assert (len(semantic[1].top), semantic[1].top[0]) == (10, FilmTitle(8, "Snowed In (2003)"))
+    # Film 3 has no known year.
+    assert FilmTitle(3, "Last Train") in semantic[1].top
     assert all(outcome.embedding_ms == 0 for outcome in keyword)
     assert all(outcome.embedding_ms > 0 and outcome.database_ms > 0 for outcome in semantic)
 
@@ -93,11 +105,12 @@ def outcome(
     return Outcome(
         category=category,
         query="a snowy inn",
-        original=Score(0, 0),
-        completed=score,
+        independent=Score(0, 0),
+        extended=score,
         precision=score.recall / 10,
-        missed=missed,
-        unjudged=unjudged,
+        top=[],
+        missed=[FilmTitle(1, title) for title in missed],
+        unjudged=[FilmTitle(2, title) for title in unjudged],
         embedding_ms=1,
         database_ms=database_ms,
     )
@@ -112,7 +125,7 @@ def test_a_summary_averages_quality_and_takes_the_median_time() -> None:
         ]
     )
 
-    assert (summary.original, summary.completed) == (Score(0, 0), Score(0.5, 0.5))
+    assert (summary.independent, summary.extended) == (Score(0, 0), Score(0.5, 0.5))
     assert summary.precision == pytest.approx(0.05)
     assert (summary.total_ms, summary.embedding_ms, summary.database_ms) == (5, 1, 4)
 
@@ -164,8 +177,8 @@ def test_an_expected_film_that_is_not_loaded_is_refused(
 
 
 def test_the_projects_queries_and_judgements_can_be_read() -> None:
-    queries = read_queries(QUERIES_FILE)
+    queries = read_queries(EXPECTED_FILMS_FILE)
 
     assert list(queries) == ["plot", "exact", "theme"]
     assert all(len(group) == 10 for group in queries.values())
-    assert len(answer_keys(queries, read_judgements(JUDGEMENTS_FILE))) == 30
+    assert len(answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))) == 30

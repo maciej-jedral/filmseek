@@ -6,7 +6,7 @@ behind it, and how far to trust it. The exact rules are in [spec 0001](../docs/s
 
 ## The queries
 
-[`queries.yaml`](queries.yaml) has ten queries of each kind, because each kind is hard in a different way:
+[`expected-films.yaml`](expected-films.yaml) has ten queries of each kind, because each kind is hard in a different way:
 
 | Kind | Example | What it tests |
 |---|---|---|
@@ -23,15 +23,15 @@ Each query has two lists of expected films, and both are scored:
 
 | List | What is in it | Strength | Weakness |
 |---|---|---|---|
-| Original | films found by text-searching and reading the plots, without this project's searches | does not depend on the searches it measures | misses good films |
-| Completed | the original list, plus films that the searches found and that fit | gives credit for good films we did not think of | scores look too high, because every added film was found by some search |
+| Independent | films found by text-searching and reading the plots, without this project's searches | does not depend on the searches it measures | misses good films |
+| Extended | the independent list, plus films that the searches found and that fit | gives credit for good films we did not think of | scores look too high, because every added film was found by some search |
 
-**Why two?** With only the original list, a good film that we did not think of counts as wrong. For example,
+**Why two?** With only the independent list, a good film that we did not think of counts as wrong. For example,
 *If I Had Known I Was a Genius* clearly fits "the burden of being an extraordinarily gifted child", but was not
 on the list. With only films that the searches found, the test would depend entirely on what it measures. When
 both lists prefer the same kind of search, the result is easier to trust. When they do not, there is no clear winner.
 
-## How the completed list is made
+## How the extended list is made
 
 1. Take the best films of each kind of search: 30 for a theme query, 10 for the others.
 2. Mix them and hide which search found which film.
@@ -49,7 +49,7 @@ both lists prefer the same kind of search, the result is easier to trust. When t
 - **What about a new kind of search?** Its films are judged in the same way before it is scored. Otherwise it
   would lose points for good films that nobody has judged yet.
 
-Every judgement is kept in [`judgements.yaml`](judgements.yaml). Of the 925 films judged for keyword and semantic search,
+Every judgement is kept in [`judged-films.yaml`](judged-films.yaml). Of the 925 films judged for keyword and semantic search,
 3 fit and 22 partly fit. `filmseek unjudged` lists the films that still need a judgement.
 
 ## The scores
@@ -62,8 +62,23 @@ Every judgement is kept in [`judgements.yaml`](judgements.yaml). Of the 925 film
 
 Recall and precision are both needed: grading only the returned films would say nothing about the ones that were missed.
 
-Recall@10 on the completed list decides which kind of search is the default. That rule was set before those
-scores were known.
+Keyword search is the default for now, because it had the highest recall@10 on the extended list. The project's
+owner will choose again once a third test, described in [spec 0002](../docs/specs/0002-side-by-side-test.md), has
+compared the searches side by side.
+
+## The saved results
+
+`filmseek evaluate --save` also writes the results to [`results/`](results), one file for each kind of search:
+
+| File | What was measured |
+|---|---|
+| [`keyword.json`](results/keyword.json) | keyword search |
+| [`semantic.json`](results/semantic.json) | semantic search on whole plots |
+
+A file holds the scores and median times, overall and per category, and for every query the top ten, the missed
+films and the films that nobody has judged. Saving again replaces all the files, so their times always come from the
+same run; Git keeps the older ones. On the same films, embeddings and code the scores stay the same, and only the
+times differ.
 
 ## How far to trust it
 
@@ -79,10 +94,10 @@ scores were known.
 - **Compare the scores; do not take them as absolute.** A recall of 0.40 does not mean that a search finds 40%
   of all good films. Good films that nobody found stay unknown.
 - **Only large differences mean something.** Thirty queries is a small test.
-- **Text-searching the plots may favour keyword search** in the original list. Trying many different words for
+- **Text-searching the plots may favour keyword search** in the independent list. Trying many different words for
   each idea makes this smaller.
-- **The wider original lists were made after the first scores were seen**, along with some search results for six queries.
-  Films known only from those results are not on the original list.
+- **The wider independent lists were made after the first scores were seen**, along with some search results for six queries.
+  Films known only from those results are not on the independent list.
 - **Hiding the search is not perfect.** Results that repeat the query's words look like keyword search.
 
 ## Further reading
