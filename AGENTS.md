@@ -1,7 +1,8 @@
 # filmseek: agent briefing
 
 Loaded into every session. It describes the current state only: update it at the end of every session that
-changes what it says. The reasons live in `docs/adr/`, the plan in `docs/specs/`.
+changes what it says. The reasons live in `docs/adr/`, the plan in `docs/specs/`,
+and ideas that nobody has agreed to build in `docs/ideas.md`.
 
 ## What this is
 
