@@ -10,7 +10,7 @@ A Python project that searches about 42,000 films by meaning: FastAPI, Postgres 
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
 Spec `docs/specs/0002-pick-better-results.md` adds a second search test and saved results; its T1 to
-T3 are built, and nothing is judged yet.
+T4 are done. Hybrid search is the default; T5 waits for chunking, T7 of spec 0001.
 
 ## Code and commands
 

@@ -30,23 +30,40 @@ CPU. You can stop it at any time; the next run continues where it stopped.
 docker compose run --rm app filmseek embed
 ```
 
-Now search by meaning: <http://localhost:8100/search?q=toys+come+alive+when+their+owner+leaves+the+room&mode=semantic>.
-`mode=hybrid` merges the results by keyword and by meaning. Without `mode`, the search is by keyword, which works
-without embeddings.
+Now search: <http://localhost:8100/search?q=toys+come+alive+when+their+owner+leaves+the+room>. This is hybrid search,
+which merges the results by keyword and by meaning. Add `&mode=keyword` or `&mode=semantic` to use only one of them.
+Keyword search works without embeddings.
 
-To measure how well each kind of search finds the expected films of the 30 queries in
-[`evaluation/find-expected-films/queries.yaml`](evaluation/find-expected-films/queries.yaml):
+## Which search is best?
+
+Two tests compare the searches, each with its own 30 queries: descriptions of a plot, exact names, and themes.
+
+- **Find expected films:** each query has a fixed list of films that a good search should return. Recall@10 is the share
+  of them in the top ten. MRR@10 shows how high the first one is.
+- **Pick better results:** an LLM reads the top tens of two searches, without knowing which search made which, and picks
+  the better one. It judges twice, with the two lists swapped, and a search wins only if it is picked both times.
+
+| Search | Recall@10 | MRR@10 | Median time | Wins against keyword | Wins against semantic |
+|---|---|---|---|---|---|
+| keyword | 0.29 | 0.20 | 129 ms | | 4, loses 14 |
+| semantic | 0.23 | 0.25 | 93 ms | 14, loses 4 | |
+| **hybrid** (the default) | **0.36** | **0.29** | 371 ms | 16, loses 4 | 7, loses 8 |
+
+The other queries are ties. Semantic and hybrid search are both clearly better than keyword search in the second test;
+between the two there is no clear winner. Hybrid is the default because it also finds the most expected films, mainly
+because it is better at exact names. It is the slowest, and it needs the embeddings.
+
+An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
+large differences. [The search tests](evaluation/README.md) has the details, the limits and every verdict.
+
+To measure the searches yourself:
 
 ```sh
 docker compose run --rm app filmseek evaluate
 ```
 
-Add `--save` to keep the results as files in [`evaluation/`](evaluation).
-
-In a second test, an LLM picks the better of two lists of results. The same command counts its verdicts, but
-nothing is judged yet.
-[The search tests](evaluation/README.md) describes both, and the reasons behind them.
-An LLM found the expected films, and no person has checked each of them.
+This runs the first test and counts the saved verdicts of the second. Add `--save` to keep the results as files in
+[`evaluation/`](evaluation). New verdicts need [a Claude Code session](evaluation/README.md#running-the-judging).
 
 The checks that CI runs:
 

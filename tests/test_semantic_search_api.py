@@ -20,16 +20,16 @@ def test_films_are_found_by_meaning(
     assert [result["id"] for result in results[1:]] == [3, 5]
 
 
-def test_keyword_search_is_the_default(
+def test_hybrid_search_is_the_default(
     client: TestClient, sample_films: psycopg.Connection, embedder: FakeEmbedder
 ) -> None:
     list(embed_films(sample_films, embedder))
 
-    # "snow" finds one film by its words, and would rank every film by meaning.
+    # "snow" finds one film by its words, so more films mean that meaning counts as well.
     default = client.get("/search", params={"q": "snow"}).json()
 
-    assert default == client.get("/search", params={"q": "snow", "mode": "keyword"}).json()
-    assert [result["title"] for result in default] == ["Snowed In"]
+    assert default == client.get("/search", params={"q": "snow", "mode": "hybrid"}).json()
+    assert (len(default), default[0]["title"]) == (10, "Snowed In")
 
 
 @pytest.mark.parametrize("mode", ["semantic", "hybrid"])
