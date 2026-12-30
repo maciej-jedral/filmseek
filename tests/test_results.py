@@ -81,12 +81,12 @@ def test_a_bad_name_is_refused(tmp_path: Path, name: str) -> None:
 
 
 def test_a_name_that_exists_needs_replace(tmp_path: Path) -> None:
-    file = results_file(tmp_path, "t5-first", replace=False)
+    file = results_file(tmp_path, "first", replace=False)
     file.touch()
 
     with pytest.raises(ResultsError, match="--replace"):
-        results_file(tmp_path, "t5-first", replace=False)
-    assert results_file(tmp_path, "t5-first", replace=True) == file
+        results_file(tmp_path, "first", replace=False)
+    assert results_file(tmp_path, "first", replace=True) == file
 
 
 @pytest.fixture

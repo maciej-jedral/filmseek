@@ -73,7 +73,7 @@ that changed the search, so that the steps can be compared later:
 
 | File | What was measured |
 |---|---|
-| [`t5-keyword-semantic.json`](results/t5-keyword-semantic.json) | keyword and semantic search on whole plots |
+| [`keyword-semantic.json`](results/keyword-semantic.json) | keyword and semantic search on whole plots |
 
 For every kind of search, a file holds the scores and median times, overall and per category, and for every query
 the top ten, the missed films and the films that nobody has judged. Running the test again on the same films and

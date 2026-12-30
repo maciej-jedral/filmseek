@@ -1,5 +1,5 @@
 {
-  "name": "t5-keyword-semantic",
+  "name": "keyword-semantic",
   "saved_at": "2026-12-30T15:54:57+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
