@@ -4,9 +4,22 @@
 30 queries, each with the films that a good search should return. This page describes the test, the reasons
 behind it, and how far to trust it. The exact rules are in [spec 0001](../docs/specs/0001-film-search.md).
 
+## The files
+
+There are two tests, and each asks a different question. An LLM helps with both.
+
+| Test | Question | File | What is in it |
+|---|---|---|---|
+| Answer key | Did the search find the films that fit? | [`films-found-by-llm.yaml`](answer-key/films-found-by-llm.yaml) | the 30 queries, each with the films Claude found without this project's searches |
+| | | [`films-found-by-search.yaml`](answer-key/films-found-by-search.yaml) | for the same queries: the films our searches found, and whether Claude decided that they fit |
+| Compare searches | Which of two searches gave the better list? | [`queries.yaml`](compare-searches/queries.yaml) | 30 other queries, without expected films. The rest of this test is not built yet |
+
+[`results/`](results) holds the scores that `filmseek evaluate` calculates. Except for the section on the
+compare-searches queries, the rest of this page is about the answer key.
+
 ## The queries
 
-[`expected-films.yaml`](expected-films.yaml) has ten queries of each kind, because each kind is hard in a different way:
+[`answer-key/films-found-by-llm.yaml`](answer-key/films-found-by-llm.yaml) has ten queries of each kind, because each kind is hard in a different way:
 
 | Kind | Example | What it tests |
 |---|---|---|
@@ -49,7 +62,7 @@ both lists prefer the same kind of search, the result is easier to trust. When t
 - **What about a new kind of search?** Its films are judged in the same way before it is scored. Otherwise it
   would lose points for good films that nobody has judged yet.
 
-Every judgement is kept in [`judged-films.yaml`](judged-films.yaml). Of the 978 films judged so far,
+Every judgement is kept in [`answer-key/films-found-by-search.yaml`](answer-key/films-found-by-search.yaml). Of the 978 films judged so far,
 3 fit and 26 partly fit. Hybrid search brought 53 of them: none fits and 4 partly fit. `filmseek unjudged` lists the
 films that still need a judgement.
 
@@ -65,7 +78,7 @@ Recall and precision are both needed: grading only the returned films would say 
 
 Keyword search is the default for now. It was chosen before hybrid search existed, because it then had the highest
 recall@10 on the extended list; hybrid search now scores higher. The project's owner will choose again once a
-third test, described in [spec 0002](../docs/specs/0002-side-by-side-test.md), has compared the searches side by side.
+second test, described in [spec 0002](../docs/specs/0002-compare-searches.md), has compared the searches side by side.
 
 ## The saved results
 
@@ -82,10 +95,10 @@ films and the films that nobody has judged. Saving again replaces all the files,
 same run; Git keeps the older ones. On the same films, embeddings and code the scores stay the same, and only the
 times differ.
 
-## The queries for the side-by-side test
+## The queries for the compare-searches test
 
-A third test, which is not built yet, will show an LLM the results of two searches and ask which are better. It has its
-own 30 queries in [`side-by-side-queries.yaml`](side-by-side-queries.yaml), again ten of each kind:
+The second test, which is not built yet, will show an LLM the results of two searches and ask which are better. It has its
+own 30 queries in [`compare-searches/queries.yaml`](compare-searches/queries.yaml), again ten of each kind:
 
 - **Plot and exact queries were written from films drawn at random**, so that they are not all famous. Claude
   read the first 50 films of a random order, most of them only in part, and chose 20 with a distinct story or a

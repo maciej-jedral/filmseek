@@ -9,15 +9,15 @@ and ideas that nobody has agreed to build in `docs/ideas.md`.
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
-Spec `docs/specs/0002-side-by-side-test.md` adds a third search test and saved results; its T1 and
+Spec `docs/specs/0002-compare-searches.md` adds a second search test and saved results; its T1 and
 T2 are built.
 
 ## Code and commands
 
 - `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
   `settings.py`, `films.py` and `search.py` (queries). Embeddings: `embedder.py` (the model), `embed.py`.
-  Measuring: `evaluate.py`, with the queries in `evaluation/expected-films.yaml`; `results.py` saves the results.
-  `side_by_side.py` reads the queries of the side-by-side test, `evaluation/side-by-side-queries.yaml`: never reword
+  Measuring: `evaluate.py`, with the queries in `evaluation/answer-key/films-found-by-llm.yaml`; `results.py` saves the results.
+  `compare_searches.py` reads the queries of the compare-searches test, `evaluation/compare-searches/queries.yaml`: never reword
   them, and run none of them through a search before they are merged.
   Loading: `download.py`, `corpus.py`, `cleaning.py`, `load.py`. A schema change is a new numbered SQL file in `migrations/`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.

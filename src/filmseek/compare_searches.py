@@ -5,10 +5,10 @@ from pydantic import BaseModel, Field, TypeAdapter
 
 from filmseek.evaluate import FilmTitle
 
-QUERIES_FILE = Path("evaluation/side-by-side-queries.yaml")
+QUERIES_FILE = Path("evaluation/compare-searches/queries.yaml")
 
 
-class SideBySideQuery(BaseModel):
+class ComparisonQuery(BaseModel):
     """A query for which a judge compares the results of two searches."""
 
     query: str = Field(min_length=1)
@@ -17,7 +17,7 @@ class SideBySideQuery(BaseModel):
     written_from: FilmTitle | None = None
 
 
-def read_side_by_side_queries(file: Path) -> dict[str, list[SideBySideQuery]]:
-    """Read the queries of the side-by-side test, grouped by category."""
-    adapter = TypeAdapter(dict[str, list[SideBySideQuery]])
+def read_comparison_queries(file: Path) -> dict[str, list[ComparisonQuery]]:
+    """Read the queries of the compare-searches test, grouped by category."""
+    adapter = TypeAdapter(dict[str, list[ComparisonQuery]])
     return adapter.validate_python(yaml.safe_load(file.read_text(encoding="utf-8")))

@@ -35,7 +35,7 @@ Now search by meaning: <http://localhost:8100/search?q=toys+come+alive+when+thei
 without embeddings.
 
 To measure how well each kind of search finds the expected films of the 30 queries in
-[`evaluation/expected-films.yaml`](evaluation/expected-films.yaml):
+[`evaluation/answer-key/films-found-by-llm.yaml`](evaluation/answer-key/films-found-by-llm.yaml):
 
 ```sh
 docker compose run --rm app filmseek evaluate

@@ -9,8 +9,8 @@ from filmseek.download import DownloadError, download
 from filmseek.embed import count_missing_embeddings, embed_films
 from filmseek.embedder import get_embedder
 from filmseek.evaluate import (
-    EXPECTED_FILMS_FILE,
-    JUDGED_FILMS_FILE,
+    FILMS_FOUND_BY_LLM_FILE,
+    FILMS_FOUND_BY_SEARCH_FILE,
     VARIANTS,
     Outcome,
     QueriesError,
@@ -112,8 +112,8 @@ def run_evaluate(save: bool) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(EXPECTED_FILMS_FILE)
-            keys = answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))
+            queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
+            keys = answer_keys(queries, read_judgements(FILMS_FOUND_BY_SEARCH_FILE))
             check_films_exist(connection, keys)
             outcomes: dict[str, list[Outcome]] = {}
             for name, search in VARIANTS.items():
@@ -157,8 +157,8 @@ def run_unjudged() -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(EXPECTED_FILMS_FILE)
-            keys = answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))
+            queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
+            keys = answer_keys(queries, read_judgements(FILMS_FOUND_BY_SEARCH_FILE))
             unjudged = find_unjudged(connection, embedder, queries, keys)
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))

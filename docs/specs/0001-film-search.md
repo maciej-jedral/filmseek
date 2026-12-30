@@ -117,7 +117,7 @@ the query with every film, until the index step.
 sum of `1 / (60 + rank)` over the lists it appears in. It uses positions, not scores, because the two kinds
 of score are not comparable. Ties are broken by film id, in every mode.
 
-**Test queries.** `evaluation/expected-films.yaml`: about 30 queries, each with a category and the ids of one or
+**Test queries.** `evaluation/answer-key/films-found-by-llm.yaml`: about 30 queries, each with a category and the ids of one or
 more expected films. Three categories of about ten: plot descriptions that avoid the plot's own words, exact
 names or terms, and themes or moods. The agent drafts them; the owner corrects and accepts them before any
 scores are looked at. The wording of the queries never changes after that. `evaluation/README.md`
@@ -135,7 +135,7 @@ describes the test and the reasons behind it.
   Only "fits" counts. Films are added, never removed. T6-T8 do the same for the films their new kind of
   search brings, before its scores are looked at.
 
-`filmseek unjudged` lists the films to judge, and every judgement is kept in `evaluation/judged-films.yaml`. No
+`filmseek unjudged` lists the films to judge, and every judgement is kept in `evaluation/answer-key/films-found-by-search.yaml`. No
 person checks them; the agent judges a random 40 a second time without seeing its first answers, and
 `evaluation/README.md` reports how often the two agree.
 
@@ -160,7 +160,7 @@ pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and 
   README says that there is no clear winner.
 - `mode` is keyword in T3 and semantic in T4. From T5 it is keyword, which had the highest recall@10. It stays so
   until the owner picks the default from all three search tests, as
-  [spec 0002](0002-side-by-side-test.md) describes.
+  [spec 0002](0002-compare-searches.md) describes.
 - Chunking becomes the default only if it raises semantic recall@10 by at least 0.05.
 - The index is kept only if it cuts the median total time by at least 20% and returns at least 95% of exact
   search's top 10.

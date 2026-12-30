@@ -1,15 +1,15 @@
+from filmseek.compare_searches import QUERIES_FILE, read_comparison_queries
 from filmseek.evaluate import (
-    EXPECTED_FILMS_FILE,
-    JUDGED_FILMS_FILE,
+    FILMS_FOUND_BY_LLM_FILE,
+    FILMS_FOUND_BY_SEARCH_FILE,
     answer_keys,
     read_judgements,
     read_queries,
 )
-from filmseek.side_by_side import QUERIES_FILE, read_side_by_side_queries
 
 
 def test_there_are_ten_different_queries_of_each_kind() -> None:
-    queries = read_side_by_side_queries(QUERIES_FILE)
+    queries = read_comparison_queries(QUERIES_FILE)
 
     assert list(queries) == ["plot", "exact", "theme"]
     assert all(len(group) == 10 for group in queries.values())
@@ -17,7 +17,7 @@ def test_there_are_ten_different_queries_of_each_kind() -> None:
 
 
 def test_plot_and_exact_queries_name_the_film_they_were_written_from() -> None:
-    queries = read_side_by_side_queries(QUERIES_FILE)
+    queries = read_comparison_queries(QUERIES_FILE)
 
     sources = [test.written_from for test in queries["plot"] + queries["exact"]]
     assert None not in sources
@@ -26,8 +26,10 @@ def test_plot_and_exact_queries_name_the_film_they_were_written_from() -> None:
 
 
 def test_the_queries_do_not_overlap_with_those_that_have_expected_films() -> None:
-    queries = read_side_by_side_queries(QUERIES_FILE)
-    keys = answer_keys(read_queries(EXPECTED_FILMS_FILE), read_judgements(JUDGED_FILMS_FILE))
+    queries = read_comparison_queries(QUERIES_FILE)
+    keys = answer_keys(
+        read_queries(FILMS_FOUND_BY_LLM_FILE), read_judgements(FILMS_FOUND_BY_SEARCH_FILE)
+    )
 
     new_queries = {test.query.casefold() for group in queries.values() for test in group}
     assert new_queries.isdisjoint(query.casefold() for query in keys)

@@ -1,5 +1,5 @@
-# The queries of the side-by-side test (docs/specs/0002-side-by-side-test.md). No search had run them when they
-# were written, and their wording never changes. README.md tells how they were made.
+# The queries of the compare-searches test (docs/specs/0002-compare-searches.md). No search had run them when they
+# were written, and their wording never changes. ../README.md tells how they were made.
 #
 # written_from is the film that a query was written from. It only shows that the two sets of queries do not
 # overlap: it is not an expected film, and the judges never see it.
