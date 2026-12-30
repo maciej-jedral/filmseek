@@ -158,8 +158,9 @@ pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and 
 
 - Recall@10 and MRR@10 below are those on the completed list. If the original list points the other way, the
   README says that there is no clear winner.
-- `mode` is keyword in T3 and semantic in T4. From T5 it is the kind with the highest recall@10, with MRR@10
-  breaking ties.
+- `mode` is keyword in T3 and semantic in T4. From T5 it is keyword, which had the highest recall@10. It stays so
+  until the owner picks the default from all three search tests, as
+  [spec 0002](0002-side-by-side-test.md) describes.
 - Chunking becomes the default only if it raises semantic recall@10 by at least 0.05.
 - The index is kept only if it cuts the median total time by at least 20% and returns at least 95% of exact
   search's top 10.
@@ -208,7 +209,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T3. Keyword search (R5, R6).
 - [x] T4. Embeddings and semantic search. Time a sample before the full run (R8, R10, R11).
 - [x] T5. Test queries, checked by the owner, the two lists of expected films, and `evaluate` (R12).
-- [ ] T6. Hybrid search, its new films judged, measured.
-- [ ] T7. Chunking, its new films judged, measured.
-- [ ] T8. HNSW index, its new films judged, measured.
+- [ ] T6. Hybrid search, its new films judged, measured, the results saved with `evaluate --save`.
+- [ ] T7. Chunking, its new films judged, measured, the results saved.
+- [ ] T8. HNSW index, its new films judged, measured, the results saved.
 - [ ] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.

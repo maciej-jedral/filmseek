@@ -1,6 +1,7 @@
 import argparse
 import sys
 import time
+from datetime import UTC, datetime
 
 from filmseek.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.database import connect
@@ -14,6 +15,7 @@ from filmseek.evaluate import (
     Outcome,
     QueriesError,
     answer_keys,
+    by_category,
     check_films_exist,
     evaluate,
     find_unjudged,
@@ -21,9 +23,10 @@ from filmseek.evaluate import (
     read_queries,
     summarise,
 )
-from filmseek.films import find_film
+from filmseek.films import count_films, find_film
 from filmseek.load import MINIMUM_WORDS, load
 from filmseek.migrate import migrate
+from filmseek.results import RESULTS_DIRECTORY, ResultsError, results_file, save_results
 from filmseek.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
 
@@ -34,11 +37,21 @@ def main() -> None:
     commands.add_parser("migrate", help="bring the database schema up to date")
     commands.add_parser("load", help="download the films and load them into the database")
     commands.add_parser("embed", help="make embeddings for the films that have none")
-    commands.add_parser("evaluate", help="measure every kind of search with the test queries")
+    evaluate_parser = commands.add_parser(
+        "evaluate", help="measure every kind of search with the test queries"
+    )
+    evaluate_parser.add_argument(
+        "--save", metavar="NAME", help=f"also write the results to {RESULTS_DIRECTORY}/NAME.json"
+    )
+    evaluate_parser.add_argument(
+        "--replace", action="store_true", help="let --save overwrite a file that exists"
+    )
     commands.add_parser(
         "unjudged", help="print the films that searches found and nobody has judged"
     )
     arguments = parser.parse_args()
+    if arguments.command == "evaluate" and arguments.replace and arguments.save is None:
+        evaluate_parser.error("--replace needs --save")
 
     match arguments.command:
         case "migrate":
@@ -48,7 +61,7 @@ def main() -> None:
         case "embed":
             run_embed()
         case "evaluate":
-            run_evaluate()
+            run_evaluate(arguments.save, arguments.replace)
         case "unjudged":
             run_unjudged()
         case _:
@@ -98,34 +111,40 @@ def run_embed() -> None:
             )
 
 
-def run_evaluate() -> None:
+def run_evaluate(save_as: str | None, replace: bool) -> None:
+    # Checked first, because the searches take a while.
+    try:
+        file = None if save_as is None else results_file(RESULTS_DIRECTORY, save_as, replace)
+    except ResultsError as error:
+        sys.exit(str(error))
+
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
             queries = read_queries(QUERIES_FILE)
             keys = answer_keys(queries, read_judgements(JUDGEMENTS_FILE))
             check_films_exist(connection, keys)
+            outcomes: dict[str, list[Outcome]] = {}
             for name, search in VARIANTS.items():
-                print_evaluation(name, evaluate(connection, embedder, queries, keys, search))
+                outcomes[name] = evaluate(connection, embedder, queries, keys, search)
+                print_evaluation(name, outcomes[name])
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))
+        films = count_films(connection)
+
+    if file is not None:
+        save_results(file, datetime.now(UTC), films, embedder.model, outcomes)
+        print(f"\nSaved the results to {file}")
 
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
-    # dict.fromkeys removes duplicates and, unlike a set, keeps the order.
-    categories = dict.fromkeys(outcome.category for outcome in outcomes)
-    rows = {"overall": outcomes} | {
-        category: [outcome for outcome in outcomes if outcome.category == category]
-        for category in categories
-    }
-
     print(f"\n{name} search, {len(outcomes)} queries; times are medians in milliseconds")
     print(f"{'':10}{'original list':>18}{'completed list':>18}")
     print(
         f"{'':10}{'recall@10':>10}{'MRR@10':>8}{'recall@10':>10}{'MRR@10':>8}{'precision@10':>14}"
         f"{'total':>7}{'embed':>7}{'database':>10}"
     )
-    for label, group in rows.items():
+    for label, group in by_category(outcomes).items():
         summary = summarise(group)
         print(
             f"{label:10}{summary.original.recall:10.2f}{summary.original.reciprocal_rank:8.2f}"
@@ -138,7 +157,8 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
     print("Missed:")
     for outcome in outcomes:
         if outcome.missed:
-            print(f"  [{outcome.category}] {outcome.query}: {', '.join(outcome.missed)}")
+            titles = ", ".join(film.title for film in outcome.missed)
+            print(f"  [{outcome.category}] {outcome.query}: {titles}")
 
 
 def run_unjudged() -> None:

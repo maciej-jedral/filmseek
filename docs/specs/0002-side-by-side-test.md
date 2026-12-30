@@ -142,7 +142,7 @@ index do not change.
 
 One PR each, ending with the tour described in `AGENTS.md`.
 
-- [ ] T1. `evaluate --save`, and the saved results of keyword and semantic search. Change the `mode` rule in spec
+- [x] T1. `evaluate --save`, and the saved results of keyword and semantic search. Change the `mode` rule in spec
       0001, `evaluation/README.md` and the comment in `api.py`, and add saving the results to T6-T8 of spec 0001
       (R1, R2). **Before T6 of spec 0001.**
 - [ ] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**

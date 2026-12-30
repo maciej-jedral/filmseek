@@ -7,6 +7,7 @@ from filmseek.evaluate import (
     JUDGEMENTS_FILE,
     QUERIES_FILE,
     VARIANTS,
+    FilmTitle,
     Judgements,
     Outcome,
     QueriesError,
@@ -79,10 +80,21 @@ def test_each_kind_of_search_is_measured(
     # Keyword search finds only film 4, which is not on the original list.
     assert keyword[0].original == Score(0, 0)
     assert keyword[0].completed == Score(0.5, 1)
-    assert (keyword[0].precision, keyword[0].missed, keyword[0].unjudged) == (0.1, ["Dust"], [])
-    assert (keyword[1].completed, keyword[1].missed) == (Score(0, 0), ["Snowed In"])
+    assert (keyword[0].precision, keyword[0].missed, keyword[0].unjudged) == (
+        0.1,
+        [FilmTitle(5, "Dust")],
+        [],
+    )
+    assert keyword[0].top == [FilmTitle(4, "Copper (1978)")]
+    assert (keyword[1].completed, keyword[1].missed) == (
+        Score(0, 0),
+        [FilmTitle(8, "Snowed In")],
+    )
     assert (semantic[1].completed, semantic[1].missed) == (Score(1, 1), [])
     assert len(semantic[1].unjudged) == 9
+    assert (len(semantic[1].top), semantic[1].top[0]) == (10, FilmTitle(8, "Snowed In (2003)"))
+    # Film 3 has no known year.
+    assert FilmTitle(3, "Last Train") in semantic[1].top
     assert all(outcome.embedding_ms == 0 for outcome in keyword)
     assert all(outcome.embedding_ms > 0 and outcome.database_ms > 0 for outcome in semantic)
 
@@ -96,8 +108,9 @@ def outcome(
         original=Score(0, 0),
         completed=score,
         precision=score.recall / 10,
-        missed=missed,
-        unjudged=unjudged,
+        top=[],
+        missed=[FilmTitle(1, title) for title in missed],
+        unjudged=[FilmTitle(2, title) for title in unjudged],
         embedding_ms=1,
         database_ms=database_ms,
     )

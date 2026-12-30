@@ -62,8 +62,22 @@ Every judgement is kept in [`judgements.yaml`](judgements.yaml). Of the 925 film
 
 Recall and precision are both needed: grading only the returned films would say nothing about the ones that were missed.
 
-Recall@10 on the completed list decides which kind of search is the default. That rule was set before those
-scores were known.
+Keyword search is the default for now, because it had the highest recall@10 on the completed list. The project's
+owner will choose again once a third test, described in [spec 0002](../docs/specs/0002-side-by-side-test.md), has
+compared the searches side by side.
+
+## The saved results
+
+`filmseek evaluate --save NAME` also writes the results to `results/NAME.json`. There is one file for each step
+that changed the search, so that the steps can be compared later:
+
+| File | What was measured |
+|---|---|
+| [`t5-keyword-semantic.json`](results/t5-keyword-semantic.json) | keyword and semantic search on whole plots |
+
+For every kind of search, a file holds the scores and median times, overall and per category, and for every query
+the top ten, the missed films and the films that nobody has judged. Running the test again on the same films and
+code gives the same scores; only the times differ. `--replace` allows overwriting a file.
 
 ## How far to trust it
 

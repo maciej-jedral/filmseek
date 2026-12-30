@@ -69,6 +69,14 @@ class Score:
 
 
 @dataclass(frozen=True)
+class FilmTitle:
+    """A film as the report names it: its title includes the year, if that is known."""
+
+    id: int
+    title: str
+
+
+@dataclass(frozen=True)
 class Outcome:
     """How one kind of search did on one query."""
 
@@ -77,10 +85,12 @@ class Outcome:
     original: Score
     completed: Score
     precision: float
+    # The films that were found, best first.
+    top: list[FilmTitle]
     # Films of the completed list that are not in the top 10.
-    missed: list[str]
+    missed: list[FilmTitle]
     # Films in the top 10 that nobody has judged. They count as wrong.
-    unjudged: list[str]
+    unjudged: list[FilmTitle]
     embedding_ms: float
     database_ms: float
 
@@ -185,6 +195,12 @@ def score(found: list[int], expected: set[int]) -> Score:
     return Score(recall(found, expected), reciprocal_rank(found, expected))
 
 
+def film_title(result: SearchResult) -> FilmTitle:
+    """Name a found film in the same way as the lists of expected films do."""
+    year = "" if result.year is None else f" ({result.year})"
+    return FilmTitle(result.id, result.title + year)
+
+
 def evaluate(
     connection: psycopg.Connection,
     embedder: Embedder,
@@ -204,7 +220,8 @@ def evaluate(
             results = search(connection, timed, test.query, TOP)
             seconds = time.perf_counter() - start
 
-            found = [result.id for result in results]
+            top = [film_title(result) for result in results]
+            found = [film.id for film in top]
             key = keys[test.query]
             outcomes.append(
                 Outcome(
@@ -213,13 +230,28 @@ def evaluate(
                     original=score(found, set(key.original)),
                     completed=score(found, set(key.completed)),
                     precision=len(key.completed.keys() & found) / TOP,
-                    missed=[title for id, title in key.completed.items() if id not in found],
-                    unjudged=[result.title for result in results if result.id not in key.judged],
+                    top=top,
+                    missed=[
+                        FilmTitle(id, title)
+                        for id, title in key.completed.items()
+                        if id not in found
+                    ],
+                    unjudged=[film for film in top if film.id not in key.judged],
                     embedding_ms=timed.seconds * 1000,
                     database_ms=(seconds - timed.seconds) * 1000,
                 )
             )
     return outcomes
+
+
+def by_category(outcomes: list[Outcome]) -> dict[str, list[Outcome]]:
+    """Group the outcomes: first all of them as "overall", then those of each category."""
+    # dict.fromkeys removes duplicates and, unlike a set, keeps the order.
+    categories = dict.fromkeys(outcome.category for outcome in outcomes)
+    return {"overall": outcomes} | {
+        category: [outcome for outcome in outcomes if outcome.category == category]
+        for category in categories
+    }
 
 
 def average(scores: list[Score]) -> Score:

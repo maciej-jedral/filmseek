@@ -8,13 +8,14 @@ changes what it says. The reasons live in `docs/adr/`, the plan in `docs/specs/`
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
-Spec `docs/specs/0002-side-by-side-test.md` adds a third search test and saved results; its T1 comes before T6 of spec 0001.
+Spec `docs/specs/0002-side-by-side-test.md` adds a third search test and saved results; its T1 is
+built, and the rest comes after T6 of spec 0001.
 
 ## Code and commands
 
 - `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
   `settings.py`, `films.py` and `search.py` (queries). Embeddings: `embedder.py` (the model), `embed.py`.
-  Measuring: `evaluate.py`, with the queries in `evaluation/queries.yaml`.
+  Measuring: `evaluate.py`, with the queries in `evaluation/queries.yaml`; `results.py` saves the results.
   Loading: `download.py`, `corpus.py`, `cleaning.py`, `load.py`. A schema change is a new numbered SQL file in `migrations/`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
@@ -22,6 +23,8 @@ Spec `docs/specs/0002-side-by-side-test.md` adds a third search test and saved r
 - `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
   a query or remove an expected film; films are added only as `evaluation/README.md` describes.
   `filmseek unjudged` lists the films that a search found and nobody has judged.
+  `evaluate --save NAME` writes `evaluation/results/NAME.json`; each step that changes the search saves one, such as
+  `t5-keyword-semantic`, and lists it in `evaluation/README.md`.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
   `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.
 - After changing dependencies in `pyproject.toml`, run `docker compose run --rm app uv lock`, then
