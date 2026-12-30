@@ -27,6 +27,14 @@ plot:
 """
 
 
+BETTER_RESULTS_QUERIES = """
+plot:
+  - query: winter
+exact:
+  - query: policeman
+"""
+
+
 def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
     sample_films: psycopg.Connection, embedder: FakeEmbedder, tmp_path: Path
 ) -> None:
@@ -76,11 +84,18 @@ def project(
 ) -> Path:
     """A folder with small test queries, which the command line uses with the invented films."""
     list(embed_films(sample_films, embedder))
+    settings = Settings(database_url=database_url, data_directory=tmp_path / "data")
     (tmp_path / "queries.yaml").write_text(QUERIES, encoding="utf-8")
     monkeypatch.setattr(cli, "EXPECTED_FILMS_QUERIES_FILE", tmp_path / "queries.yaml")
     monkeypatch.setattr(cli, "RESULTS_DIRECTORY", tmp_path / "results")
+    (tmp_path / "better-results-queries.yaml").write_text(BETTER_RESULTS_QUERIES, encoding="utf-8")
+    monkeypatch.setattr(
+        cli, "BETTER_RESULTS_QUERIES_FILE", tmp_path / "better-results-queries.yaml"
+    )
+    monkeypatch.setattr(cli, "JUDGE_ANSWERS_FILE", tmp_path / "judge-answers.yaml")
+    monkeypatch.setattr(cli, "BETTER_RESULTS_FILE", tmp_path / "better-results.json")
     monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
-    monkeypatch.setattr(cli, "get_settings", lambda: Settings(database_url=database_url))
+    monkeypatch.setattr(cli, "get_settings", lambda: settings)
     return tmp_path
 
 
@@ -110,3 +125,70 @@ def test_saving_again_replaces_the_files(project: Path, monkeypatch: pytest.Monk
     run(monkeypatch, "evaluate", "--save")
 
     assert json.loads(file.read_text(encoding="utf-8"))["films"] == 20
+
+
+def test_the_commands_of_the_pick_better_results_test_work_together(
+    project: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # For both queries, semantic and hybrid search give identical lists; the other 4 differ.
+    run(monkeypatch, "pick-better-results", "prepare", "--queries", "1")
+    output = capsys.readouterr().out
+    assert "Wrote 2 packets" in output
+    assert "2 more comparisons need a verdict" in output
+
+    packets = project / "data/pick-better-results"
+    pairs = json.loads((packets / "pairs.json").read_text(encoding="utf-8"))
+    for number in (1, 2):
+        # The judges always prefer what is not keyword search.
+        given = [
+            {
+                "packet": packet["number"],
+                "answer": "B" if packet["sides"][number - 1][0] == "keyword" else "A",
+                "reason": "Snowed In fits.",
+            }
+            for packet in pairs
+        ]
+        (packets / f"round-{number}/answers.yaml").write_text(json.dumps(given), encoding="utf-8")
+    run(monkeypatch, "pick-better-results", "record", "--judge", "a-model")
+    assert "Recorded 2 comparisons" in capsys.readouterr().out
+
+    run(monkeypatch, "evaluate", "--save")
+    assert "keyword against semantic, 2 queries: no clear winner" in capsys.readouterr().out
+
+    text = (project / "better-results.json").read_text(encoding="utf-8")
+    saved = json.loads(text)
+    assert (saved["films"], saved["embedding_model"]) == (20, "fake")
+    assert (saved["rounds_agree"], saved["judged_in_two_rounds"]) == (2, 2)
+    assert [(pair["first"], pair["second"]) for pair in saved["pairs"]] == [
+        ("keyword", "semantic"),
+        ("keyword", "hybrid"),
+        ("semantic", "hybrid"),
+    ]
+    assert saved["pairs"][0]["clear_winner"] is None
+    assert saved["pairs"][0]["tallies"]["overall"] == {
+        "first_wins": 0,
+        "second_wins": 1,
+        "ties": 0,
+        "not_judged": 1,
+    }
+    winter = saved["queries"][0]
+    assert (winter["category"], winter["query"]) == ("plot", "winter")
+    assert winter["top"]["keyword"] == []
+    assert winter["top"]["semantic"][0] == {"id": 8, "title": "Snowed In (2003)"}
+    assert winter["verdicts"][0] == {
+        "first": "keyword",
+        "second": "semantic",
+        "better": "semantic",
+        "rounds": [{"answer": "semantic", "reason": "Snowed In fits."}] * 2,
+    }
+    assert winter["verdicts"][2]["better"] == "tie"
+    assert saved["queries"][1]["verdicts"][0]["better"] is None
+    assert not any(film.plot in text for film in SAMPLE_FILMS)
+
+
+def test_the_number_of_queries_to_prepare_must_be_positive(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "pick-better-results", "prepare", "--queries", "0")
+    assert "--queries" in capsys.readouterr().err

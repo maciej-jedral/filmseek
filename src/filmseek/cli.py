@@ -1,13 +1,17 @@
 import argparse
+import random
 import sys
 import time
 from datetime import UTC, datetime
+from pathlib import Path
+
+import psycopg
 
 from filmseek.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.database import connect
 from filmseek.download import DownloadError, download
 from filmseek.embed import count_missing_embeddings, embed_films
-from filmseek.embedder import get_embedder
+from filmseek.embedder import Embedder, get_embedder
 from filmseek.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
     VARIANTS,
@@ -20,9 +24,30 @@ from filmseek.evaluate import (
     summarise,
 )
 from filmseek.films import count_films
+from filmseek.judging import JudgingError, prepare, record
 from filmseek.load import MINIMUM_WORDS, load
 from filmseek.migrate import migrate
-from filmseek.results import RESULTS_DIRECTORY, save_results
+from filmseek.pick_better_results import (
+    BETTER_RESULTS_QUERIES_FILE,
+    JUDGE_ANSWERS_FILE,
+    PAIRS,
+    Verdict,
+    clear_winner,
+    compare_searches,
+    count_agreements,
+    decide,
+    of_pair,
+    read_comparison_queries,
+    read_judgements,
+    still_to_judge,
+    tally,
+)
+from filmseek.results import (
+    BETTER_RESULTS_FILE,
+    RESULTS_DIRECTORY,
+    save_comparisons,
+    save_results,
+)
 from filmseek.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
 
@@ -39,8 +64,9 @@ def main() -> None:
     evaluate_parser.add_argument(
         "--save",
         action="store_true",
-        help=f"also write the results to {RESULTS_DIRECTORY}/, one file for each kind of search",
+        help=f"also write the results to {RESULTS_DIRECTORY}/ and {BETTER_RESULTS_FILE}",
     )
+    add_pick_better_results(commands.add_parser("pick-better-results", help="have results judged"))
     arguments = parser.parse_args()
 
     match arguments.command:
@@ -52,8 +78,42 @@ def main() -> None:
             run_embed()
         case "evaluate":
             run_evaluate(arguments.save)
+        case "pick-better-results" if arguments.step == "prepare":
+            run_prepare(arguments.queries, arguments.discard)
+        case "pick-better-results":
+            run_record(arguments.judge)
         case _:
             parser.error(f"unknown command: {arguments.command}")
+
+
+def add_pick_better_results(parser: argparse.ArgumentParser) -> None:
+    steps = parser.add_subparsers(dest="step", required=True)
+    prepare_parser = steps.add_parser(
+        "prepare", help="write a packet for the judges for every comparison without a valid verdict"
+    )
+    prepare_parser.add_argument(
+        "--queries",
+        type=positive_number,
+        metavar="N",
+        help="only for the first N queries that need a verdict, evenly from the categories",
+    )
+    prepare_parser.add_argument(
+        "--discard", action="store_true", help="drop answers that are not recorded"
+    )
+    record_parser = steps.add_parser(
+        "record", help=f"add the judges' answers to {JUDGE_ANSWERS_FILE}"
+    )
+    record_parser.add_argument(
+        "--judge", required=True, metavar="MODEL", help="the model that judged"
+    )
+
+
+def positive_number(text: str) -> int:
+    number = int(text)
+    if number < 1:
+        # argparse turns a ValueError into a message about this argument.
+        raise ValueError
+    return number
 
 
 def run_migrate() -> None:
@@ -109,14 +169,52 @@ def run_evaluate(save: bool) -> None:
             for name, search in VARIANTS.items():
                 outcomes[name] = evaluate(connection, embedder, queries, search)
                 print_evaluation(name, outcomes[name])
+            verdicts = judged_comparisons(connection, embedder)
+            print_verdicts(verdicts)
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))
         films = count_films(connection)
 
     # Only now, so that all the files come from one complete run.
     if save:
-        files = save_results(RESULTS_DIRECTORY, datetime.now(UTC), films, embedder.model, outcomes)
+        now = datetime.now(UTC)
+        files = save_results(RESULTS_DIRECTORY, now, films, embedder.model, outcomes)
+        save_comparisons(BETTER_RESULTS_FILE, now, films, embedder.model, verdicts)
+        files.append(BETTER_RESULTS_FILE)
         print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
+
+
+def judged_comparisons(connection: psycopg.Connection, embedder: Embedder) -> list[Verdict]:
+    """Compare the searches as they are now, with the verdicts that are still valid."""
+    queries = read_comparison_queries(BETTER_RESULTS_QUERIES_FILE)
+    comparisons = compare_searches(connection, embedder, queries)
+    return decide(comparisons, read_judgements(JUDGE_ANSWERS_FILE))
+
+
+def packets_directory() -> Path:
+    # In the data directory, which Git ignores, because the packets contain plots.
+    return get_settings().data_directory / "pick-better-results"
+
+
+def run_prepare(queries: int | None, discard: bool) -> None:
+    with connect(get_settings().database_url) as connection:
+        try:
+            verdicts = judged_comparisons(connection, get_embedder())
+            comparisons = still_to_judge(verdicts, queries)
+            prepare(connection, packets_directory(), comparisons, random.Random(), discard)
+        except (EmbeddingsMissingError, JudgingError) as error:
+            sys.exit(str(error))
+    left = len(still_to_judge(verdicts)) - len(comparisons)
+    print(f"Wrote {len(comparisons)} packets for each of the two rounds to {packets_directory()}/")
+    print(f"{left} more comparisons need a verdict")
+
+
+def run_record(judge: str) -> None:
+    try:
+        count = record(packets_directory(), JUDGE_ANSWERS_FILE, judge, datetime.now(UTC).date())
+    except JudgingError as error:
+        sys.exit(str(error))
+    print(f"Recorded {count} comparisons in {JUDGE_ANSWERS_FILE}")
 
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
@@ -138,3 +236,22 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
         if outcome.missed:
             titles = ", ".join(film.title for film in outcome.missed)
             print(f"  [{outcome.category}] {outcome.query}: {titles}")
+
+
+def print_verdicts(verdicts: list[Verdict]) -> None:
+    print("\nPick better results: a search wins a query when the judges prefer it in both rounds")
+    for first, second in PAIRS:
+        pair = of_pair(verdicts, first, second)
+        winner = clear_winner(pair)
+        conclusion = "no clear winner" if winner is None else f"{winner} is better"
+        print(f"\n{first} against {second}, {len(pair)} queries: {conclusion}")
+        print(f"{'':10}{first:>10}{second:>10}{'ties':>6}{'not judged':>12}")
+        for label, group in by_category(pair).items():
+            counts = tally(group)
+            print(
+                f"{label:10}{counts.first_wins:10}{counts.second_wins:10}"
+                f"{counts.ties:6}{counts.not_judged:12}"
+            )
+
+    agree, judged = count_agreements(verdicts)
+    print(f"\nBoth rounds gave the same answer in {agree} of {judged} judged comparisons")

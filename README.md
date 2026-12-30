@@ -41,9 +41,10 @@ To measure how well each kind of search finds the expected films of the 30 queri
 docker compose run --rm app filmseek evaluate
 ```
 
-Add `--save` to keep the results as files in [`evaluation/find-expected-films/results/`](evaluation/find-expected-films/results).
+Add `--save` to keep the results as files in [`evaluation/`](evaluation).
 
-A second test, which is not built yet, will let an LLM pick the better of two lists of results.
+In a second test, an LLM picks the better of two lists of results. The same command counts its verdicts, but
+nothing is judged yet.
 [The search tests](evaluation/README.md) describes both, and the reasons behind them.
 An LLM found the expected films, and no person has checked each of them.
 
