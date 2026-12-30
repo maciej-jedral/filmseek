@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, TypeAdapter
 from filmseek.embedder import Embedder
 from filmseek.search import SearchResult, hybrid_search, keyword_search, semantic_search
 
-FILMS_FOUND_BY_LLM_FILE = Path("evaluation/answer-key/films-found-by-llm.yaml")
+EXPECTED_FILMS_QUERIES_FILE = Path("evaluation/find-expected-films/queries.yaml")
 # The 10 in recall@10 and MRR@10.
 TOP = 10
 

@@ -1,4 +1,4 @@
-# The queries of the compare-searches test (docs/specs/0002-compare-searches.md). No search had run them when they
+# The queries of the pick-better-results test (docs/specs/0002-pick-better-results.md). No search had run them when they
 # were written, and their wording never changes. ../README.md tells how they were made.
 #
 # written_from is the film that a query was written from. It only shows that the two sets of queries do not

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from filmseek.evaluate import FilmTitle, Outcome, Summary, by_category, summarise
 
-RESULTS_DIRECTORY = Path("evaluation/results")
+RESULTS_DIRECTORY = Path("evaluation/find-expected-films/results")
 
 
 @dataclass(frozen=True)

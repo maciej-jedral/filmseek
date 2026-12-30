@@ -117,7 +117,7 @@ the query with every film, until the index step.
 sum of `1 / (60 + rank)` over the lists it appears in. It uses positions, not scores, because the two kinds
 of score are not comparable. Ties are broken by film id, in every mode.
 
-**Test queries.** `evaluation/answer-key/films-found-by-llm.yaml`: about 30 queries, each with a category and the ids of one or
+**Test queries.** `evaluation/find-expected-films/queries.yaml`: about 30 queries, each with a category and the ids of one or
 more expected films. Three categories of about ten: plot descriptions that avoid the plot's own words, exact
 names or terms, and themes or moods. The agent drafts them; the owner corrects and accepts them before any
 scores are looked at. The wording of the queries never changes after that. `evaluation/README.md`
@@ -147,7 +147,7 @@ pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and 
 
 - `mode` is keyword in T3 and semantic in T4. From T5 it is keyword, which had the highest recall@10. It stays so
   until the owner picks the default from both search tests, as
-  [spec 0002](0002-compare-searches.md) describes.
+  [spec 0002](0002-pick-better-results.md) describes.
 - Chunking becomes the default only if it raises semantic recall@10 by at least 0.05.
 - The index is kept only if it cuts the median total time by at least 20% and returns at least 95% of exact
   search's top 10.

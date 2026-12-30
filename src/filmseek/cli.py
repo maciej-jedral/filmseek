@@ -9,7 +9,7 @@ from filmseek.download import DownloadError, download
 from filmseek.embed import count_missing_embeddings, embed_films
 from filmseek.embedder import get_embedder
 from filmseek.evaluate import (
-    FILMS_FOUND_BY_LLM_FILE,
+    EXPECTED_FILMS_QUERIES_FILE,
     VARIANTS,
     Outcome,
     QueriesError,
@@ -103,7 +103,7 @@ def run_evaluate(save: bool) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
+            queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
             check_films_exist(connection, queries)
             outcomes: dict[str, list[Outcome]] = {}
             for name, search in VARIANTS.items():

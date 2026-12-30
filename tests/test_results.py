@@ -76,8 +76,8 @@ def project(
 ) -> Path:
     """A folder with small test queries, which the command line uses with the invented films."""
     list(embed_films(sample_films, embedder))
-    (tmp_path / "films-found-by-llm.yaml").write_text(QUERIES, encoding="utf-8")
-    monkeypatch.setattr(cli, "FILMS_FOUND_BY_LLM_FILE", tmp_path / "films-found-by-llm.yaml")
+    (tmp_path / "queries.yaml").write_text(QUERIES, encoding="utf-8")
+    monkeypatch.setattr(cli, "EXPECTED_FILMS_QUERIES_FILE", tmp_path / "queries.yaml")
     monkeypatch.setattr(cli, "RESULTS_DIRECTORY", tmp_path / "results")
     monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
     monkeypatch.setattr(cli, "get_settings", lambda: Settings(database_url=database_url))

@@ -1,24 +1,27 @@
-# The search test
+# The search tests
 
-`filmseek evaluate` measures which kind of search finds films best. It works like an exam with an answer key:
-30 queries, each with the films that a good search should return. This page describes the test, the reasons
-behind it, and how far to trust it. The exact rules are in [spec 0001](../docs/specs/0001-film-search.md).
+These tests show which kind of search finds films best. This page describes them, the reasons behind them, and how
+far to trust them. The exact rules are in [spec 0001](../docs/specs/0001-film-search.md) and
+[spec 0002](../docs/specs/0002-pick-better-results.md).
 
-## The files
+There are two tests. Each has its own folder and its own 30 queries:
 
-There are two tests, and each asks a different question. An LLM helps with both.
+| Test | What happens | What the LLM does |
+|---|---|---|
+| [`find-expected-films/`](find-expected-films) | Each search runs alone. We count how many films from a fixed list it found. | Made the list, before the test |
+| [`pick-better-results/`](pick-better-results) (not built yet, only its queries exist) | Two searches run the same query. The better list of results wins. | Picks the winner, during the test |
 
-| Test | Question | File | What is in it |
-|---|---|---|---|
-| Answer key | Did the search find the films that fit? | [`films-found-by-llm.yaml`](answer-key/films-found-by-llm.yaml) | the 30 queries, each with the films Claude found without this project's searches |
-| Compare searches | Which of two searches gave the better list? | [`queries.yaml`](compare-searches/queries.yaml) | 30 other queries, without expected films. The rest of this test is not built yet |
+In both folders, `queries.yaml` is what goes in, and `results` is what comes out.
 
-[`results/`](results) holds the scores that `filmseek evaluate` calculates. Except for the section on the
-compare-searches queries, the rest of this page is about the answer key.
+# Test 1: find expected films
+
+`filmseek evaluate` runs this test. It works like an exam with an answer key: 30 queries, each with the films that a
+good search should return.
 
 ## The queries
 
-[`answer-key/films-found-by-llm.yaml`](answer-key/films-found-by-llm.yaml) has ten queries of each kind, because each kind is hard in a different way:
+[`queries.yaml`](find-expected-films/queries.yaml) has ten queries of each kind, because each kind is hard in a
+different way:
 
 | Kind | Example | What it tests |
 |---|---|---|
@@ -53,38 +56,22 @@ Precision is low for every search, because most queries have only a few expected
 above 0.1. Use it only to compare searches.
 
 Keyword search is the default for now. It was chosen before hybrid search existed, because it then had the highest
-recall@10; hybrid search now scores higher. The project's owner will choose again once a
-second test, described in [spec 0002](../docs/specs/0002-compare-searches.md), has compared the searches side by side.
+recall@10; hybrid search now scores higher. The project's owner will choose again once the second test has run.
 
 ## The saved results
 
-`filmseek evaluate --save` also writes the results to [`results/`](results), one file for each kind of search:
+`filmseek evaluate --save` also writes the results to [`results/`](find-expected-films/results), one file for each kind of search:
 
 | File | What was measured |
 |---|---|
-| [`keyword.json`](results/keyword.json) | keyword search |
-| [`semantic.json`](results/semantic.json) | semantic search on whole plots |
-| [`hybrid.json`](results/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
+| [`keyword.json`](find-expected-films/results/keyword.json) | keyword search |
+| [`semantic.json`](find-expected-films/results/semantic.json) | semantic search on whole plots |
+| [`hybrid.json`](find-expected-films/results/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
 
 A file holds the scores and median times, overall and per category, and for every query the top ten and the missed
 films. Saving again replaces all the files, so their times always come from the
 same run; Git keeps the older ones. On the same films, embeddings and code the scores stay the same, and only the
 times differ.
-
-## The queries for the compare-searches test
-
-The second test, which is not built yet, will show an LLM the results of two searches and ask which are better. It has its
-own 30 queries in [`compare-searches/queries.yaml`](compare-searches/queries.yaml), again ten of each kind:
-
-- **Plot and exact queries were written from films drawn at random**, so that they are not all famous. Claude
-  read the first 50 films of a random order, most of them only in part, and chose 20 with a distinct story or a
-  rare name. Expected films of the first test were not in the draw. Each query names the film it was written from,
-  but that film is not the only right answer.
-- **Theme queries were not written from any film**, though Claude had just read those 50.
-- **No search had run these queries when they were written**, and their wording never changes.
-
-To repeat the draw, sort the films by `md5(id || '-side-by-side')`, without the expected films of the first
-test and these three, which were on its list at the time: 1099277, 4667507 and 13413539.
 
 ## How far to trust it
 
@@ -97,7 +84,23 @@ test and these three, which were on its list at the time: 1099277, 4667507 and 1
 - **The list was widened after the first scores were seen**, along with some search results for six queries.
   Films known only from those results are not on the list.
 
-## Further reading
+# Test 2: pick better results
+
+This test is not built yet. It will show an LLM the results of two searches and ask which are better. Its 30 queries,
+in [`queries.yaml`](pick-better-results/queries.yaml), are different from those of the first test, and again there are
+ten of each kind:
+
+- **Plot and exact queries were written from films drawn at random**, so that they are not all famous. Claude
+  read the first 50 films of a random order, most of them only in part, and chose 20 with a distinct story or a
+  rare name. Expected films of the first test were not in the draw. Each query names the film it was written from,
+  but that film is not the only right answer.
+- **Theme queries were not written from any film**, though Claude had just read those 50.
+- **No search had run these queries when they were written**, and their wording never changes.
+
+To repeat the draw, sort the films by `md5(id || '-side-by-side')`, without the expected films of the first
+test and these three, which were on its list at the time: 1099277, 4667507 and 13413539.
+
+# Further reading
 
 We read summaries of these papers, not the full texts.
 

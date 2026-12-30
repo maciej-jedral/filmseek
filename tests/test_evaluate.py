@@ -4,7 +4,7 @@ import pytest
 from filmseek.cli import print_evaluation
 from filmseek.embed import embed_films
 from filmseek.evaluate import (
-    FILMS_FOUND_BY_LLM_FILE,
+    EXPECTED_FILMS_QUERIES_FILE,
     VARIANTS,
     FilmTitle,
     Outcome,
@@ -121,7 +121,7 @@ def test_an_expected_film_that_is_not_loaded_is_refused(
 
 
 def test_the_projects_queries_can_be_read() -> None:
-    queries = read_queries(FILMS_FOUND_BY_LLM_FILE)
+    queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
 
     assert list(queries) == ["plot", "exact", "theme"]
     assert all(len(group) == 10 for group in queries.values())

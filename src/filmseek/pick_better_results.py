@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field, TypeAdapter
 
 from filmseek.evaluate import FilmTitle
 
-QUERIES_FILE = Path("evaluation/compare-searches/queries.yaml")
+BETTER_RESULTS_QUERIES_FILE = Path("evaluation/pick-better-results/queries.yaml")
 
 
 class ComparisonQuery(BaseModel):
@@ -18,6 +18,6 @@ class ComparisonQuery(BaseModel):
 
 
 def read_comparison_queries(file: Path) -> dict[str, list[ComparisonQuery]]:
-    """Read the queries of the compare-searches test, grouped by category."""
+    """Read the queries of the pick-better-results test, grouped by category."""
     adapter = TypeAdapter(dict[str, list[ComparisonQuery]])
     return adapter.validate_python(yaml.safe_load(file.read_text(encoding="utf-8")))

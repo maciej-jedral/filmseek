@@ -16,4 +16,4 @@ An LLM could also do the re-ranking. It is slower and usually paid, and the test
 found the expected films.
 
 **Testing them.** Try one idea at a time. The more ideas are tested on the same 30 queries, the more likely one wins
-by luck. The 30 new queries of [spec 0002](specs/0002-compare-searches.md) will help.
+by luck. The 30 new queries of [spec 0002](specs/0002-pick-better-results.md) will help.

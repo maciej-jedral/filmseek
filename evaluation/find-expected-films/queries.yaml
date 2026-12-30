@@ -1,4 +1,4 @@
-# The test queries for `filmseek evaluate`, each with its expected films: id -> title.
+# The queries of the find-expected-films test, each with its expected films: id -> title.
 # The films were found by text-searching and reading the plots, not with this project's searches.
 # This file is frozen. ../README.md tells why.
 
