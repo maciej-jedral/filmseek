@@ -9,8 +9,8 @@ from filmseek.download import DownloadError, download
 from filmseek.embed import count_missing_embeddings, embed_films
 from filmseek.embedder import get_embedder
 from filmseek.evaluate import (
-    JUDGEMENTS_FILE,
-    QUERIES_FILE,
+    EXPECTED_FILMS_FILE,
+    JUDGED_FILMS_FILE,
     VARIANTS,
     Outcome,
     QueriesError,
@@ -112,8 +112,8 @@ def run_evaluate(save: bool) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(QUERIES_FILE)
-            keys = answer_keys(queries, read_judgements(JUDGEMENTS_FILE))
+            queries = read_queries(EXPECTED_FILMS_FILE)
+            keys = answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))
             check_films_exist(connection, keys)
             outcomes: dict[str, list[Outcome]] = {}
             for name, search in VARIANTS.items():
@@ -131,7 +131,7 @@ def run_evaluate(save: bool) -> None:
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
     print(f"\n{name} search, {len(outcomes)} queries; times are medians in milliseconds")
-    print(f"{'':10}{'original list':>18}{'completed list':>18}")
+    print(f"{'':10}{'independent list':>18}{'extended list':>18}")
     print(
         f"{'':10}{'recall@10':>10}{'MRR@10':>8}{'recall@10':>10}{'MRR@10':>8}{'precision@10':>14}"
         f"{'total':>7}{'embed':>7}{'database':>10}"
@@ -139,8 +139,8 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
     for label, group in by_category(outcomes).items():
         summary = summarise(group)
         print(
-            f"{label:10}{summary.original.recall:10.2f}{summary.original.reciprocal_rank:8.2f}"
-            f"{summary.completed.recall:10.2f}{summary.completed.reciprocal_rank:8.2f}"
+            f"{label:10}{summary.independent.recall:10.2f}{summary.independent.reciprocal_rank:8.2f}"
+            f"{summary.extended.recall:10.2f}{summary.extended.reciprocal_rank:8.2f}"
             f"{summary.precision:14.2f}"
             f"{summary.total_ms:7.0f}{summary.embedding_ms:7.0f}{summary.database_ms:10.0f}"
         )
@@ -157,8 +157,8 @@ def run_unjudged() -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
-            queries = read_queries(QUERIES_FILE)
-            keys = answer_keys(queries, read_judgements(JUDGEMENTS_FILE))
+            queries = read_queries(EXPECTED_FILMS_FILE)
+            keys = answer_keys(queries, read_judgements(JUDGED_FILMS_FILE))
             unjudged = find_unjudged(connection, embedder, queries, keys)
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))

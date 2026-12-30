@@ -15,7 +15,7 @@ built, and the rest comes after T6 of spec 0001.
 
 - `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
   `settings.py`, `films.py` and `search.py` (queries). Embeddings: `embedder.py` (the model), `embed.py`.
-  Measuring: `evaluate.py`, with the queries in `evaluation/queries.yaml`; `results.py` saves the results.
+  Measuring: `evaluate.py`, with the queries in `evaluation/expected-films.yaml`; `results.py` saves the results.
   Loading: `download.py`, `corpus.py`, `cleaning.py`, `load.py`. A schema change is a new numbered SQL file in `migrations/`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.

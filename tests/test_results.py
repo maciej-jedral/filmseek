@@ -53,8 +53,8 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
     assert (keyword["films"], keyword["embedding_model"]) == (20, "fake")
     assert list(keyword["summaries"]) == ["overall", "exact", "plot"]
     exact = keyword["summaries"]["exact"]
-    assert exact["original"] == {"recall": 0, "reciprocal_rank": 0}
-    assert exact["completed"] == {"recall": 0.5, "reciprocal_rank": 1}
+    assert exact["independent"] == {"recall": 0, "reciprocal_rank": 0}
+    assert exact["extended"] == {"recall": 0.5, "reciprocal_rank": 1}
     assert exact["precision"] == 0.1
     assert exact["total_ms"] > 0 and exact["database_ms"] > 0 and exact["embedding_ms"] == 0
     assert keyword["queries"][0] == {
@@ -82,10 +82,10 @@ def project(
 ) -> Path:
     """A folder with small test queries, which the command line uses with the invented films."""
     list(embed_films(sample_films, embedder))
-    (tmp_path / "queries.yaml").write_text(QUERIES, encoding="utf-8")
-    (tmp_path / "judgements.yaml").write_text("[]", encoding="utf-8")
-    monkeypatch.setattr(cli, "QUERIES_FILE", tmp_path / "queries.yaml")
-    monkeypatch.setattr(cli, "JUDGEMENTS_FILE", tmp_path / "judgements.yaml")
+    (tmp_path / "expected-films.yaml").write_text(QUERIES, encoding="utf-8")
+    (tmp_path / "judged-films.yaml").write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(cli, "EXPECTED_FILMS_FILE", tmp_path / "expected-films.yaml")
+    monkeypatch.setattr(cli, "JUDGED_FILMS_FILE", tmp_path / "judged-films.yaml")
     monkeypatch.setattr(cli, "RESULTS_DIRECTORY", tmp_path / "results")
     monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
     monkeypatch.setattr(cli, "get_settings", lambda: Settings(database_url=database_url))

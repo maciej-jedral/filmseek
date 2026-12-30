@@ -5,11 +5,11 @@
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
     "overall": {
-      "original": {
+      "independent": {
         "recall": 0.28888888888888886,
         "reciprocal_rank": 0.1992063492063492
       },
-      "completed": {
+      "extended": {
         "recall": 0.2833333333333333,
         "reciprocal_rank": 0.1992063492063492
       },
@@ -19,11 +19,11 @@
       "database_ms": 121.60367149999729
     },
     "plot": {
-      "original": {
+      "independent": {
         "recall": 0.0,
         "reciprocal_rank": 0.0
       },
-      "completed": {
+      "extended": {
         "recall": 0.0,
         "reciprocal_rank": 0.0
       },
@@ -33,11 +33,11 @@
       "database_ms": 175.98983799985035
     },
     "exact": {
-      "original": {
+      "independent": {
         "recall": 0.8166666666666667,
         "reciprocal_rank": 0.5226190476190476
       },
-      "completed": {
+      "extended": {
         "recall": 0.8,
         "reciprocal_rank": 0.5226190476190476
       },
@@ -47,11 +47,11 @@
       "database_ms": 5.953130000079909
     },
     "theme": {
-      "original": {
+      "independent": {
         "recall": 0.05,
         "reciprocal_rank": 0.075
       },
-      "completed": {
+      "extended": {
         "recall": 0.05,
         "reciprocal_rank": 0.075
       },

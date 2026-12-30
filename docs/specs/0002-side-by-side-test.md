@@ -16,7 +16,7 @@ the search.
 ## Goals
 
 - A third test: on 30 new queries, an LLM says which of two result lists is better.
-- Three results shown together: original list, completed list, side by side. The owner picks the default.
+- Three results shown together: independent list, extended list, side by side. The owner picks the default.
 - The latest results of every kind of search kept in the repo, and the earlier ones in its Git history.
 - A visitor understands from the README how the searches are tested and how far to trust it.
 
@@ -40,7 +40,7 @@ the search.
 
 - **R3.** `evaluation/side-by-side-queries.yaml` holds 30 queries: 10 plot, 10 exact, 10 theme. It is merged
   before any search runs them, and their wording never changes. None repeats a query of
-  `queries.yaml`, or was written from a film on a completed list.
+  `expected-films.yaml`, or was written from a film on an extended list.
 - **R4.** `filmseek side-by-side prepare` writes a packet for every comparison that has no valid verdict, twice,
   with the sides swapped the second time. A packet does not say which search made which list. `--queries N` limits
   this to the first N queries that still need a verdict, taken evenly from the three categories.
@@ -133,7 +133,7 @@ index do not change.
 ## Verification
 
 - R1, R2: tests with the invented films: one file per search, its content, no plot in it, an older file replaced.
-- R3: a test reads the file and checks the counts, duplicates and overlap with `queries.yaml`.
+- R3: a test reads the file and checks the counts, duplicates and overlap with `expected-films.yaml`.
 - R4-R8: tests with the fake embedder: swapped sides, no search name in a packet, each kind of bad answer, two
   rounds that disagree, identical lists, an outdated verdict, a recorded batch that the next `prepare --queries`
   does not repeat, and the sign test at its limit.

@@ -34,7 +34,7 @@ Now search by meaning: <http://localhost:8100/search?q=toys+come+alive+when+thei
 Without `mode`, the search is by keyword, which works without embeddings.
 
 To measure how well each kind of search finds the expected films of the 30 queries in
-[`evaluation/queries.yaml`](evaluation/queries.yaml):
+[`evaluation/expected-films.yaml`](evaluation/expected-films.yaml):
 
 ```sh
 docker compose run --rm app filmseek evaluate
