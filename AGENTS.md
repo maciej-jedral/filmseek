@@ -8,6 +8,7 @@ changes what it says. The reasons live in `docs/adr/`, the plan in `docs/specs/`
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
+Spec `docs/specs/0002-side-by-side-test.md` adds a third search test and saved results; its T1 comes before T6 of spec 0001.
 
 ## Code and commands
 
