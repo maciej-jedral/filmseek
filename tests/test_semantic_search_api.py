@@ -1,4 +1,5 @@
 import psycopg
+import pytest
 from fastapi.testclient import TestClient
 
 from filmseek.embed import embed_films
@@ -31,22 +32,24 @@ def test_keyword_search_is_the_default(
     assert [result["title"] for result in default] == ["Snowed In"]
 
 
-def test_semantic_search_is_503_until_every_film_has_an_embedding(
-    client: TestClient, sample_films: psycopg.Connection, embedder: FakeEmbedder
+@pytest.mark.parametrize("mode", ["semantic", "hybrid"])
+def test_search_by_meaning_is_503_until_every_film_has_an_embedding(
+    client: TestClient, sample_films: psycopg.Connection, embedder: FakeEmbedder, mode: str
 ) -> None:
     next(embed_films(sample_films, embedder, batch_size=19))
 
-    response = client.get("/search", params={"q": "seal", "mode": "semantic"})
+    response = client.get("/search", params={"q": "seal", "mode": mode})
     assert response.status_code == 503
     assert response.json()["detail"].startswith("1 of the films have no embedding yet")
     assert client.get("/search", params={"q": "seal", "mode": "keyword"}).status_code == 200
 
     list(embed_films(sample_films, embedder))
-    assert client.get("/search", params={"q": "seal", "mode": "semantic"}).status_code == 200
+    assert client.get("/search", params={"q": "seal", "mode": mode}).status_code == 200
 
 
-def test_semantic_search_without_films_is_an_empty_list(
-    client: TestClient, migrated: psycopg.Connection
+@pytest.mark.parametrize("mode", ["semantic", "hybrid"])
+def test_search_by_meaning_without_films_is_an_empty_list(
+    client: TestClient, migrated: psycopg.Connection, mode: str
 ) -> None:
-    response = client.get("/search", params={"q": "seal", "mode": "semantic"})
+    response = client.get("/search", params={"q": "seal", "mode": mode})
     assert (response.status_code, response.json()) == (200, [])

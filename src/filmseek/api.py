@@ -13,6 +13,7 @@ from filmseek.search import (
     EmbeddingsMissingError,
     SearchMode,
     SearchResult,
+    hybrid_search,
     keyword_search,
     semantic_search,
 )
@@ -73,6 +74,8 @@ def search(
             return keyword_search(connection, q, limit)
         case SearchMode.SEMANTIC:
             return semantic_search(connection, embedder, q, limit)
+        case SearchMode.HYBRID:
+            return hybrid_search(connection, embedder, q, limit)
 
 
 @app.get("/films/{film_id}", responses={404: {"description": "No film has this id"}})

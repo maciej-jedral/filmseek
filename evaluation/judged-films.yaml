@@ -30,10 +30,13 @@
     22645209: De Stilte van het Naderen (2000)
     25342113: Taken In Broad Daylight (2009)
     29281218: Torn (2009)
+    31513994: Stopped on Track (2011)
     33378244: Pig (2010)
     33740907: And Then There Were None (1945)
     34092532: Think Like A Man (2012)
 - query: an office worker realises that his neighbourhood is staged and that he has been a stranger's entertainment since he was a baby
+  partly:
+    4155050: Stranger Than Fiction (2006)
   'no':
     1371186: The Rebel (1961)
     1511805: Robot Stories (2003)
@@ -59,6 +62,7 @@
   'no':
     163462: Harry and Tonto (1974)
     4127710: Left Luggage (1998)
+    5938554: Crossing (2007)
     10943915: States of Grace (2005)
     11744082: The Savages (2007)
     12932124: Across the Great Divide (1976)
@@ -73,11 +77,16 @@
     26587696: Orkkuka Vallappozhum (2009)
     26911870: Red State (2011)
     28530363: The Way (2010)
+    28978765: The Crossing (2010)
     30651508: State Property (2002)
+    30662782: Samaantar (2009)
     31434603: Twin Rivers (2007)
     32099336: The Grey (2012)
+    33295707: The Cross Road
     33319413: The Walk
 - query: a contractor trapped underground in a tiny box begs for help on a mobile while his air runs out
+  partly:
+    718288: La cabina (1972)
   'no':
     515217: Earthquake (1974)
     1556567: Prince of Bel Air (1986)
@@ -87,10 +96,12 @@
     5071341: Air Buddies (2006)
     5871867: Logan's Run (1976)
     9024466: The Parent Trap III (1989)
+    11663591: The Contractor (2007)
     11845883: City of Ember (2008)
     18575846: Thirteen Hours by Air (1936)
     22055246: Elevator (2008)
     23631611: The Plumber (1979)
+    24665356: The Box (2003)
     26364940: Trapped by Television (1936)
     27635803: Dead Air (2007)
     31826551: The Tunnel Movie (2011)
@@ -101,10 +112,13 @@
     35197372: Hit and Run (2012)
 - query: a lonely bachelor dates a plastic dummy and all the neighbours humour him
   'no':
+    79848: Bachelor Mother (1939)
+    2506848: Dummy (2003)
     2671380: Neighbours (1952)
     3003637: My Boyfriend is Type B (2005)
     4094415: The Lonely Guy (1984)
     4971356: Dumm Dumm Dumm (2001)
+    5321349: Dating the Enemy (1996)
     5715101: The Mating Habits of the Earthbound Human (1999)
     6321630: Only the Lonely (1991)
     6899017: Funny Farm (1988)
@@ -126,6 +140,7 @@
     740989: Boys Town (1938)
     1280968: In My Father's Den (2004)
     1432805: Birthday Boy (2004)
+    2347609: Little Boy Lost (1953)
     2954138: Hide-Out (1934)
     3027145: Little Boy Lost (1978)
     3361542: The Hiding Place (1975)
@@ -142,21 +157,25 @@
     25790377: Mother and Son (1997)
     28692590: Mirka (2000)
     29026550: Strayed (2009)
+    31110752: Mirror Boy
     31979208: Sonny Boy (2011)
 - query: a penniless outcast bumps off his noble relatives one after another to get their castle
   'no':
     11223: Four Weddings and a Funeral (1994)
     1891471: Another State of Mind (1984)
+    2592742: A Damsel in Distress (1937)
     3814521: Another Public Enemy (2005)
     4278061: King Uncle (1993)
     5064339: Terror-Creatures from the Grave (1965)
     5349196: Arul (2004)
     5703032: The Haunted Castle (1921)
     6248065: Castle Freak (1995)
+    6529458: One Body Too Many (1944)
     7060705: Under One Roof (2002)
     15541969: Fashion (2008)
     18204467: Jacquou le Croquant
     18679622: Poverty and Nobility (1954)
+    19159578: Castle in the Air (1952)
     19206054: Charity Castle (1917)
     20904680: Shodh (1981)
     23984040: Outcast (2010)
@@ -188,6 +207,7 @@
     32998580: Circumstance (1922)
 - query: vermin with a refined palate secretly guides a clueless kitchen helper to fame
   'no':
+    672737: Kitchen Stories (2003)
     1693762: Willard (1971)
     4278437: 'Baby: Secret of the Lost Legend (1985)'
     7055021: The Lucky Guy (1998)
@@ -195,6 +215,7 @@
     8635248: Secrets of the Heart (1997)
     10202862: Secret Agent X-9 (1945)
     13254862: The Vagrant (1992)
+    13590180: Magic Kitchen (2004)
     13614787: Guide de la Petite Vengeance (2006)
     13998901: Roxy Hunter and the Secret of the Shaman (2008)
     17908428: Hunger (1966)
@@ -207,6 +228,7 @@
     28744397: Under Secret Orders (1937)
     30323221: Charlie Chan in the Secret Service (1944)
     30742009: 'Jordon Saffron: Taste This! (2009)'
+    33321463: Attack of the Helping Hand (1978)
     33782073: How to Stop Being a Loser (2011)
 - query: old pals trick an official so that their whole community can keep a late neighbour's jackpot
   'no':
@@ -221,6 +243,7 @@
     14746758: Pals and Gals (1954)
     17957459: Trick Or Treats (1982)
     19005561: Lazybones (1935)
+    19983169: Old Scores (1991)
     20138604: Old Sequoia (1945)
     20520132: Skin (2009)
     21321778: Jackpot (2009)
@@ -271,12 +294,15 @@
     169398: The Atomic Café (1982)
     3493556: Shot through the heart (1998)
     8348194: A byahme mladi (1961)
+    9464777: The Method (2005)
     10131149: Beep, Beep (1952)
     10131260: Ready, Set, Zoom! (1955)
     10147226: Zhuangzi Tests His Wife (1913)
+    11507219: You Must Be Joking! (1986)
     12352451: Samson (1961)
     16537906: Raman Effect (2008)
     16669958: This is Not a Test (1962)
+    18491069: The Reckless Driver (1946)
     18715613: Test pilota Pirxa (1978)
     19042274: The Love Test (1935)
     21119674: The Tested
@@ -286,6 +312,7 @@
     26562385: How Are You? (2009)
     27158203: Bulldog Sees It Through (1940)
     31457076: The Test (1935)
+    32865322: Phase One (2010)
 - query: flux capacitor
   'no':
     210155: The Core (2003)
@@ -315,7 +342,9 @@
     3614858: Ju-on 2 (2000)
     4343377: Cyborg 2 (1993)
     4564664: Kokkuri (1997)
+    4844617: City Hunter (1993)
     5499192: The H-Man (1958)
+    9126014: Across the Pacific (1942)
     11590938: 'Case Closed: Strategy Above the Depths (2005)'
     14449597: The Curse (2005)
     24236292: 'Fascination: Portrait of a Lady (1977)'
@@ -328,12 +357,14 @@
     1449222: La Grande Bouffe (1973)
     3460365: Elizabethan Express (1954)
     7222376: Le Grand Meaulnes (2006)
+    7267220: The Magic Christian (1969)
     8711666: The Wiz (1978)
     11558237: Cone of Silence (1960)
     11896870: A Lousy Ten Grand (2004)
     15401848: Le Grand Chef (2007)
     16412617: Grand National Night
     19401407: Dean Spanley (2008)
+    19960374: Le Grand Akshan (2003)
     23719367: Robinsonada or My English Grandfather (1987)
     23877952: The Fox of Glenarvon (1941)
     24161186: 'Grand Canyon: The Hidden Secrets (1984)'
@@ -363,6 +394,7 @@
   fits:
     1099277: Enigma (1983)
   'no':
+    1407207: 'Game Over: Kasparov and the Machine (2003)'
     1797704: Electronic Labyrinth THX 1138:4EB (1967)
     3510976: The Care Bears Battle the Freeze Machine (1984)
     3759215: The Time Machine (2002)
@@ -377,11 +409,13 @@
     23493980: The Dream Machine
     23995373: Ghost Patrol (1936)
     24010250: Machine Gun Mama (1944)
+    27539366: Ghost Machine (2009)
     31255687: Ghost From The Machine
     32260777: The Flying Machine (2011)
 - query: Lipizzaner stallions
   'no':
     165330: The Black Stallion (1979)
+    706047: 'Spirit: Stallion of the Cimarron (2002)'
     4262697: The Wild Stallion (2009)
     5565338: Stroker Ace (1983)
     8267372: The Painted Stallion (1937)
@@ -408,12 +442,15 @@
     11451211: Laughing Gas (1914)
     11691063: 'Guyana Tragedy: The Story of Jim Jones (1980)'
     12249235: 'Bophana: A Cambodian Tragedy (1996)'
+    18393594: Kuduz (1989)
     19016611: Gas (2005)
     21469222: Optimistic Tragedy (1963)
     22297581: Gas (1981)
     23049004: 22 June 1897 (1979)
     26524122: Accident (1985)
+    26806844: Gasland (2010)
     29118656: Pinjra (1972)
+    32169124: Geetha (1980)
 - query: a ballerina consumed by her art until it destroys her
   partly:
     5222403: Unishe April (1994)
@@ -497,6 +534,7 @@
     4589873: Dr. Goldfoot and the Girl Bombs (1966)
     4986149: Troll 3 (1990)
     5081636: The Last War (1961)
+    5568119: War is Hell (1963)
     5781218: Damnation Alley (1977)
     6917678: It Started with a Kiss (1959)
     8374281: The Final Sanction (1990)
@@ -505,6 +543,7 @@
     10460270: The Great War (1959)
     11492691: Rumors (1943)
     11656901: Konservy (2007)
+    12801908: Rotation (1949)
     12815847: Day One (1989)
     13135874: The Moonshine War (1970)
     13757752: Time Bombs
@@ -516,6 +555,7 @@
     18735140: Barefoot Gen (1983)
     18994795: 'Breaking the Silence: Truth and Lies in the War on Terror'
     19293270: The Forgotten (2003)
+    19944417: The Soldier (1982)
     21437626: Duped Till Doomsday (1957)
     22399894: Agony (1985)
     22621748: Diary of Korean-Japanese War (1978)
@@ -624,6 +664,7 @@
     22570919: Aalukkoru Aasai (2004)
     22610822: Coming Back (1967)
     22611532: The Sea Village (1965)
+    22611682: The Memorial Gate for Virtuous Women (1962)
     23687966: Wife for a Night (1952)
     23926423: 'Apartment Wife: Affair In the Afternoon (1971)'
     24553685: Trishna (1978)
@@ -631,10 +672,12 @@
     25131366: Sevasadanam (1938)
     25367068: Sweet Dreams (1996)
     25553027: The Good Wife (1987)
+    25614987: Villon's Wife (2009)
     26192180: Wife and Auto Trouble (1916)
     26587696: Orkkuka Vallappozhum (2009)
     27769335: 'Widow * Second Wife: Real Sucking Engulfing a Rare Utensil (2004)'
     27925515: The Secret Friend (2010)
+    28222214: While I Live (1947)
     28863064: The 19th Wife (2010)
     29495341: 'Divorce: Not Between Husband and Wife (1995)'
     29819573: Blank
@@ -673,6 +716,7 @@
     12815919: El hombre que se quiso matar (1942)
     12931416: The Curse of the Faceless Man (1958)
     13380578: Offerings (1989)
+    13971966: Choking Man (2006)
     14994126: The Man with Three Coffins (1987)
     15101415: Aa Naluguru (2004)
     15283053: Son of Man (1980)
@@ -703,6 +747,7 @@
     29281218: Torn (2009)
     31141863: The Diamond Man (1924)
     32654062: A Lonely Place for Dying
+    32801403: The Vanishing Man
     33234268: Time Expired
     33447540: What a Man (2011)
     34193772: Yesterday, Today, Tomorrow (2011)
@@ -720,6 +765,7 @@
     4539159: Hearts of the World (1918)
     5389888: Prem Rog (1982)
     6187293: Hermit Village (1961)
+    8396653: Ahmad Albab (1968)
     8635248: Secrets of the Heart (1997)
     8691247: The Baker's Wife (1938)
     9381312: Captive Hearts (1987)
@@ -752,9 +798,11 @@
     27918152: Attack of the Herbals
     29162674: Kaliyil Alpam Karyam (1984)
     30137103: The Heart Specialist (2006)
+    30273493: 'Food Beware: The French Organic Revolution (2009)'
     30804626: The Soldier's Food (1942)
     31209195: Padatha Painkili (1957)
     31322423: Heart of Stone (1950)
+    31322532: The Condemned Village (1952)
     31470322: Thampu (1978)
     32603943: The Heart of a Child (1915)
     33103584: Yachts and Hearts, or The Opium Smugglers (1918)
@@ -871,6 +919,7 @@
     21427707: One Is a Lonely Number (1972)
     21605437: Big City (1937)
     22526132: T.R. Baskin (1971)
+    24095018: Texas, Brooklyn and Heaven (1948)
     24158497: Slow Dancing in the Big City (1979)
     24240420: L'aube à l'envers (1995)
     26017276: Precious Find (1994)
@@ -895,6 +944,7 @@
     74868: The Last Picture Show (1971)
   'no':
     142482: Cries and Whispers (1972)
+    174437: Oh! What a Lovely War (1969)
     227105: The Pleasure Garden (1952)
     409817: The Story of Vernon and Irene Castle (1939)
     1577389: The Remains of the Day (1993)
@@ -957,9 +1007,13 @@
     4592959: All Quiet on the Western Front (1930)
     6320176: The Trench (1999)
     9718646: All Quiet on the Western Front (1979)
+    17366149: St. George Shoots the Dragon (2008)
+    32817844: Two Minutes Silence (1933)
   'no':
     30039: Triumph of the Will (1934)
+    172666: The Big Red One (1980)
     221858: Ashes of Time (1994)
+    633855: Hart's War (2002)
     654530: Legends of the Fall (1994)
     886892: Breaker Morant (1980)
     918886: All the Queen's Men (2001)
@@ -991,6 +1045,7 @@
     19440836: Men of War (1994)
     19922240: Salt in the Wound (1969)
     19972307: The Sovereign's Servant (2007)
+    20130701: First Squad (2009)
     22315325: At the Suicide of the Last Jew in the World in the Last Cinema in the World
     22677923: Rainbow (1944)
     22950413: 'Blue Gold: World Water Wars (2009)'
