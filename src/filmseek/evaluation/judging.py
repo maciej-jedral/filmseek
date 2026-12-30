@@ -16,14 +16,14 @@ import psycopg
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, field_validator
 
-from filmseek.films import Film, find_films
-from filmseek.judge_found_films import (
+from filmseek.evaluation.judge_found_films import (
     TIE,
     Comparison,
     Judgement,
     RoundAnswer,
     read_judgements,
 )
+from filmseek.films import Film, find_films
 
 ROUNDS = (1, 2)
 JUDGE_ANSWERS_HEADER = """\

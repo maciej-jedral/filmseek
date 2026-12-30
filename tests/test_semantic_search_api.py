@@ -2,7 +2,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
-from filmseek.embed import embed_films
+from filmseek.search.embed import embed_films
 from tests.fake_embedder import FakeEmbedder
 
 

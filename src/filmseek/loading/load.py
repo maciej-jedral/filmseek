@@ -3,8 +3,8 @@ from pathlib import Path
 
 import psycopg
 
-from filmseek.cleaning import clean_plot, clean_text
-from filmseek.corpus import read_metadata, read_plots
+from filmseek.loading.cleaning import clean_plot, clean_text
+from filmseek.loading.corpus import read_metadata, read_plots
 
 MINIMUM_WORDS = 20
 

@@ -5,8 +5,8 @@ from enum import StrEnum
 import psycopg
 from psycopg.rows import class_row
 
-from filmseek.embed import count_missing_embeddings
-from filmseek.embedder import Embedder
+from filmseek.search.embed import count_missing_embeddings
+from filmseek.search.embedder import Embedder
 
 # How many films of each kind of search hybrid search merges.
 HYBRID_DEPTH = 100

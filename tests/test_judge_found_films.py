@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 from filmseek.cli import print_verdicts
-from filmseek.evaluate import EXPECTED_FILMS_QUERIES_FILE, FilmTitle, read_queries
-from filmseek.judge_found_films import (
+from filmseek.evaluation.evaluate import EXPECTED_FILMS_QUERIES_FILE, FilmTitle, read_queries
+from filmseek.evaluation.judge_found_films import (
     FOUND_FILMS_QUERIES_FILE,
     Comparison,
     Judgement,

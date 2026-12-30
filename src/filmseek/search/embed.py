@@ -2,7 +2,7 @@ from collections.abc import Iterator
 
 import psycopg
 
-from filmseek.embedder import Embedder
+from filmseek.search.embedder import Embedder
 
 BATCH_SIZE = 256
 

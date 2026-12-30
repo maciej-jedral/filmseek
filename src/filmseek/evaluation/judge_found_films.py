@@ -14,9 +14,10 @@ import psycopg
 import yaml
 from pydantic import BaseModel, Field, TypeAdapter
 
-from filmseek.embedder import Embedder
-from filmseek.evaluate import TOP, VARIANTS, FilmTitle, film_title
+from filmseek.evaluation.evaluate import TOP, VARIANTS, FilmTitle, film_title
+from filmseek.search.embedder import Embedder
 
+# Relative to the working directory, which is the repo, not to this folder.
 FOUND_FILMS_QUERIES_FILE = Path("evaluation/judge-found-films/queries.yaml")
 JUDGE_ANSWERS_FILE = Path("evaluation/judge-found-films/judge-answers.yaml")
 

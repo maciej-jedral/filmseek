@@ -6,13 +6,13 @@ import psycopg
 import pytest
 
 from filmseek import cli
-from filmseek.embed import embed_films
-from filmseek.evaluate import (
+from filmseek.evaluation.evaluate import (
     VARIANTS,
     TestQuery,
     evaluate,
 )
-from filmseek.results import save_results
+from filmseek.evaluation.results import save_results
+from filmseek.search.embed import embed_films
 from filmseek.settings import Settings
 from tests.fake_embedder import FakeEmbedder
 from tests.sample_films import SAMPLE_FILMS

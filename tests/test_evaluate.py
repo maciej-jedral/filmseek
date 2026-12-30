@@ -2,8 +2,7 @@ import psycopg
 import pytest
 
 from filmseek.cli import print_evaluation
-from filmseek.embed import embed_films
-from filmseek.evaluate import (
+from filmseek.evaluation.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
     VARIANTS,
     FilmTitle,
@@ -18,6 +17,7 @@ from filmseek.evaluate import (
     reciprocal_rank,
     summarise,
 )
+from filmseek.search.embed import embed_films
 from tests.fake_embedder import FakeEmbedder
 
 

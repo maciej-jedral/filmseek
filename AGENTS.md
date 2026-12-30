@@ -14,12 +14,17 @@ T4 are done. Hybrid search is the default; T5 waits for chunking, T7 of spec 000
 
 ## Code and commands
 
-- `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `migrate.py`, `database.py`,
-  `settings.py`, `films.py` and `search.py` (queries). Embeddings: `embedder.py` (the model), `embed.py`.
-  Measuring: `evaluate.py`, with the queries in `evaluation/find-expected-films/queries.yaml`; `results.py` saves the results.
-  The judge-found-films test: `judge_found_films.py` compares searches and counts verdicts; `judging.py` writes the
-  judges' packets and records their answers. Never reword its queries, `evaluation/judge-found-films/queries.yaml`.
-  Loading: `download.py`, `corpus.py`, `cleaning.py`, `load.py`. A schema change is a new numbered SQL file in `migrations/`.
+- `src/filmseek/`: `api.py` (FastAPI), `cli.py` (the `filmseek` command), `settings.py`, `films.py` (the film and
+  its queries), and four folders:
+  - `database/`: `connection.py`, `migrate.py`. A schema change is a new numbered SQL file in `database/migrations/`.
+  - `loading/`: `download.py`, `corpus.py`, `cleaning.py`, `load.py`.
+  - `search/`: `search.py` (the kinds of search), `embedder.py` (the model), `embed.py` (makes the embeddings).
+    It never imports from `evaluation/`.
+  - `evaluation/`: `evaluate.py` measures; `results.py` saves the results. The judge-found-films test:
+    `judge_found_films.py` compares searches and counts verdicts; `judging.py` writes the judges' packets and
+    records their answers.
+- `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
+  `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.

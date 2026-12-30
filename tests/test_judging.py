@@ -9,8 +9,7 @@ import psycopg
 import pytest
 import yaml
 
-from filmseek.embed import embed_films
-from filmseek.judge_found_films import (
+from filmseek.evaluation.judge_found_films import (
     Comparison,
     ComparisonQuery,
     RoundAnswer,
@@ -19,7 +18,8 @@ from filmseek.judge_found_films import (
     read_judgements,
     still_to_judge,
 )
-from filmseek.judging import JudgingError, prepare, record
+from filmseek.evaluation.judging import JudgingError, prepare, record
+from filmseek.search.embed import embed_films
 from tests.fake_embedder import FakeEmbedder
 
 TODAY = date(2026, 12, 30)

@@ -5,9 +5,9 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from filmseek.corpus import parse_year
 from filmseek.films import Film, find_film
-from filmseek.load import LoadResult, load
+from filmseek.loading.corpus import parse_year
+from filmseek.loading.load import LoadResult, load
 
 LONG_PLOT = "A lighthouse keeper adopts a seal. " * 4
 

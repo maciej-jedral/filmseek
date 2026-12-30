@@ -9,9 +9,10 @@ import psycopg
 import yaml
 from pydantic import BaseModel, Field, TypeAdapter
 
-from filmseek.embedder import Embedder
-from filmseek.search import SearchResult, hybrid_search, keyword_search, semantic_search
+from filmseek.search.embedder import Embedder
+from filmseek.search.search import SearchResult, hybrid_search, keyword_search, semantic_search
 
+# Relative to the working directory, which is the repo, not to this folder.
 EXPECTED_FILMS_QUERIES_FILE = Path("evaluation/find-expected-films/queries.yaml")
 # The 10 in recall@10 and MRR@10.
 TOP = 10
