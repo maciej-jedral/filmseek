@@ -68,16 +68,17 @@ compared the searches side by side.
 
 ## The saved results
 
-`filmseek evaluate --save NAME` also writes the results to `results/NAME.json`. There is one file for each step
-that changed the search, so that the steps can be compared later:
+`filmseek evaluate --save` also writes the results to [`results/`](results), one file for each kind of search:
 
 | File | What was measured |
 |---|---|
-| [`keyword-semantic.json`](results/keyword-semantic.json) | keyword and semantic search on whole plots |
+| [`keyword.json`](results/keyword.json) | keyword search |
+| [`semantic.json`](results/semantic.json) | semantic search on whole plots |
 
-For every kind of search, a file holds the scores and median times, overall and per category, and for every query
-the top ten, the missed films and the films that nobody has judged. Running the test again on the same films and
-code gives the same scores; only the times differ. `--replace` allows overwriting a file.
+A file holds the scores and median times, overall and per category, and for every query the top ten, the missed
+films and the films that nobody has judged. Saving again replaces all the files, so their times always come from the
+same run; Git keeps the older ones. On the same films, embeddings and code the scores stay the same, and only the
+times differ.
 
 ## How far to trust it
 

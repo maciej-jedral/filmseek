@@ -23,8 +23,8 @@ built, and the rest comes after T6 of spec 0001.
 - `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
   a query or remove an expected film; films are added only as `evaluation/README.md` describes.
   `filmseek unjudged` lists the films that a search found and nobody has judged.
-  `evaluate --save NAME` writes `evaluation/results/NAME.json`; each step that changes the search saves one, such as
-  `keyword-semantic`, and lists it in `evaluation/README.md`.
+  `evaluate --save` rewrites `evaluation/results/`, one file per kind of search. Each step that changes the search
+  saves again and lists a new file in `evaluation/README.md`.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
   `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.
 - After changing dependencies in `pyproject.toml`, run `docker compose run --rm app uv lock`, then

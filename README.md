@@ -40,7 +40,7 @@ To measure how well each kind of search finds the expected films of the 30 queri
 docker compose run --rm app filmseek evaluate
 ```
 
-Add `--save NAME` to keep the results as a file in [`evaluation/results/`](evaluation/results).
+Add `--save` to keep the results as files in [`evaluation/results/`](evaluation/results).
 
 [The search test](evaluation/README.md) describes the queries, the expected films and the reasons behind them.
 Many of the expected films are judged by an LLM, and no person has checked those judgements.

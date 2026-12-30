@@ -26,7 +26,7 @@ from filmseek.evaluate import (
 from filmseek.films import count_films, find_film
 from filmseek.load import MINIMUM_WORDS, load
 from filmseek.migrate import migrate
-from filmseek.results import RESULTS_DIRECTORY, ResultsError, results_file, save_results
+from filmseek.results import RESULTS_DIRECTORY, save_results
 from filmseek.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
 
@@ -41,17 +41,14 @@ def main() -> None:
         "evaluate", help="measure every kind of search with the test queries"
     )
     evaluate_parser.add_argument(
-        "--save", metavar="NAME", help=f"also write the results to {RESULTS_DIRECTORY}/NAME.json"
-    )
-    evaluate_parser.add_argument(
-        "--replace", action="store_true", help="let --save overwrite a file that exists"
+        "--save",
+        action="store_true",
+        help=f"also write the results to {RESULTS_DIRECTORY}/, one file for each kind of search",
     )
     commands.add_parser(
         "unjudged", help="print the films that searches found and nobody has judged"
     )
     arguments = parser.parse_args()
-    if arguments.command == "evaluate" and arguments.replace and arguments.save is None:
-        evaluate_parser.error("--replace needs --save")
 
     match arguments.command:
         case "migrate":
@@ -61,7 +58,7 @@ def main() -> None:
         case "embed":
             run_embed()
         case "evaluate":
-            run_evaluate(arguments.save, arguments.replace)
+            run_evaluate(arguments.save)
         case "unjudged":
             run_unjudged()
         case _:
@@ -111,13 +108,7 @@ def run_embed() -> None:
             )
 
 
-def run_evaluate(save_as: str | None, replace: bool) -> None:
-    # Checked first, because the searches take a while.
-    try:
-        file = None if save_as is None else results_file(RESULTS_DIRECTORY, save_as, replace)
-    except ResultsError as error:
-        sys.exit(str(error))
-
+def run_evaluate(save: bool) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
@@ -132,9 +123,10 @@ def run_evaluate(save_as: str | None, replace: bool) -> None:
             sys.exit(str(error))
         films = count_films(connection)
 
-    if file is not None:
-        save_results(file, datetime.now(UTC), films, embedder.model, outcomes)
-        print(f"\nSaved the results to {file}")
+    # Only now, so that all the files come from one complete run.
+    if save:
+        files = save_results(RESULTS_DIRECTORY, datetime.now(UTC), films, embedder.model, outcomes)
+        print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
 
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:

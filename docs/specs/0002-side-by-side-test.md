@@ -17,7 +17,7 @@ the search.
 
 - A third test: on 30 new queries, an LLM says which of two result lists is better.
 - Three results shown together: original list, completed list, side by side. The owner picks the default.
-- Every milestone's results kept in the repo.
+- The latest results of every kind of search kept in the repo, and the earlier ones in its Git history.
 - A visitor understands from the README how the searches are tested and how far to trust it.
 
 ## Non-goals
@@ -32,10 +32,9 @@ the search.
 
 **Saved results**
 
-- **R1.** `filmseek evaluate --save NAME` prints the usual report and writes `evaluation/results/NAME.json`.
-  `NAME` is lowercase letters, digits and hyphens. A bad name, or one that exists, is refused before any search
-  runs; `--replace` allows overwriting.
-- **R2.** The file holds what the Design lists, with film ids and titles but never plots.
+- **R1.** `filmseek evaluate --save` prints the usual report and, once every search has run, writes one file for each
+  kind of search, `evaluation/results/<search>.json`, such as `keyword.json`. It replaces older files.
+- **R2.** The files hold what the Design lists, with film ids and titles but never plots.
 
 **Side-by-side test**
 
@@ -62,10 +61,11 @@ the search.
 
 ## Design
 
-**Saved file.** JSON with: name, date and time, number of films, embedding model; for every kind of search, the
-scores and times overall and per category, and for each of the 30 queries its top ten, missed and unjudged films.
-Once the side-by-side test exists, also its counts, and for each of its 30 queries the top tens, the verdicts and
-the reasons. The Git commit that adds the file shows which code made it.
+**Saved files.** Each is JSON with: the kind of search, date and time, number of films, embedding model; the scores and
+times overall and per category; and for each of the 30 queries the top ten, missed and unjudged films. The Git commit
+that changes a file shows which code made it. A side-by-side result belongs to two searches, so once that test exists,
+`--save` also writes `side-by-side.json`: the counts, and for each of its 30 queries the top tens, the verdicts and the
+reasons.
 
 **Queries.** The agent writes them. For plot and exact queries it starts from films drawn at random from the
 database, so that they are not all famous; it skips a film whose plot is too thin for a query. Theme queries are
@@ -122,6 +122,8 @@ index do not change.
 - **Two rounds with swapped sides** — LLM judges can favour a position. A preference that changes with the order is
   not one.
 - **The owner decides, not a formula** — three tests can disagree. Writing the reason down keeps the choice honest.
+- **One file per kind of search, not per milestone** — each result is stored once, and a new search is a new file. All
+  files are rewritten together, so that the times come from one run.
 - **Results in Git** — free, versioned with the code, and readable by the page of spec 0003.
 - **30 new queries, not 100** — cheaper and quicker. Without ties, a clear winner needs about 21 to 9, so a small
   difference ends as "no clear winner". New ones rather than the exam's, so that the tests cover 60 queries
@@ -130,13 +132,12 @@ index do not change.
 
 ## Verification
 
-- R1, R2: tests with the invented films: the file's content, no plot in it, a bad name, an existing name,
-  `--replace`.
+- R1, R2: tests with the invented films: one file per search, its content, no plot in it, an older file replaced.
 - R3: a test reads the file and checks the counts, duplicates and overlap with `queries.yaml`.
 - R4-R8: tests with the fake embedder: swapped sides, no search name in a packet, each kind of bad answer, two
   rounds that disagree, identical lists, an outdated verdict, a recorded batch that the next `prepare --queries`
   does not repeat, and the sign test at its limit.
-- R8, R9: the README's numbers match the saved file.
+- R8, R9: the README's numbers match the saved files.
 
 ## Tasks
 
@@ -146,7 +147,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
       0001, `evaluation/README.md` and the comment in `api.py`, and add saving the results to T6-T8 of spec 0001
       (R1, R2). **Before T6 of spec 0001.**
 - [ ] T2. The 30 queries (R3). **After T6 of spec 0001, as is everything below.**
-- [ ] T3. `side-by-side prepare` and `record`, the verdicts in `evaluate` and in the saved file, and the judge's
+- [ ] T3. `side-by-side prepare` and `record`, the verdicts in `evaluate` and in `side-by-side.json`, and the judge's
       instructions (R4-R8).
 - [ ] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
 - [ ] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).
