@@ -2,6 +2,7 @@ import argparse
 import random
 import sys
 import time
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -46,7 +47,7 @@ from filmseek.films import count_films
 from filmseek.loading.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.loading.download import DownloadError, download
 from filmseek.loading.load import MINIMUM_WORDS, load
-from filmseek.search.embed import count_missing_embeddings, embed_films
+from filmseek.search.embed import count_missing_embeddings, embed_chunks, embed_films
 from filmseek.search.embedder import Embedder, get_embedder
 from filmseek.search.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
@@ -57,7 +58,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("migrate", help="bring the database schema up to date")
     commands.add_parser("load", help="download the films and load them into the database")
-    commands.add_parser("embed", help="make embeddings for the films that have none")
+    commands.add_parser("embed", help="make the embeddings that films still miss")
     evaluate_parser = commands.add_parser(
         "evaluate", help="measure every kind of search with the test queries"
     )
@@ -146,17 +147,23 @@ def run_load() -> None:
 def run_embed() -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
-        total = count_missing_embeddings(connection, embedder.model)
-        print(f"{total:,} films to embed with {embedder.model}")
-        done = 0
-        start = time.monotonic()
-        for batch in embed_films(connection, embedder):
-            done += batch
-            per_second = done / (time.monotonic() - start)
-            minutes_left = (total - done) / per_second / 60
-            print(
-                f"{done:,} of {total:,}, {per_second:.0f} per second, {minutes_left:.0f} min left"
-            )
+        films = count_missing_embeddings(connection, embedder.model, "film_embeddings")
+        print(f"{films:,} films to embed whole with {embedder.model}")
+        print_progress(films, embed_films(connection, embedder))
+        # Second, because the first piece of every film reuses the embedding made above.
+        films = count_missing_embeddings(connection, embedder.model, "film_chunk_embeddings")
+        print(f"{films:,} films to embed in pieces")
+        print_progress(films, embed_chunks(connection, embedder))
+
+
+def print_progress(total: int, batches: Iterator[int]) -> None:
+    done = 0
+    start = time.monotonic()
+    for batch in batches:
+        done += batch
+        per_second = done / (time.monotonic() - start)
+        minutes_left = (total - done) / per_second / 60
+        print(f"{done:,} of {total:,}, {per_second:.1f} per second, {minutes_left:.0f} min left")
 
 
 def run_evaluate(save: bool) -> None:

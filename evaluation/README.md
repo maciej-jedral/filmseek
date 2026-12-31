@@ -66,6 +66,8 @@ The [README](../README.md#which-search-is-best) shows the latest scores.
 | [`keyword.json`](find-expected-films/results/keyword.json) | keyword search |
 | [`semantic.json`](find-expected-films/results/semantic.json) | semantic search on whole plots |
 | [`hybrid.json`](find-expected-films/results/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
+| [`semantic-chunked.json`](find-expected-films/results/semantic-chunked.json) | semantic search on long plots split into pieces |
+| [`hybrid-chunked.json`](find-expected-films/results/hybrid-chunked.json) | hybrid search: keyword and chunked semantic search, merged |
 
 A file holds the scores and median times, overall and per category, and for every query the top ten and the missed
 films. Saving again replaces all the files, so their times always come from the
@@ -83,10 +85,24 @@ times differ.
 - **The list was widened after the first scores were seen**, along with some search results for six queries.
   Films known only from those results are not on the list.
 
+## Whole plots or pieces?
+
+The rule was set before measuring: pieces become the default only if they raise the recall@10 of semantic search by at
+least 0.05. They raised it by 0.04, from 0.23 to 0.27, so whole plots stay.
+
+- **Semantic search** gained an expected film for two queries (The Usual Suspects, 12 Angry Men) and lost none.
+- **Hybrid search** rose from 0.36 to 0.40: it gained Blade Runner for "Voight-Kampff test", in tenth place, and lost
+  none.
+- **Plot descriptions stayed at 0.** Text that the model never read is therefore not the main reason why they fail.
+
+This was the second try. The first one used pieces of 400 tokens, and semantic recall@10 fell to 0.20. The first piece
+was then shorter than what whole-plot search reads, so a film could score lower than before. Now a piece is as long as the
+model can read. We changed the size after seeing the scores of the same 30 queries, so trust this gain a little less.
+
 # Test 2: judge found films
 
-Two searches answer the same query, and an LLM reads both top tens and says which list is better. Every pair of
-searches is compared this way: keyword against semantic, keyword against hybrid, and semantic against hybrid.
+Two searches answer the same query, and an LLM reads both top tens and says which list is better. Three pairs of
+searches are compared this way: keyword against semantic, keyword against hybrid, and semantic against hybrid.
 
 ## The results
 

@@ -16,6 +16,15 @@ class Embedder(Protocol):
     @property
     def model(self) -> str: ...
 
+    @property
+    def max_tokens(self) -> int:
+        """The longest text the model reads; it ignores the rest."""
+        ...
+
+    def count_tokens(self, words: list[str]) -> list[int]:
+        """How many tokens each word has. A text has as many as its words together."""
+        ...
+
     def embed_query(self, query: str) -> list[float]: ...
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]: ...
@@ -33,6 +42,21 @@ class LocalEmbedder:
         from sentence_transformers import SentenceTransformer
 
         return SentenceTransformer(self.model, device="cpu")
+
+    @property
+    def max_tokens(self) -> int:
+        # The model adds a token at the start and one at the end of every text.
+        added: int = self._transformer.tokenizer.num_special_tokens_to_add()
+        length = self._transformer.max_seq_length
+        assert length is not None
+        return length - added
+
+    def count_tokens(self, words: list[str]) -> list[int]:
+        # The tokenizer refuses an empty list.
+        if not words:
+            return []
+        encoded = self._transformer.tokenizer(words, add_special_tokens=False)
+        return [len(tokens) for tokens in encoded["input_ids"]]
 
     def embed_query(self, query: str) -> list[float]:
         return self.embed_texts([QUERY_PREFIX + query])[0]

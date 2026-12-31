@@ -101,7 +101,7 @@ text as a result; that is accepted.
 
 **Tables.** `films` (id, title, year, genres, plot, and a generated full-text column with the title weighted
 above the plot). `film_embeddings` (film id, model, `vector(384)`; unique per film and model).
-`chunk_embeddings` (the same plus the chunk's position), added with chunking.
+`film_chunk_embeddings` (the same plus the chunk's position), added with chunking.
 
 **Keyword search.** Postgres full-text search with the English configuration. The query's words are joined
 with OR, because requiring every word would return almost nothing for a sentence-long query. Results are ranked
@@ -134,8 +134,10 @@ the first expected film, or 0 if there is none in the top 10. Precision@10 is th
 expected. It compares kinds of search only: a query that one film fits cannot score above 0.1.
 All are averaged over queries.
 
-**Chunking.** Plots that do not fit the model are split into pieces of at most 400 tokens, overlapping by 50,
-each starting with the title; a film that fits gets one piece. A film ranks by its best piece. `embed` fills
+**Chunking.** Plots that do not fit the model are split into pieces as long as the model can read,
+overlapping by 50 tokens, each starting with the title; a film that fits gets one piece. The first piece is what the
+model reads of the whole plot, so its embedding is copied. Pieces of 400 tokens were tried first: they lowered semantic
+recall@10 from 0.23 to 0.20, partly because the first piece was shorter than what whole-plot search reads. A film ranks by its best piece. `embed` fills
 both tables and writes a film's pieces in one transaction.
 
 **Vector index.** An HNSW index on the vectors the API searches. With it on, semantic search still returns
@@ -196,6 +198,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T4. Embeddings and semantic search. Time a sample before the full run (R8, R10, R11).
 - [x] T5. Test queries, checked by the owner, the expected films, and `evaluate` (R12).
 - [x] T6. Hybrid search, measured, the results saved with `evaluate --save`.
-- [ ] T7. Chunking, measured, the results saved.
+- [x] T7. Chunking, measured, the results saved. It raised semantic recall@10 from 0.23 to 0.27, less than the 0.05
+      asked for, so it is not the default.
 - [ ] T8. HNSW index, measured, the results saved.
 - [ ] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.

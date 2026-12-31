@@ -1,6 +1,7 @@
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from statistics import mean, median
 from typing import Protocol
@@ -24,6 +25,8 @@ VARIANTS: dict[str, Search] = {
     "keyword": lambda connection, _embedder, query, limit: keyword_search(connection, query, limit),
     "semantic": semantic_search,
     "hybrid": hybrid_search,
+    "semantic-chunked": partial(semantic_search, table="film_chunk_embeddings"),
+    "hybrid-chunked": partial(hybrid_search, table="film_chunk_embeddings"),
 }
 
 
@@ -97,6 +100,13 @@ class TimedEmbedder:
     @property
     def model(self) -> str:
         return self._embedder.model
+
+    @property
+    def max_tokens(self) -> int:
+        return self._embedder.max_tokens
+
+    def count_tokens(self, words: list[str]) -> list[int]:
+        return self._embedder.count_tokens(words)
 
     def embed_query(self, query: str) -> list[float]:
         start = time.perf_counter()

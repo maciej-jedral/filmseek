@@ -5,7 +5,7 @@ from enum import StrEnum
 import psycopg
 from psycopg.rows import class_row
 
-from filmseek.search.embed import count_missing_embeddings
+from filmseek.search.embed import EmbeddingTable, count_missing_embeddings
 from filmseek.search.embedder import Embedder
 
 # How many films of each kind of search hybrid search merges.
@@ -70,10 +70,17 @@ def keyword_search(connection: psycopg.Connection, query: str, limit: int) -> li
 
 
 def semantic_search(
-    connection: psycopg.Connection, embedder: Embedder, query: str, limit: int
+    connection: psycopg.Connection,
+    embedder: Embedder,
+    query: str,
+    limit: int,
+    table: EmbeddingTable = "film_embeddings",
 ) -> list[SearchResult]:
-    """Find the films whose title and plot are closest in meaning to the query, best first."""
-    missing = count_missing_embeddings(connection, embedder.model)
+    """Find the films whose title and plot are closest in meaning to the query, best first.
+
+    The table decides whether that means the plot as a whole or its best piece.
+    """
+    missing = count_missing_embeddings(connection, embedder.model, table)
     if missing:
         raise EmbeddingsMissingError(
             f"{missing} of the films have no embedding yet; run `filmseek embed` to make them"
@@ -82,13 +89,14 @@ def semantic_search(
     vector = embedder.embed_query(query)
     with connection.cursor(row_factory=class_row(SearchResult)) as cursor:
         # <=> is cosine distance: 0 for the same direction. The score is 1 - distance, so that, as
-        # with keywords, higher is better.
+        # with keywords, higher is better. min() picks a film's closest piece; a whole plot is one.
         cursor.execute(
-            """
+            f"""
             WITH best AS (
-                SELECT film_id AS id, embedding <=> %(vector)s::vector AS distance
-                FROM film_embeddings
+                SELECT film_id AS id, min(embedding <=> %(vector)s::vector) AS distance
+                FROM {table}
                 WHERE model = %(model)s
+                GROUP BY film_id
                 ORDER BY distance, id
                 LIMIT %(limit)s
             )
@@ -102,12 +110,16 @@ def semantic_search(
 
 
 def hybrid_search(
-    connection: psycopg.Connection, embedder: Embedder, query: str, limit: int
+    connection: psycopg.Connection,
+    embedder: Embedder,
+    query: str,
+    limit: int,
+    table: EmbeddingTable = "film_embeddings",
 ) -> list[SearchResult]:
     """Merge the best films of keyword and semantic search, best first."""
     # Always 100 of each, whatever the limit: a film that is 40th in both lists can beat one that
     # is first in only one of them.
-    by_meaning = semantic_search(connection, embedder, query, HYBRID_DEPTH)
+    by_meaning = semantic_search(connection, embedder, query, HYBRID_DEPTH, table)
     by_keyword = keyword_search(connection, query, HYBRID_DEPTH)
     return fuse([by_keyword, by_meaning])[:limit]
 
