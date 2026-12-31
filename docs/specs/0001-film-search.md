@@ -196,6 +196,7 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T4. Embeddings and semantic search. Time a sample before the full run (R8, R10, R11).
 - [x] T5. Test queries, checked by the owner, the expected films, and `evaluate` (R12).
 - [x] T6. Hybrid search, measured, the results saved with `evaluate --save`.
-- [ ] T7. Chunking, measured, the results saved.
+- [x] T7. Chunking, measured, the results saved. It lowered semantic recall@10 from 0.23 to 0.20, so it is not the
+      default.
 - [ ] T8. HNSW index, measured, the results saved.
 - [ ] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.

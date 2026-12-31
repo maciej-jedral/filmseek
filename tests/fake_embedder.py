@@ -15,9 +15,13 @@ class FakeEmbedder:
     """
 
     model = "fake"
+    max_tokens = 510
 
     def __init__(self) -> None:
         self.texts: list[str] = []
+
+    def count_tokens(self, words: list[str]) -> list[int]:
+        return [1 for _ in words]
 
     def embed_query(self, query: str) -> list[float]:
         return self._embed(query)

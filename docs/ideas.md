@@ -1,8 +1,8 @@
 # Ideas for later
 
 Rough ideas for better search. None is agreed or planned: to build one, talk it through and write a
-[spec](specs/README.md) first. Look at this list again after chunking (T7 of
-[spec 0001](specs/0001-film-search.md)), because its results may change what is worth trying.
+[spec](specs/README.md) first. Chunking (T7 of
+[spec 0001](specs/0001-film-search.md)) is measured and did not help semantic search, so look at this list again.
 
 | Idea | Why it might help | Check first |
 |---|---|---|

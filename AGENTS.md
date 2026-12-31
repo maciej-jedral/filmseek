@@ -10,7 +10,8 @@ A Python project that searches about 42,000 films by meaning: FastAPI, Postgres 
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
 Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results; its T1 to
-T4 are done. Hybrid search is the default; T5 waits for chunking, T7 of spec 0001.
+T4 are done, and T5 is next. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
+measured but not the default, because it did not raise semantic recall@10; only `evaluate` uses it.
 
 ## Code and commands
 
@@ -18,7 +19,8 @@ T4 are done. Hybrid search is the default; T5 waits for chunking, T7 of spec 000
   its queries), and four folders:
   - `database/`: `connection.py`, `migrate.py`. A schema change is a new numbered SQL file in `database/migrations/`.
   - `loading/`: `download.py`, `corpus.py`, `cleaning.py`, `load.py`.
-  - `search/`: `search.py` (the kinds of search), `embedder.py` (the model), `embed.py` (makes the embeddings).
+  - `search/`: `search.py` (the kinds of search), `embedder.py` (the model), `chunks.py` (splits long plots),
+    `embed.py` (makes the embeddings of whole plots and of pieces).
     It never imports from `evaluation/`.
   - `evaluation/`: `evaluate.py` measures; `results.py` saves the results. The judge-found-films test:
     `judge_found_films.py` compares searches and counts verdicts; `judging.py` writes the judges' packets and
