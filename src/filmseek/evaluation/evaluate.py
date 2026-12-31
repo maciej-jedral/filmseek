@@ -25,8 +25,8 @@ VARIANTS: dict[str, Search] = {
     "keyword": lambda connection, _embedder, query, limit: keyword_search(connection, query, limit),
     "semantic": semantic_search,
     "hybrid": hybrid_search,
-    "semantic-chunked": partial(semantic_search, table="chunk_embeddings"),
-    "hybrid-chunked": partial(hybrid_search, table="chunk_embeddings"),
+    "semantic-chunked": partial(semantic_search, table="film_chunk_embeddings"),
+    "hybrid-chunked": partial(hybrid_search, table="film_chunk_embeddings"),
 }
 
 

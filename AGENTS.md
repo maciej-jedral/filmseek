@@ -11,7 +11,7 @@ embedding model that runs locally. It is a learning and portfolio project, indep
 other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
 Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results; its T1 to
 T4 are done, and T5 is next. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
-measured but not the default, because it did not raise semantic recall@10; only `evaluate` uses it.
+measured but not the default, because it raised semantic recall@10 by 0.04 and the rule asks for 0.05; only `evaluate` uses it.
 
 ## Code and commands
 

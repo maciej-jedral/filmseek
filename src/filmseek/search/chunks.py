@@ -2,10 +2,8 @@
 
 from filmseek.search.embedder import Embedder
 
-# The most tokens in a piece, with its title. A token is a word or a part of a rare word.
-CHUNK_TOKENS = 400
 # How many tokens a piece repeats from the one before it, so that a scene at a cut stays whole in
-# one of them.
+# one of them. A token is a word or a part of a rare word.
 OVERLAP_TOKENS = 50
 
 
@@ -15,13 +13,16 @@ def film_text(title: str, plot: str) -> str:
 
 
 def split_film(embedder: Embedder, title: str, plot: str) -> list[str]:
-    """Give the texts to embed for a film: one if the model can read it whole, otherwise pieces."""
+    """Give the texts to embed for a film: one if the model can read it whole, otherwise pieces.
+
+    A piece is as long as the model can read, so the first one is what the model reads of the whole.
+    """
     words = plot.split()
     title_tokens = sum(embedder.count_tokens(title.split()))
     word_tokens = embedder.count_tokens(words)
     if title_tokens + sum(word_tokens) <= embedder.max_tokens:
         return [film_text(title, plot)]
-    pieces = split_words(words, word_tokens, CHUNK_TOKENS - title_tokens, OVERLAP_TOKENS)
+    pieces = split_words(words, word_tokens, embedder.max_tokens - title_tokens, OVERLAP_TOKENS)
     return [film_text(title, piece) for piece in pieces]
 
 

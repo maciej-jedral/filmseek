@@ -10,7 +10,7 @@ BATCH_SIZE = 256
 
 # Whole plots, or plots in pieces. Only these names can end up in a query, so building SQL with one
 # is safe; the type checker refuses any other text.
-type EmbeddingTable = Literal["film_embeddings", "chunk_embeddings"]
+type EmbeddingTable = Literal["film_embeddings", "film_chunk_embeddings"]
 
 
 def count_missing_embeddings(
@@ -74,41 +74,39 @@ def embed_chunks(
 ) -> Iterator[int]:
     """Embed the films that have no pieces, batch by batch like embed_films, which must run first.
 
-    A film that fits the model has one piece with the same text as the whole film, so its embedding
-    is copied instead of made again.
+    The first piece is what the model reads of the whole film, so that embedding is copied. Only the
+    later pieces of long plots are new.
     """
     while films := films_without_embedding(
-        connection, embedder.model, "chunk_embeddings", batch_size
+        connection, embedder.model, "film_chunk_embeddings", batch_size
     ):
-        whole: list[int] = []
         # The film, the piece's position and its text.
-        chunks: list[tuple[int, int, str]] = []
-        for film_id, title, plot in films:
-            texts = split_film(embedder, title, plot)
-            if len(texts) == 1:
-                whole.append(film_id)
-            else:
-                chunks += [(film_id, position, text) for position, text in enumerate(texts)]
+        later_pieces = [
+            (film_id, position, text)
+            for film_id, title, plot in films
+            for position, text in enumerate(split_film(embedder, title, plot))
+            if position > 0
+        ]
+        vectors = embedder.embed_texts([text for _, _, text in later_pieces])
 
-        vectors = embedder.embed_texts([text for _, _, text in chunks])
         # One transaction for the batch, so a film never has only some of its pieces.
         with connection.transaction(), connection.cursor() as cursor:
             cursor.execute(
                 """
-                INSERT INTO chunk_embeddings (film_id, model, position, embedding)
+                INSERT INTO film_chunk_embeddings (film_id, model, position, embedding)
                 SELECT film_id, model, 0, embedding FROM film_embeddings
                 WHERE model = %s AND film_id = ANY(%s)
                 """,
-                (embedder.model, whole),
+                (embedder.model, [film_id for film_id, _, _ in films]),
             )
-            if cursor.rowcount != len(whole):
+            if cursor.rowcount != len(films):
                 raise RuntimeError("Some films have no embedding to copy; run embed_films first")
             cursor.executemany(
-                "INSERT INTO chunk_embeddings (film_id, model, position, embedding)"
+                "INSERT INTO film_chunk_embeddings (film_id, model, position, embedding)"
                 " VALUES (%s, %s, %s, %s::vector)",
                 [
                     (film_id, embedder.model, position, vector)
-                    for (film_id, position, _), vector in zip(chunks, vectors, strict=True)
+                    for (film_id, position, _), vector in zip(later_pieces, vectors, strict=True)
                 ],
             )
         yield len(films)

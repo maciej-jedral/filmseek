@@ -88,13 +88,16 @@ times differ.
 ## Whole plots or pieces?
 
 The rule was set before measuring: pieces become the default only if they raise the recall@10 of semantic search by at
-least 0.05. They lowered it from 0.23 to 0.20, so whole plots stay.
+least 0.05. They raised it by 0.04, from 0.23 to 0.27, so whole plots stay.
 
-- **Semantic search** gained an expected film for one query (12 Angry Men) and lost one for two others (Babette's
-  Feast, Star Trek).
-- **Hybrid search** rose from 0.36 to 0.39: it gained Blade Runner for "Voight-Kampff test" and lost one film for another
-  query. One query is not enough to change the default.
+- **Semantic search** gained an expected film for two queries (The Usual Suspects, 12 Angry Men) and lost none.
+- **Hybrid search** rose from 0.36 to 0.40: it gained Blade Runner for "Voight-Kampff test", in tenth place, and lost
+  none.
 - **Plot descriptions stayed at 0.** Text that the model never read is therefore not the main reason why they fail.
+
+This was the second try. The first one used pieces of 400 tokens, and semantic recall@10 fell to 0.20. The first piece
+was then shorter than what whole-plot search reads, so a film could score lower than before. Now a piece is as long as the
+model can read. We changed the size after seeing the scores of the same 30 queries, so trust this gain a little less.
 
 # Test 2: judge found films
 

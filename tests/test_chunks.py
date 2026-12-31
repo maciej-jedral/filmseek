@@ -1,6 +1,6 @@
 import pytest
 
-from filmseek.search.chunks import CHUNK_TOKENS, split_film, split_words
+from filmseek.search.chunks import split_film, split_words
 from tests.fake_embedder import FakeEmbedder
 
 
@@ -36,12 +36,12 @@ def test_a_film_that_fits_the_model_stays_whole() -> None:
     assert len(split_film(embedder, "The Seal", plot + "word")) == 2
 
 
-def test_every_piece_starts_with_the_title_and_has_at_most_400_tokens() -> None:
+def test_every_piece_starts_with_the_title_and_has_fills_the_model() -> None:
     plot = " ".join(str(number) for number in range(1000))
 
     pieces = split_film(FakeEmbedder(), "The Seal", plot)
 
     assert all(piece.startswith("The Seal\n") for piece in pieces)
-    assert [len(piece.split()) for piece in pieces] == [CHUNK_TOKENS, CHUNK_TOKENS, 306]
+    assert [len(piece.split()) for piece in pieces] == [510, 510, 86]
     # The second piece repeats the last 50 words of the first.
     assert pieces[0].split()[-50:] == pieces[1].split()[2:52]

@@ -150,8 +150,8 @@ def run_embed() -> None:
         films = count_missing_embeddings(connection, embedder.model, "film_embeddings")
         print(f"{films:,} films to embed whole with {embedder.model}")
         print_progress(films, embed_films(connection, embedder))
-        # Second, because a film that fits the model reuses the embedding made above.
-        films = count_missing_embeddings(connection, embedder.model, "chunk_embeddings")
+        # Second, because the first piece of every film reuses the embedding made above.
+        films = count_missing_embeddings(connection, embedder.model, "film_chunk_embeddings")
         print(f"{films:,} films to embed in pieces")
         print_progress(films, embed_chunks(connection, embedder))
 

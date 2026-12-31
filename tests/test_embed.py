@@ -46,7 +46,7 @@ def test_only_a_changed_title_or_plot_removes_an_embedding(
 
     sample_films.execute("UPDATE films SET title = 'New' WHERE id = 1")
     sample_films.execute("UPDATE films SET plot = 'New' WHERE id = 2")
-    for table in ("film_embeddings", "chunk_embeddings"):
+    for table in ("film_embeddings", "film_chunk_embeddings"):
         remaining = sample_films.execute(f"SELECT film_id FROM {table} ORDER BY 1").fetchall()
         assert remaining == [(film_id,) for film_id in range(3, 21)]
 
@@ -60,15 +60,15 @@ def test_only_a_long_plot_is_embedded_in_pieces(
 
     assert list(embed_chunks(sample_films, embedder, batch_size=8)) == [8, 8, 4]
 
-    # Two texts for film 3; the others reuse the embedding of the whole film.
-    assert [text.split("\n")[0] for text in embedder.texts] == ["Last Train", "Last Train"]
-    rows = sample_films.execute("SELECT film_id, position FROM chunk_embeddings").fetchall()
+    # Only the second piece of film 3 is new; every first piece reuses the whole film's embedding.
+    assert [text.split("\n")[0] for text in embedder.texts] == ["Last Train"]
+    rows = sample_films.execute("SELECT film_id, position FROM film_chunk_embeddings").fetchall()
     assert sorted(rows) == sorted([(film_id, 0) for film_id in range(1, 21)] + [(3, 1)])
     copied = sample_films.execute(
-        "SELECT count(*) FROM chunk_embeddings JOIN film_embeddings USING (film_id, model)"
-        " WHERE film_id <> 3 AND chunk_embeddings.embedding = film_embeddings.embedding"
+        "SELECT count(*) FROM film_chunk_embeddings JOIN film_embeddings USING (film_id, model)"
+        " WHERE position = 0 AND film_chunk_embeddings.embedding = film_embeddings.embedding"
     ).fetchone()
-    assert copied == (19,)
+    assert copied == (20,)
 
 
 def test_interrupted_pieces_continue_where_they_stopped(
@@ -76,7 +76,7 @@ def test_interrupted_pieces_continue_where_they_stopped(
 ) -> None:
     list(embed_films(sample_films, embedder))
     assert next(embed_chunks(sample_films, embedder, batch_size=8)) == 8
-    assert count_missing_embeddings(sample_films, embedder.model, "chunk_embeddings") == 12
+    assert count_missing_embeddings(sample_films, embedder.model, "film_chunk_embeddings") == 12
 
     assert sum(embed_chunks(sample_films, embedder, batch_size=8)) == 12
 
@@ -86,4 +86,4 @@ def test_pieces_need_the_embeddings_of_whole_films(
 ) -> None:
     with pytest.raises(RuntimeError, match="run embed_films first"):
         list(embed_chunks(sample_films, embedder))
-    assert count_missing_embeddings(sample_films, embedder.model, "chunk_embeddings") == 20
+    assert count_missing_embeddings(sample_films, embedder.model, "film_chunk_embeddings") == 20
