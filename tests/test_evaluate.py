@@ -99,7 +99,8 @@ def outcome(category: str, score: Score, database_ms: float, missed: list[str]) 
         score=score,
         precision=score.recall / 10,
         top=[],
-        missed=[FilmTitle(1, title) for title in missed],
+        # Nothing is found, so every expected film is missed.
+        expected=[FilmTitle(1, title) for title in missed],
         embedding_ms=1,
         database_ms=database_ms,
     )

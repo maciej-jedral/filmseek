@@ -77,10 +77,16 @@ class Outcome:
     precision: float
     # The films that were found, best first.
     top: list[FilmTitle]
-    # Expected films that are not in the top 10.
-    missed: list[FilmTitle]
+    expected: list[FilmTitle]
     embedding_ms: float
     database_ms: float
+
+    @property
+    def missed(self) -> list[FilmTitle]:
+        """The expected films that are not in the top ten."""
+        # By id, because a title in the test queries can be written differently.
+        found = {film.id for film in self.top}
+        return [film for film in self.expected if film.id not in found]
 
     @property
     def total_ms(self) -> float:
@@ -224,7 +230,7 @@ def run_query(
         score=score(found, set(test.films)),
         precision=len(test.films.keys() & found) / TOP,
         top=top,
-        missed=[FilmTitle(id, title) for id, title in test.films.items() if id not in found],
+        expected=[FilmTitle(id, title) for id, title in test.films.items()],
         embedding_ms=timed.seconds * 1000,
         database_ms=(seconds - timed.seconds) * 1000,
     )
