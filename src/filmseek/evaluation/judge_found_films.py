@@ -4,6 +4,7 @@ This module knows the comparisons and what their verdicts add up to. judging.py 
 the judges.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from itertools import zip_longest
@@ -14,23 +15,12 @@ import psycopg
 import yaml
 from pydantic import BaseModel, Field, TypeAdapter
 
-from filmseek.evaluation.evaluate import TOP, VARIANTS, FilmTitle, film_title
-from filmseek.search.embedder import Embedder
+from filmseek.evaluation.evaluate import TOP, FilmTitle, film_title
+from filmseek.evaluation.searches import Pair
 
 # Relative to the working directory, which is the repo, not to this folder.
 FOUND_FILMS_QUERIES_FILE = Path("evaluation/judge-found-films/queries.yaml")
 JUDGE_ANSWERS_FILE = Path("evaluation/judge-found-films/judge-answers.yaml")
-
-# The searches that are compared, by their fixed names in VARIANTS. A verdict is about these names,
-# so it stays valid when another search becomes the default.
-PAIRS = [
-    ("keyword", "semantic"),
-    ("keyword", "hybrid"),
-    ("semantic", "hybrid"),
-    ("semantic", "semantic-chunked"),
-    ("hybrid", "hybrid-chunked"),
-    ("semantic-chunked", "hybrid-chunked"),
-]
 
 TIE = "tie"
 # A difference this unlikely to be luck counts as a clear one.
@@ -52,6 +42,7 @@ class Comparison:
 
     category: str
     query: str
+    # The names of the searches. They include the model, so a verdict is about one model only.
     first: str
     second: str
     # The top ten of each of the two searches, best first.
@@ -131,30 +122,28 @@ def read_judgements(file: Path) -> list[Judgement]:
 
 def compare_searches(
     connection: psycopg.Connection,
-    embedder: Embedder,
     queries: dict[str, list[ComparisonQuery]],
+    pairs: Sequence[Pair],
 ) -> list[Comparison]:
     """Run every query through every compared search, and put the results in pairs."""
-    searches = dict.fromkeys(name for pair in PAIRS for name in pair)
+    # By name, so that a search that is in several pairs runs only once.
+    searches = {search.name: search for pair in pairs for search in (pair.first, pair.second)}
     comparisons: list[Comparison] = []
     for category, group in queries.items():
         for test in group:
             top = {
-                name: [
-                    film_title(result)
-                    for result in VARIANTS[name](connection, embedder, test.query, TOP)
-                ]
-                for name in searches
+                name: [film_title(result) for result in search.run(connection, test.query, TOP)]
+                for name, search in searches.items()
             }
             comparisons += [
                 Comparison(
                     category=category,
                     query=test.query,
-                    first=first,
-                    second=second,
-                    top={first: top[first], second: top[second]},
+                    first=pair.first.name,
+                    second=pair.second.name,
+                    top={name: top[name] for name in (pair.first.name, pair.second.name)},
                 )
-                for first, second in PAIRS
+                for pair in pairs
             ]
     return comparisons
 

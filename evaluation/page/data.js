@@ -1,16 +1,6 @@
 // Loads the saved results. The paths are the same on a local server and on GitHub Pages.
 
-// A static page cannot list files, so the names are written here. They are those of VARIANTS and PAIRS in
-// src/filmseek/evaluation/. Keyword search is separate, because it uses no model.
-const MODEL_SEARCHES = ["semantic", "hybrid", "semantic-chunked", "hybrid-chunked"];
-const PAIRS = [
-  ["keyword", "semantic"],
-  ["keyword", "hybrid"],
-  ["semantic", "hybrid"],
-  ["semantic", "semantic-chunked"],
-  ["hybrid", "hybrid-chunked"],
-  ["semantic-chunked", "hybrid-chunked"],
-];
+import { SEARCH_NAMES } from "./elements.js";
 
 async function loadJson(path) {
   try {
@@ -23,12 +13,12 @@ async function loadJson(path) {
   }
 }
 
-async function loadModel({ name, folder }, index) {
+/** Load what models.json lists for a model, because a static page cannot list the files itself. */
+async function loadModel({ name, folder, searches, pairs }, index) {
   const load = async (test, file) => [file, await loadJson(`${test}/results/${folder}/${file}.json`)];
-  const searches = MODEL_SEARCHES.flatMap((search) => [search, `${search}-indexed`]);
   const [results, comparisons] = await Promise.all([
     Promise.all(searches.map((search) => load("find-expected-films", search))),
-    Promise.all(PAIRS.map(([first, second]) => load("judge-found-films", `${first}-vs-${second}`))),
+    Promise.all(pairs.map(([first, second]) => load("judge-found-films", `${first}-vs-${second}`))),
   ]);
   return {
     name,
@@ -54,7 +44,7 @@ export const isChunked = (search) => search.endsWith("-chunked");
 
 /** The searches to show, in the order of the page. */
 export function shownSearches(showChunked) {
-  return ["keyword", ...MODEL_SEARCHES].filter((search) => showChunked || !isChunked(search));
+  return Object.keys(SEARCH_NAMES).filter((search) => showChunked || !isChunked(search));
 }
 
 /** The results of one search: one entry for each model, or a single one without a model for keyword search. */

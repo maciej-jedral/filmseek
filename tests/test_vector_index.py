@@ -3,13 +3,12 @@ import pytest
 
 from filmseek.cli import print_index_comparison
 from filmseek.evaluation.evaluate import (
-    INDEXED,
-    VARIANTS,
     FilmTitle,
     Outcome,
     Score,
     agreement,
 )
+from filmseek.evaluation.searches import INDEXED, VARIANTS
 from filmseek.evaluation.vector_index import temporary_indexes
 from filmseek.search.embed import embed_chunks, embed_films
 from tests.fake_embedder import FakeEmbedder

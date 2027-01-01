@@ -8,24 +8,39 @@ import pytest
 from filmseek import cli
 from filmseek.evaluation.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
-    VARIANTS,
+    FilmTitle,
     TestQuery,
-    evaluate,
+    evaluate_all,
     read_queries,
 )
-from filmseek.evaluation.judge_found_films import PAIRS
+from filmseek.evaluation.judge_found_films import (
+    JUDGE_ANSWERS_FILE,
+    Comparison,
+    decide,
+    read_judgements,
+)
 from filmseek.evaluation.results import (
     EXPECTED_FILMS_RESULTS,
     FOUND_FILMS_RESULTS,
     MODELS_FILE,
-    model_folder,
-    read_models,
     save_results,
+)
+from filmseek.evaluation.searches import (
+    KEYWORD,
+    PAIRS,
+    UNNAMED_MODEL,
+    VARIANTS,
+    MeasuredModel,
+    Search,
+    measured_models,
+    model_folder,
 )
 from filmseek.search.embed import embed_chunks, embed_films
 from filmseek.settings import Settings
 from tests.fake_embedder import FakeEmbedder
 from tests.sample_films import SAMPLE_FILMS
+
+FOLDER = model_folder(UNNAMED_MODEL)
 
 QUERIES = """
 exact:
@@ -54,15 +69,14 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
         "exact": [TestQuery(query="policeman", films={4: "Copper (1978)", 5: "Dust (1932)"})],
         "plot": [TestQuery(query="winter", films={8: "Snowed In (2003)"})],
     }
-    outcomes = {
-        name: evaluate(sample_films, embedder, queries, search) for name, search in VARIANTS.items()
-    }
+    searches = [KEYWORD, *(Search(kind, embedder) for kind in VARIANTS)]
+    outcomes = evaluate_all(sample_films, queries, searches)
     directory = tmp_path / "results"
 
     now = datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
-    files = save_results(directory, now, 20, "maker/fake", outcomes)
+    files = save_results(directory, now, 20, searches, outcomes)
 
-    in_model_folder = [directory / f"fake/{name}.json" for name in VARIANTS if name != "keyword"]
+    in_model_folder = [directory / f"{FOLDER}/{kind}.json" for kind in VARIANTS]
     assert files == [directory / "keyword.json", *in_model_folder]
     keyword = json.loads(files[0].read_text(encoding="utf-8"))
     assert keyword["search"] == "keyword"
@@ -83,11 +97,17 @@ def test_each_search_gets_a_file_with_scores_and_films_but_no_plots(
 
     text = files[1].read_text(encoding="utf-8")
     semantic = json.loads(text)
-    assert semantic["embedding_model"] == "maker/fake"
+    assert semantic["embedding_model"] == UNNAMED_MODEL
     winter = semantic["queries"][1]
     assert winter["top"][0] == {"id": 8, "title": "Snowed In (2003)"}
     assert len(winter["top"]) == 10
     assert not any(film.plot in text for film in SAMPLE_FILMS)
+
+
+def first_model(embedder: FakeEmbedder) -> MeasuredModel:
+    return MeasuredModel(
+        embedder, tuple(VARIANTS), PAIRS, ("film_embeddings", "film_chunk_embeddings")
+    )
 
 
 @pytest.fixture
@@ -110,7 +130,7 @@ def project(
     monkeypatch.setattr(cli, "JUDGE_ANSWERS_FILE", tmp_path / "judge-answers.yaml")
     monkeypatch.setattr(cli, "FOUND_FILMS_RESULTS", tmp_path / "found-films-results")
     monkeypatch.setattr(cli, "MODELS_FILE", tmp_path / "models.json")
-    monkeypatch.setattr(cli, "get_embedder", lambda: embedder)
+    monkeypatch.setattr(cli, "measured_models", lambda: [first_model(embedder)])
     monkeypatch.setattr(cli, "get_settings", lambda: settings)
     return tmp_path
 
@@ -129,8 +149,8 @@ def test_the_command_prints_the_report_and_saves_only_when_asked(
 
     run(monkeypatch, "evaluate", "--save")
     assert "semantic search, 2 queries" in capsys.readouterr().out
-    assert sorted(file.name for file in (project / "results").iterdir()) == ["fake", "keyword.json"]
-    assert sorted(file.name for file in (project / "results/fake").iterdir()) == [
+    assert sorted(file.name for file in (project / "results").iterdir()) == [FOLDER, "keyword.json"]
+    assert sorted(file.name for file in (project / "results" / FOLDER).iterdir()) == [
         "hybrid-chunked-indexed.json",
         "hybrid-chunked.json",
         "hybrid-indexed.json",
@@ -152,59 +172,205 @@ def test_saving_again_replaces_the_files(project: Path, monkeypatch: pytest.Monk
     assert json.loads(file.read_text(encoding="utf-8"))["films"] == 20
 
 
-def test_each_model_keeps_its_own_files(
+@pytest.fixture
+def second_embedder(
+    project: Path, embedder: FakeEmbedder, monkeypatch: pytest.MonkeyPatch
+) -> FakeEmbedder:
+    """Adds a model that is measured without pieces and has no embeddings yet."""
+    # It does not know the topic of snow, so its results for "winter" are different.
+    second = FakeEmbedder("maker/other", [{"thief", "policeman", "crime"}])
+    models = [
+        first_model(embedder),
+        MeasuredModel(second, ("semantic", "hybrid"), (), ("film_embeddings",)),
+    ]
+    monkeypatch.setattr(cli, "measured_models", lambda: models)
+    return second
+
+
+def test_one_run_saves_the_results_of_both_models(
     project: Path,
     sample_films: psycopg.Connection,
-    embedder: FakeEmbedder,
+    second_embedder: FakeEmbedder,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def contents(folder: str) -> dict[Path, str]:
-        return {file: file.read_text("utf-8") for file in (project / folder).iterdir()}
-
-    first_model = {"name": "fake", "folder": "fake"}
-    second_model = {"name": "maker/other", "folder": "other"}
-    models = project / "models.json"
+    list(embed_films(sample_films, second_embedder))
 
     run(monkeypatch, "evaluate", "--save")
-    assert json.loads(models.read_text("utf-8")) == [first_model]
-    before = contents("results/fake") | contents("found-films-results/fake")
-    # Marks the file that the second model must replace.
-    (project / "results/keyword.json").write_text("old", encoding="utf-8")
 
-    monkeypatch.setattr(embedder, "model", "maker/other")
-    list(embed_films(sample_films, embedder))
-    list(embed_chunks(sample_films, embedder))
-    run(monkeypatch, "evaluate", "--save")
-    # A second time, which must not list the model twice.
-    run(monkeypatch, "evaluate", "--save")
+    assert json.loads((project / "models.json").read_text("utf-8")) == [
+        {
+            "name": UNNAMED_MODEL,
+            "folder": FOLDER,
+            "searches": list(VARIANTS),
+            "pairs": [list(pair) for pair in PAIRS],
+        },
+        {
+            "name": "maker/other",
+            "folder": "other",
+            "searches": ["semantic", "hybrid"],
+            "pairs": [],
+        },
+    ]
+    saved = {
+        file.relative_to(project).as_posix(): json.loads(file.read_text("utf-8"))
+        for folder in ("results", "found-films-results")
+        for file in (project / folder).rglob("*.json")
+    }
+    assert set(saved) == {
+        "results/keyword.json",
+        *(f"results/{FOLDER}/{kind}.json" for kind in VARIANTS),
+        "results/other/semantic.json",
+        "results/other/hybrid.json",
+        *(f"found-films-results/{FOLDER}/{first}-vs-{second}.json" for first, second in PAIRS),
+        "found-films-results/across-models/semantic.json",
+        "found-films-results/across-models/hybrid.json",
+    }
+    # One run, so the times of the models can be compared.
+    assert len({content["saved_at"] for content in saved.values()}) == 1
+    other = saved["results/other/semantic.json"]
+    assert (other["search"], other["embedding_model"]) == ("semantic@other", "maker/other")
+    # Each model searched with its own embeddings: only the first one knows what snow is.
+    first = saved[f"results/{FOLDER}/semantic.json"]
+    assert first["queries"][1]["top"][0]["title"] == "Snowed In (2003)"
+    assert other["queries"][1]["top"][0]["title"] != "Snowed In (2003)"
 
-    assert json.loads(models.read_text("utf-8")) == [first_model, second_model]
-    assert contents("results/fake") | contents("found-films-results/fake") == before
-    for folder in ("results", "found-films-results"):
-        saved = contents(f"{folder}/other")
-        assert {file.name for file in saved} == {file.name for file in contents(f"{folder}/fake")}
-        assert {json.loads(text)["embedding_model"] for text in saved.values()} == {"maker/other"}
-    keyword = json.loads((project / "results/keyword.json").read_text("utf-8"))
-    assert keyword["embedding_model"] is None
+    across = saved["found-films-results/across-models/semantic.json"]
+    assert (across["first"], across["second"]) == ("semantic", "semantic@other")
+    assert across["embedding_models"] == [UNNAMED_MODEL, "maker/other"]
+    assert "embedding_model" not in across
+    assert across["tallies"]["plot"]["not_judged"] == 1
+
+
+def test_a_model_without_embeddings_is_left_out_but_then_nothing_can_be_saved(
+    project: Path,
+    second_embedder: FakeEmbedder,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    run(monkeypatch, "evaluate")
+    report = capsys.readouterr().out
+    assert "Leaving out maker/other" in report
+    assert "hybrid search, 2 queries" in report
+    assert "@other" not in report
+
+    with pytest.raises(SystemExit, match="--save needs the embeddings of every model"):
+        run(monkeypatch, "evaluate", "--save")
+    # It stopped before measuring.
+    assert "2 queries" not in capsys.readouterr().out
+    assert not (project / "results").exists()
+
+
+def test_the_new_model_can_be_measured_alone(
+    sample_films: psycopg.Connection,
+    second_embedder: FakeEmbedder,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    sample_films.execute("TRUNCATE film_embeddings, film_chunk_embeddings")
+    with pytest.raises(SystemExit, match="No model has embeddings"):
+        run(monkeypatch, "evaluate")
+    list(embed_films(sample_films, second_embedder))
+
+    run(monkeypatch, "evaluate")
+
+    report = capsys.readouterr().out
+    assert "hybrid@other search, 2 queries" in report
+    assert "The vector index against" not in report
+
+
+@pytest.mark.parametrize("command", [["evaluate"], ["judge-found-films", "prepare"]])
+def test_a_model_with_only_some_embeddings_is_an_error(
+    sample_films: psycopg.Connection,
+    second_embedder: FakeEmbedder,
+    monkeypatch: pytest.MonkeyPatch,
+    command: list[str],
+) -> None:
+    list(embed_films(sample_films, second_embedder))
+    sample_films.execute("DELETE FROM film_embeddings WHERE model = 'maker/other' AND film_id < 4")
+
+    with pytest.raises(SystemExit, match="3 of the films miss embeddings of maker/other"):
+        run(monkeypatch, *command)
+
+
+def test_a_verdict_across_models_leaves_those_within_a_model_alone(
+    project: Path,
+    sample_films: psycopg.Connection,
+    second_embedder: FakeEmbedder,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def judge_everything() -> None:
+        run(monkeypatch, "judge-found-films", "prepare")
+        packets = project / "data/judge-found-films"
+        pairs = json.loads((packets / "pairs.json").read_text("utf-8"))
+        given = [
+            {"packet": packet["number"], "answer": "tie", "reason": "Equal."} for packet in pairs
+        ]
+        for number in (1, 2):
+            (packets / f"round-{number}/answers.yaml").write_text(json.dumps(given), "utf-8")
+        run(monkeypatch, "judge-found-films", "record", "--judge", "a-model")
+
+    answers = project / "judge-answers.yaml"
+    judge_everything()
+    before = read_judgements(answers)
+
+    list(embed_films(sample_films, second_embedder))
+    judge_everything()
+
+    after = read_judgements(answers)
+    assert [judgement for judgement in after if judgement in before] == before
+    new = [judgement for judgement in after if judgement not in before]
+    assert new
+    for judgement in new:
+        kind, other = sorted(judgement.top)
+        assert other == f"{kind}@other"
 
 
 def test_the_projects_saved_files_match_its_list_of_models() -> None:
-    models = read_models(MODELS_FILE)
-    folders = {model.folder for model in models}
+    models = json.loads(MODELS_FILE.read_text("utf-8"))
+    folders = {model["folder"] for model in models}
     # Two models whose names end the same would overwrite each other's files.
     assert len(folders) == len(models) > 0
+    assert [(model["name"], model["searches"], model["pairs"]) for model in models] == [
+        (model.name, list(model.kinds), [list(pair) for pair in model.pairs])
+        for model in measured_models()
+    ]
 
-    searches = {f"{name}.json" for name in VARIANTS if name != "keyword"}
-    pairs = {f"{first}-vs-{second}.json" for first, second in PAIRS}
     assert {file.name for file in EXPECTED_FILMS_RESULTS.iterdir()} == {"keyword.json", *folders}
     assert {file.name for file in FOUND_FILMS_RESULTS.iterdir()} == folders
     for model in models:
-        assert model.folder == model_folder(model.name)
+        assert model["folder"] == model_folder(model["name"])
+        searches = {f"{kind}.json" for kind in model["searches"]}
+        pairs = {f"{first}-vs-{second}.json" for first, second in model["pairs"]}
         for results, names in ((EXPECTED_FILMS_RESULTS, searches), (FOUND_FILMS_RESULTS, pairs)):
-            files = list((results / model.folder).iterdir())
+            files = list((results / model["folder"]).iterdir())
             assert {file.name for file in files} == names
             for file in files:
-                assert json.loads(file.read_text("utf-8"))["embedding_model"] == model.name
+                assert json.loads(file.read_text("utf-8"))["embedding_model"] == model["name"]
+
+
+def test_every_comparison_that_was_judged_is_still_judged() -> None:
+    judgements = read_judgements(JUDGE_ANSWERS_FILE)
+    files = list((FOUND_FILMS_RESULTS / FOLDER).iterdir())
+    assert len(files) == len(PAIRS)
+    for file in files:
+        saved = json.loads(file.read_text("utf-8"))
+        comparisons = [
+            Comparison(
+                category=query["category"],
+                query=query["query"],
+                first=saved["first"],
+                second=saved["second"],
+                top={
+                    search: [FilmTitle(**film) for film in films]
+                    for search, films in query["top"].items()
+                },
+            )
+            for query in saved["queries"]
+        ]
+        assert len(comparisons) == 30
+        better = [verdict.better for verdict in decide(comparisons, judgements)]
+        assert None not in better
+        assert better == [query["better"] for query in saved["queries"]]
 
 
 def test_the_projects_saved_files_list_the_expected_films() -> None:
@@ -248,7 +414,7 @@ def test_the_commands_of_the_judge_found_films_test_work_together(
     run(monkeypatch, "evaluate", "--save")
     assert "keyword against semantic, 2 queries: no clear winner" in capsys.readouterr().out
 
-    directory = project / "found-films-results/fake"
+    directory = project / "found-films-results" / FOLDER
     assert sorted(file.name for file in directory.iterdir()) == [
         "hybrid-vs-hybrid-chunked.json",
         "keyword-vs-hybrid.json",
@@ -260,7 +426,7 @@ def test_the_commands_of_the_judge_found_films_test_work_together(
     text = (directory / "keyword-vs-semantic.json").read_text(encoding="utf-8")
     saved = json.loads(text)
     assert (saved["first"], saved["second"]) == ("keyword", "semantic")
-    assert (saved["films"], saved["embedding_model"]) == (20, "fake")
+    assert (saved["films"], saved["embedding_model"]) == (20, UNNAMED_MODEL)
     assert (saved["rounds_agree"], saved["judged_in_two_rounds"]) == (1, 1)
     assert saved["clear_winner"] is None
     assert saved["tallies"]["overall"] == {

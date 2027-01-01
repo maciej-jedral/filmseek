@@ -166,7 +166,7 @@ says that the judge has not compared the models goes.
 
 ## Tasks
 
-- [ ] T1. Searches that carry their own model: names, `evaluate` with several models, verdicts kept apart, `models.json` with
+- [x] T1. Searches that carry their own model: names, `evaluate` with several models, verdicts kept apart, `models.json` with
   `searches` and `pairs`, and the page reading it. Tested with fake embedders; nothing visible changes (R8-R10, R12)
 - [ ] T2. The Voyage embedder, the migration, the settings, `embed --limit` and the token limit (R1-R7)
 - [ ] T3. The owner makes the account, adds a payment method, and makes the key. Embed 200 films, check tokens and cost, and after the owner's yes the rest. Save the

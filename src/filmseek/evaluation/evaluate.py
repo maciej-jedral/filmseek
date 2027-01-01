@@ -1,7 +1,6 @@
 import time
-from collections.abc import Callable
-from dataclasses import dataclass
-from functools import partial
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
 from pathlib import Path
 from statistics import mean, median
 from typing import Protocol
@@ -10,32 +9,14 @@ import psycopg
 import yaml
 from pydantic import BaseModel, Field, TypeAdapter
 
+from filmseek.evaluation.searches import Search
 from filmseek.search.embedder import Embedder
-from filmseek.search.search import SearchResult, hybrid_search, keyword_search, semantic_search
+from filmseek.search.search import SearchResult
 
 # Relative to the working directory, which is the repo, not to this folder.
 EXPECTED_FILMS_QUERIES_FILE = Path("evaluation/find-expected-films/queries.yaml")
 # The 10 in recall@10 and MRR@10.
 TOP = 10
-
-type Search = Callable[[psycopg.Connection, Embedder, str, int], list[SearchResult]]
-
-# Every kind of search that is measured. A variant stays here after another one becomes the default.
-VARIANTS: dict[str, Search] = {
-    "keyword": lambda connection, _embedder, query, limit: keyword_search(connection, query, limit),
-    "semantic": semantic_search,
-    "semantic-indexed": partial(semantic_search, indexed=True),
-    "hybrid": hybrid_search,
-    "hybrid-indexed": partial(hybrid_search, indexed=True),
-    "semantic-chunked": partial(semantic_search, table="film_chunk_embeddings"),
-    "semantic-chunked-indexed": partial(
-        semantic_search, table="film_chunk_embeddings", indexed=True
-    ),
-    "hybrid-chunked": partial(hybrid_search, table="film_chunk_embeddings"),
-    "hybrid-chunked-indexed": partial(hybrid_search, table="film_chunk_embeddings", indexed=True),
-}
-# Each search that uses a vector index, with the exact search that it should agree with.
-INDEXED = {name: name.removesuffix("-indexed") for name in VARIANTS if name.endswith("-indexed")}
 
 
 class QueriesError(Exception):
@@ -174,53 +155,47 @@ def film_title(result: SearchResult) -> FilmTitle:
 
 
 def evaluate(
-    connection: psycopg.Connection,
-    embedder: Embedder,
-    queries: dict[str, list[TestQuery]],
-    search: Search,
+    connection: psycopg.Connection, queries: dict[str, list[TestQuery]], search: Search
 ) -> list[Outcome]:
-    """Run every query through one kind of search."""
-    return evaluate_all(connection, embedder, queries, {"search": search})["search"]
+    """Run every query through one search."""
+    return evaluate_all(connection, queries, [search])[search.name]
 
 
 def evaluate_all(
     connection: psycopg.Connection,
-    embedder: Embedder,
     queries: dict[str, list[TestQuery]],
-    searches: dict[str, Search],
+    searches: Sequence[Search],
 ) -> dict[str, list[Outcome]]:
-    """Run every query through several kinds of search, and return the outcomes of each by name.
+    """Run every query through several searches, and return the outcomes of each by name.
 
     All of them run one query before the next one starts. If the computer is busy for a while, that
     slows them all, and not only the one being measured.
     """
     # The first search loads the model and fills the database's cache, so it is not timed.
-    for search in searches.values():
-        search(connection, embedder, "warm-up", TOP)
+    for search in searches:
+        search.run(connection, "warm-up", TOP)
 
-    outcomes: dict[str, list[Outcome]] = {name: [] for name in searches}
-    names = list(searches)
+    outcomes: dict[str, list[Outcome]] = {search.name: [] for search in searches}
+    in_turn = list(searches)
     for category, group in queries.items():
         for test in group:
-            for name in names:
-                outcome = run_query(connection, embedder, category, test, searches[name])
-                outcomes[name].append(outcome)
+            for search in in_turn:
+                outcomes[search.name].append(run_query(connection, category, test, search))
             # The other way round next time, because a search can profit from the one before it.
-            names.reverse()
+            in_turn.reverse()
     return outcomes
 
 
 def run_query(
-    connection: psycopg.Connection,
-    embedder: Embedder,
-    category: str,
-    test: TestQuery,
-    search: Search,
+    connection: psycopg.Connection, category: str, test: TestQuery, search: Search
 ) -> Outcome:
-    timed = TimedEmbedder(embedder)
+    timed = None if search.embedder is None else TimedEmbedder(search.embedder)
+    # The same search, but with the embedder that keeps the time.
+    search = replace(search, embedder=timed)
     start = time.perf_counter()
-    results = search(connection, timed, test.query, TOP)
+    results = search.run(connection, test.query, TOP)
     seconds = time.perf_counter() - start
+    embedding_seconds = 0.0 if timed is None else timed.seconds
 
     top = [film_title(result) for result in results]
     found = [film.id for film in top]
@@ -231,8 +206,8 @@ def run_query(
         precision=len(test.films.keys() & found) / TOP,
         top=top,
         expected=[FilmTitle(id, title) for id, title in test.films.items()],
-        embedding_ms=timed.seconds * 1000,
-        database_ms=(seconds - timed.seconds) * 1000,
+        embedding_ms=embedding_seconds * 1000,
+        database_ms=(seconds - embedding_seconds) * 1000,
     )
 
 

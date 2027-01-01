@@ -1,7 +1,7 @@
 import psycopg
 import pytest
 
-from filmseek.evaluation.evaluate import VARIANTS
+from filmseek.evaluation.searches import VARIANTS
 from filmseek.search.embed import embed_chunks, embed_films
 from filmseek.search.search import EmbeddingsMissingError
 from tests.fake_embedder import FakeEmbedder

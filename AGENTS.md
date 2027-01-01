@@ -11,7 +11,8 @@ embedding model that runs locally. It is a learning and portfolio project, indep
 other projects. The first version is spec `docs/specs/0001-film-search.md`.
 Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results, and spec
 `docs/specs/0003-results-page.md` a public page with those results, <https://maciej-jedral.github.io/filmseek/>. All three are
-implemented. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
+implemented. Spec `docs/specs/0004-second-embedding-model.md`, a second embedding model, is being built: its Tasks show
+how far it is. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
 measured but not the default, because it raised semantic recall@10 by 0.04 and the rule asks for 0.05, and the
 judges found no clear winner; only the search tests use it. The vector index (T8) is not kept either: it made
 hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and removes it again.
@@ -25,26 +26,30 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
   - `search/`: `search.py` (the kinds of search), `embedder.py` (the model), `chunks.py` (splits long plots),
     `embed.py` (makes the embeddings of whole plots and of pieces).
     It never imports from `evaluation/`.
-  - `evaluation/`: `evaluate.py` measures; `results.py` saves the results. The judge-found-films test:
-    `judge_found_films.py` compares searches and counts verdicts; `judging.py` writes the judges' packets and
-    records their answers. `vector_index.py` builds the temporary vector indexes.
+  - `evaluation/`: `searches.py` lists what is measured: the models, their searches and the judged pairs. A search
+    carries its own model; a name without a model, such as `hybrid`, always means `BAAI/bge-small-en-v1.5`.
+    `evaluate.py` measures; `results.py` saves the results. The judge-found-films test: `judge_found_films.py` compares
+    searches and counts verdicts; `judging.py` writes the judges' packets and records their answers.
+    `vector_index.py` builds the temporary vector indexes.
 - `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
   `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
   It is also a website: `index.html` and plain JavaScript modules in `page/` show the saved results, without a framework
-  or a build tool. Every number, and every sentence that names a winner, must come from the saved files. A new kind of
-  search or pair must also be added to the lists in `page/data.js`.
+  or a build tool. Every number, and every sentence that names a winner, must come from the saved files. The page
+  loads what `models.json` lists. A new kind of search also needs a name and an explanation in `page/elements.js`.
 - `docker compose run --rm --no-deps -p 127.0.0.1:8200:8200 app python -m http.server 8200 -d evaluation` serves that
   page on port 8200. A change under `evaluation/` that reaches `main` is published by
   `.github/workflows/pages.yml`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
-- `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
-  a query or change its expected films.
-  `evaluate --save` rewrites the files of the current embedding model: one per kind of search in
+- `docker compose run --rm app filmseek evaluate` measures every kind of search with every model in
+  `searches.py`, whatever `FILMSEEK_EMBEDDING_MODEL` says. Never reword a query or change its expected films.
+  `evaluate --save` needs all embeddings of every model and rewrites all files: one per kind of search in
   `evaluation/find-expected-films/results/<model>/`, and one per pair of searches in
   `evaluation/judge-found-films/results/<model>/`. Keyword search uses no model, so its one file is
-  `evaluation/find-expected-films/results/keyword.json`. `evaluation/models.json` lists the saved models.
+  `evaluation/find-expected-films/results/keyword.json`. Comparisons between two models go to
+  `evaluation/judge-found-films/results/across-models/`. `evaluation/models.json` lists the saved models, with their
+  searches and pairs.
   Each step that changes the search saves again and lists a new file in `evaluation/README.md`.
 - `docker compose run --rm app filmseek judge-found-films prepare` and `record` are steps of the judging, which
   `evaluation/README.md` describes. Only `record` writes `judge-answers.yaml`; never edit it by hand.

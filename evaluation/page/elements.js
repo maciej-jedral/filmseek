@@ -1,5 +1,6 @@
 // Names, number formats and small HTML builders that the other modules share.
 
+// Every search that the page shows, in its order.
 export const SEARCH_NAMES = {
   keyword: "Keyword",
   semantic: "Semantic",
