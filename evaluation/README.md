@@ -66,14 +66,18 @@ The [README](../README.md#which-search-is-best) shows the scores over all querie
 |---|---|---|---|
 | keyword | 0.00 | 0.82 | 0.05 |
 | semantic | 0.00 | 0.47 | 0.22 |
-| **hybrid** (the default) | 0.00 | 0.90 | 0.19 |
+| hybrid | 0.00 | 0.90 | 0.19 |
 | semantic, chunked | 0.00 | 0.57 | 0.24 |
 | hybrid, chunked | 0.00 | 1.00 | 0.19 |
+| semantic, `voyage-4-large` | 0.20 | 0.60 | 0.49 |
+| **hybrid, `voyage-4-large`** (the default) | 0.20 | 0.85 | 0.29 |
+
+A search without a model's name uses `bge-small-en-v1.5`, here and below.
 
 ## The saved results
 
 `filmseek evaluate --save` also writes the results to [`results/`](find-expected-films/results), one file for each kind of search.
-These are the files of today's model, `BAAI/bge-small-en-v1.5`:
+These are the files of the first model, `BAAI/bge-small-en-v1.5`:
 
 | File | What was measured |
 |---|---|
@@ -84,7 +88,8 @@ These are the files of today's model, `BAAI/bge-small-en-v1.5`:
 | [`hybrid-chunked.json`](find-expected-films/results/bge-small-en-v1.5/hybrid-chunked.json) | hybrid search: keyword and chunked semantic search, merged |
 | `…-indexed.json` | the last four again, each with a vector index |
 
-[Spec 0004](../docs/specs/0004-second-embedding-model.md) adds a second model, `voyage-4-large`, which reads every plot whole. So it has
+[Spec 0004](../docs/specs/0004-second-embedding-model.md) added a second model, `voyage-4-large`, now [the
+default](#which-model). It reads every plot whole, so it has
 only two files:
 
 | File | What was measured |
@@ -109,9 +114,33 @@ index anew, with some chance in it, so a film can come or go.
 - **The list was widened after the first scores were seen**, along with some search results for six queries.
   Films known only from those results are not on the list.
 
+## Which model?
+
+The rule was set before measuring: `voyage-4-large` becomes the default only if, for hybrid search, all three hold. They do:
+
+| Condition | Result |
+|---|---|
+| Recall@10 is at least 0.05 higher than with `bge-small-en-v1.5` | 0.447 against 0.364: 0.083 higher |
+| All 30 comparisons are judged, and `bge-small-en-v1.5` is not the clear winner | it won 4, `voyage-4-large` won 11, and 15 were ties: [no clear winner](#the-two-models) |
+| The median time is at most 700 ms | 525 ms |
+
+- **Plot descriptions have their first hits**: The Straight Story and Buried, in both semantic and hybrid search.
+- **Hybrid search also lost films** for three queries: "Grand Fenwick", "Kobayashi Maru", and the theme of 12 Angry Men.
+  It gained films
+  for six.
+- **At themes, semantic search alone is now better** than hybrid search: 0.49 against 0.29. Keyword search, the other half of
+  hybrid search, finds only 0.05 there.
+- **The time depends on what else the laptop does.** Two earlier runs took 735 and 763 ms, over the limit, while other programs
+  were running. The third was made with them closed, and we agreed before it that it would decide, whatever it showed. Every
+  search was faster in it than in the run before.
+- **Embedding the query takes 109 ms** instead of 19 ms, because the model for queries is bigger.
+
+[ADR 0005](../docs/adr/0005-voyage-films-local-queries.md) records the decision.
+
 ## Whole plots or pieces?
 
-The model reads only the start of a long plot, and 28% of the plots are too long for it. The chunked searches split those
+This section and the next are about `bge-small-en-v1.5`. It reads only the start of a long plot, and 28% of the plots
+are too long for it. The chunked searches split those
 into overlapping pieces, and a film ranks by its best piece.
 
 The rule was set before measuring: pieces become the default only if they raise the recall@10 of semantic search by at
@@ -130,23 +159,24 @@ model can read. We changed the size after seeing the scores of the same 30 queri
 
 ## With a vector index?
 
-The rule was set before measuring: the index stays only if it cuts the median time of the default search, hybrid on whole
-plots, by at least 20%, and returns at least 95% of exact search's top ten. It returned 98%, but cut the time by only
-10%, so the API keeps comparing the query with every film. `evaluate` builds an index on whole plots and one on pieces,
-and removes both at the end. These are the numbers for all four searches:
+The rule was set before measuring: the index stays only if it cuts the median time of hybrid search on whole
+plots by at least 20%, and returns at least 95% of exact search's top ten. In the run that decided, it returned 98% but cut
+the time by only 10%, so the API keeps comparing the query with every film. `evaluate` builds an index on whole plots
+and one on pieces,
+and removes both at the end. These are the numbers of the latest run, for all four searches:
 
 | Search | Exact | With the index | Change | Same top ten |
 |---|---|---|---|---|
-| semantic | 120 ms | 102 ms | -15% | 97% |
-| **hybrid** (the default) | 405 ms | 367 ms | -10% | 98% |
-| semantic, chunked | 150 ms | 105 ms | -30% | 98% |
-| hybrid, chunked | 406 ms | 372 ms | -8% | 97% |
+| semantic | 153 ms | 133 ms | -13% | 97% |
+| hybrid | 383 ms | 356 ms | -7% | 97% |
+| semantic, chunked | 191 ms | 149 ms | -22% | 98% |
+| hybrid, chunked | 428 ms | 399 ms | -7% | 97% |
 
-- **The saving is 18 to 45 ms per search.** That is a lot for semantic search alone, but little for hybrid search,
+- **The saving is 20 to 42 ms per search.** That is a lot for semantic search alone, but little for hybrid search,
   where keyword search takes most of the time.
 - **Recall hardly changes**, as it should: an index can only miss films, not judge them better. Hybrid search went from
-  0.36 to 0.39, by luck: where semantic search misses a film, another one moves up. It gained Blade Runner for
-  "Voight-Kampff test" and lost 12 Angry Men for another query.
+  0.36 to 0.40, by luck: where semantic search misses a film, another one moves up. It gained Blade Runner for
+  "Voight-Kampff test".
 - **The index looks at 600 candidates** (`hnsw.ef_search`), with iterative scan on (`strict_order`). pgvector's default of
   40 found only about 69% of exact search's top ten. 400 found about 95%, too close to the limit, so we raised it.
 - **The size**: 82 MB for whole plots and 116 MB for pieces. Both are built in about half a minute.
@@ -158,7 +188,7 @@ and removes both at the end. These are the numbers for all four searches:
 
 Two searches answer the same query, and an LLM reads both top tens and says which list is better. Eight pairs of
 searches are compared this way. Three compare keyword, semantic and hybrid search on whole plots. Three
-bring in the chunked searches, which split long plots into pieces. All six use today's model. The last two compare
+bring in the chunked searches, which split long plots into pieces. All six use `bge-small-en-v1.5`. The last two compare
 [the two models](#the-two-models), each running the same kind of search.
 
 ## The results
@@ -183,7 +213,8 @@ bring in the chunked searches, which split long plots into pieces. All six use t
 - **The judging is steady.** Both rounds gave the same answer in 156 of these 159 comparisons. The other 21 needed no
   judge, because the two lists were identical.
 
-**The default is hybrid search.** The project's owner chose it after seeing both tests: it beats keyword search in both,
+**The default is hybrid search.** The project's owner chose it after seeing both tests with this model: it beats keyword
+search in both,
 and it finds more expected films than semantic search. The tests disagree about semantic search: it finds fewer
 expected films than keyword search, but the judge prefers its results.
 
@@ -200,6 +231,7 @@ expected films than keyword search, but the judge prefers its results.
   search only 4 to 3. Half of each hybrid search is the same keyword search.
 - **11 to 4 is not enough for a clear winner**: luck alone gives a difference at least that large about one time in
   eight (p = 0.12).
+- **It did not lose, which is what [the rule](#which-model) asks**, so it is now the default.
 - **The judges agreed less often here**: in 51 of 60 comparisons. The other nine count as ties.
 
 ## The queries

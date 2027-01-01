@@ -1,6 +1,6 @@
 {
   "search": "hybrid-chunked-indexed",
-  "saved_at": "2027-01-01T18:44:59+00:00",
+  "saved_at": "2027-01-01T19:05:56+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.33031746031746034
       },
       "precision": 0.08,
-      "total_ms": 597.4948815000971,
-      "embedding_ms": 44.680854998659925,
-      "database_ms": 515.35954999963
+      "total_ms": 398.6146490005922,
+      "embedding_ms": 19.144664498526254,
+      "database_ms": 379.43373100097233
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 922.9481495003711,
-      "embedding_ms": 35.10641049979313,
-      "database_ms": 897.0915605004848
+      "total_ms": 721.9672720020753,
+      "embedding_ms": 19.807824999588775,
+      "database_ms": 702.2408855027606
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.7076190476190476
       },
       "precision": 0.17,
-      "total_ms": 256.6233010002179,
-      "embedding_ms": 56.01171499984048,
-      "database_ms": 195.04353050069767
+      "total_ms": 172.05477099923883,
+      "embedding_ms": 18.238107000797754,
+      "database_ms": 153.14992799903848
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.2833333333333333
       },
       "precision": 0.07,
-      "total_ms": 698.4058019988879,
-      "embedding_ms": 38.4742104979523,
-      "database_ms": 672.9474590010796
+      "total_ms": 550.2170584986743,
+      "embedding_ms": 19.059943999309326,
+      "database_ms": 531.4361404980446
     }
   },
   "queries": [
@@ -942,6 +942,10 @@
           "title": "The Magic Christian (1969)"
         },
         {
+          "id": 19960374,
+          "title": "Le Grand Akshan (2003)"
+        },
+        {
           "id": 31122462,
           "title": "The Grand Escapade (1946)"
         },
@@ -964,10 +968,6 @@
         {
           "id": 11896870,
           "title": "A Lousy Ten Grand (2004)"
-        },
-        {
-          "id": 32819110,
-          "title": "Splendid Fellows (1934)"
         }
       ],
       "missed": []
@@ -1484,12 +1484,12 @@
           "title": "Calling Dr. Death (1943)"
         },
         {
-          "id": 7415632,
-          "title": "Sweet Memories (1911)"
-        },
-        {
           "id": 11072916,
           "title": "Thou Shalt Honor Thy Wife (1925)"
+        },
+        {
+          "id": 7415632,
+          "title": "Sweet Memories (1911)"
         },
         {
           "id": 22570919,
@@ -1578,10 +1578,6 @@
           "title": "Choking Man (2006)"
         },
         {
-          "id": 32801403,
-          "title": "The Vanishing Man"
-        },
-        {
           "id": 10065066,
           "title": "Sublime (2007)"
         },
@@ -1600,6 +1596,10 @@
         {
           "id": 5003734,
           "title": "The Man Who Wouldn't Die (1994)"
+        },
+        {
+          "id": 5209597,
+          "title": "The Terminal Man (1974)"
         }
       ],
       "missed": [
@@ -1668,8 +1668,8 @@
           "title": "Malamukalile Daivam (1983)"
         },
         {
-          "id": 30273493,
-          "title": "Food Beware: The French Organic Revolution (2009)"
+          "id": 9381312,
+          "title": "Captive Hearts (1987)"
         }
       ],
       "missed": [

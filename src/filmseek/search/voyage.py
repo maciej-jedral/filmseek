@@ -107,7 +107,7 @@ class VoyageEmbedder:
         if self._api_key is None or not self._api_key.get_secret_value():
             raise VoyageError(
                 "Embedding with Voyage needs an API key: set FILMSEEK_VOYAGE_API_KEY, for example "
-                "in .env"
+                "in .env. Or set FILMSEEK_EMBEDDING_MODEL=BAAI/bge-small-en-v1.5, which needs none"
             )
         answer = self._ask(texts, self._api_key.get_secret_value())
 

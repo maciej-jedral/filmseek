@@ -6,13 +6,15 @@ and ideas that nobody has agreed to build in `docs/ideas.md`.
 
 ## What this is
 
-A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
-embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
-other projects. The first version is spec `docs/specs/0001-film-search.md`.
+A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and
+embeddings made by Voyage for the films and by a local model for the queries. It is a learning and portfolio
+project, independent of the owner's other projects. The first version is spec `docs/specs/0001-film-search.md`.
 Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results, and spec
-`docs/specs/0003-results-page.md` a public page with those results, <https://maciej-jedral.github.io/filmseek/>. All three are
-implemented. Spec `docs/specs/0004-second-embedding-model.md`, a second embedding model, is being built: its Tasks show
-how far it is. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
+`docs/specs/0003-results-page.md` a public page with those results, <https://maciej-jedral.github.io/filmseek/>. Spec
+`docs/specs/0004-second-embedding-model.md` adds a second embedding model, `voyage-4-large`. All four are implemented.
+The default is hybrid search on whole plots with `voyage-4-large`, which passed the rule of spec 0004
+(`docs/adr/0005-voyage-films-local-queries.md`). The first model, `BAAI/bge-small-en-v1.5`, stays as a setting and is still
+measured. Chunking and the vector index exist only for the first model. Chunking (T7 of spec 0001) is built and
 measured but not the default, because it raised semantic recall@10 by 0.04 and the rule asks for 0.05, and the
 judges found no clear winner; only the search tests use it. The vector index (T8) is not kept either: it made
 hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and removes it again.
@@ -23,13 +25,14 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
   its queries), and four folders:
   - `database/`: `connection.py`, `migrate.py`. A schema change is a new numbered SQL file in `database/migrations/`.
   - `loading/`: `download.py`, `corpus.py`, `cleaning.py`, `load.py`.
-  - `search/`: `search.py` (the kinds of search), `embedder.py` (today's model, and the choice of a model),
+  - `search/`: `search.py` (the kinds of search), `embedder.py` (the first model, and the choice of a model),
     `voyage.py` (`voyage-4-large` through Voyage's API for films, `voyage-4-nano` on this machine for queries), `chunks.py`
     (splits long plots), `embed.py` (makes the embeddings of whole plots and of pieces), `tables.py` (the tables with
     embeddings; each model knows its own).
     It never imports from `evaluation/`.
   - `evaluation/`: `searches.py` lists what is measured: the models, their searches and the judged pairs. A search
-    carries its own model; a name without a model, such as `hybrid`, always means `BAAI/bge-small-en-v1.5`.
+    carries its own model; a name without a model, such as `hybrid`, always means `BAAI/bge-small-en-v1.5`,
+    although it is no longer the default.
     `evaluate.py` measures; `results.py` saves the results. The judge-found-films test: `judge_found_films.py` compares
     searches and counts verdicts; `judging.py` writes the judges' packets and records their answers.
     `vector_index.py` builds the temporary vector indexes.
@@ -44,7 +47,7 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings of the model in
-  `FILMSEEK_EMBEDDING_MODEL`: `BAAI/bge-small-en-v1.5` (the default) or `voyage-4-large`. `--limit N` embeds at most N films.
+  `FILMSEEK_EMBEDDING_MODEL`: `voyage-4-large` (the default) or `BAAI/bge-small-en-v1.5`. `--limit N` embeds at most N films.
   Voyage needs `FILMSEEK_VOYAGE_API_KEY`, and a run stops before 25 million tokens. Both settings can stand in `.env`, which
   Git ignores. Never print the key. Tests use a fake embedder and a fake Voyage server. Embedding with the real one sends
   data and can cost money, so ask the owner first.
