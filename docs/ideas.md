@@ -11,6 +11,7 @@ Rough ideas for better search. None is agreed or planned: to build one, talk it 
 | **Weighted hybrid search**: one search counts for more than the other | Hybrid search trusts both equally, even where one is weak | Can the weights be chosen without fitting them to the test queries? |
 | **An LLM rewrites the query** before the search | It turns vague words into ones that a plot would use | Is there a free, local model that is good enough? |
 | **Better keyword ranking** (BM25) | Rare words count for more than common ones, which Postgres does not do by itself | Which Postgres extension does it need? |
+| **Make chunked hybrid search the default** | It scored slightly higher than hybrid search on whole plots in [both tests](../evaluation/README.md), and is as fast | Is the gain worth about 48 more minutes of embedding on a laptop and a second table? It is small enough to be luck, and below the 0.05 that spec 0001 asks for. Decide before the vector index (T8), which is built on one of the two tables |
 
 An LLM could also do the re-ranking. It is slower and usually paid, and the test might favour it, because an LLM
 found the expected films.
