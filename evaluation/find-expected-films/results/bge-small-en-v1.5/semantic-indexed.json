@@ -1,6 +1,6 @@
 {
   "search": "semantic-indexed",
-  "saved_at": "2027-01-01T18:21:12+00:00",
+  "saved_at": "2027-01-01T18:44:59+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.24972222222222223
       },
       "precision": 0.060000000000000005,
-      "total_ms": 174.6229480013426,
-      "embedding_ms": 31.77449649774644,
-      "database_ms": 139.249148500312
+      "total_ms": 175.45169349978096,
+      "embedding_ms": 29.77884049869317,
+      "database_ms": 139.2866350015538
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 167.58027899959416,
-      "embedding_ms": 37.57295900140889,
-      "database_ms": 135.91095399897313
+      "total_ms": 182.3358775000088,
+      "embedding_ms": 42.323124998802086,
+      "database_ms": 148.2769689991983
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.5125
       },
       "precision": 0.09000000000000001,
-      "total_ms": 173.62733899972227,
-      "embedding_ms": 24.752366000029724,
-      "database_ms": 143.24019200103066
+      "total_ms": 164.3918419995316,
+      "embedding_ms": 29.77884049869317,
+      "database_ms": 131.93145750119584
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.23666666666666666
       },
       "precision": 0.09,
-      "total_ms": 177.49533650021476,
-      "embedding_ms": 35.202702498281724,
-      "database_ms": 133.09374900018156
+      "total_ms": 182.12400050106226,
+      "embedding_ms": 28.071568498489796,
+      "database_ms": 143.4125515024789
     }
   },
   "queries": [
@@ -155,20 +155,20 @@
           "title": "Occupant (2011)"
         },
         {
-          "id": 2272726,
-          "title": "Angie (1994)"
-        },
-        {
           "id": 34354986,
           "title": "Outsider (2012)"
         },
         {
-          "id": 22994219,
-          "title": "Ojai Bums (2009)"
+          "id": 24314436,
+          "title": "Season's Greetings (1996)"
         },
         {
-          "id": 21721640,
-          "title": "A Quiet Week in the House (1969)"
+          "id": 8928365,
+          "title": "Be Somebody... or Be Somebody's Fool!"
+        },
+        {
+          "id": 2368824,
+          "title": "The Extra (2005)"
         }
       ],
       "missed": [
@@ -213,6 +213,10 @@
           "title": "Across the Bridge (1957)"
         },
         {
+          "id": 163462,
+          "title": "Harry and Tonto (1974)"
+        },
+        {
           "id": 26587696,
           "title": "Orkkuka Vallappozhum (2009)"
         },
@@ -223,10 +227,6 @@
         {
           "id": 4127710,
           "title": "Left Luggage (1998)"
-        },
-        {
-          "id": 28138586,
-          "title": "Touch and Go (1955)"
         }
       ],
       "missed": [
@@ -727,6 +727,10 @@
           "title": "Roti (1974)"
         },
         {
+          "id": 1016655,
+          "title": "Nousukausi (2003)"
+        },
+        {
           "id": 424829,
           "title": "Maborosi (1995)"
         },
@@ -745,10 +749,6 @@
         {
           "id": 28710312,
           "title": "Crayon Shin-chan: Adventure in Henderland (1996)"
-        },
-        {
-          "id": 28732628,
-          "title": "Hanamizuki (2010)"
         }
       ],
       "missed": [
@@ -847,6 +847,10 @@
           "title": "Les Fils de la vie et de la mort (2007)"
         },
         {
+          "id": 4343413,
+          "title": "Pulse (1988)"
+        },
+        {
           "id": 8066735,
           "title": "Cosmic Voyage (1996)"
         },
@@ -865,10 +869,6 @@
         {
           "id": 9873472,
           "title": "Quantum Quest: A Cassini Space Odyssey (2010)"
-        },
-        {
-          "id": 16593269,
-          "title": "Moscow-Cassiopeia (1974)"
         }
       ],
       "missed": [

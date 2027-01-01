@@ -68,30 +68,29 @@ export function scoresTable(data, showChunked, kind) {
   return [table(["Search", "Recall@10", "MRR@10", "Precision@10"], rows)];
 }
 
-function conclusion({ clear_winner: winner, queries, tallies }) {
+function conclusion({ clear_winner: winner, queries, tallies }, names) {
   const missing = tallies.overall.not_judged;
   // The files have no winner in both cases, but "no clear winner" would be wrong while judging goes on.
   if (missing > 0) return `Not fully judged yet: ${missing} of ${queries.length} missing`;
-  return winner === null ? "No clear winner" : `${SEARCH_NAMES[winner]} is better`;
+  // judgeNote explains the asterisk.
+  return winner === null ? "No clear winner*" : `${names[winner]} is better`;
 }
 
-/** One pair of searches: wins of the first, ties, and wins of the second. */
-function comparisonBar(comparison, model) {
+/** One pair of searches: wins of the first, ties, and wins of the second. The names and colours are by search. */
+function comparisonBar(comparison, names, colors) {
   const { first, second, tallies } = comparison;
   const { first_wins: firstWins, ties, second_wins: secondWins, not_judged: notJudged } = tallies.overall;
-  const color = (search) => (search === "keyword" ? "var(--no-model)" : model.color);
   const parts = [
-    [firstWins, `background: ${color(first)}`, "won-first"],
+    [firstWins, `background: ${colors[first]}`, "won-first"],
     [ties, "", "ties"],
     [notJudged, "", "not-judged"],
-    [secondWins, `background: ${color(second)}`, "won-second"],
+    [secondWins, `background: ${colors[second]}`, "won-second"],
   ];
-  const names = [SEARCH_NAMES[first], SEARCH_NAMES[second]];
-  const spoken = `${names[0]} won ${firstWins}, ${names[1]} won ${secondWins}, ${ties} ties, ${notJudged} not judged.`;
+  const spoken = `${names[first]} won ${firstWins}, ${names[second]} won ${secondWins}, ${ties} ties, ${notJudged} not judged.`;
   return element(
     "div",
     { class: "comparison" },
-    element("span", { class: "first" }, names[0]),
+    element("span", { class: "first" }, names[first]),
     element(
       "div",
       { class: "split-bar", role: "img", "aria-label": spoken },
@@ -99,9 +98,16 @@ function comparisonBar(comparison, model) {
         .filter(([count]) => count > 0)
         .map(([count, style, kind]) => element("span", { class: kind, style: `flex-grow: ${count}; ${style}` }, String(count))),
     ),
-    element("span", { class: "second" }, names[1]),
-    element("strong", { class: "conclusion" }, conclusion(comparison)),
+    element("span", { class: "second" }, names[second]),
+    element("strong", { class: "conclusion" }, conclusion(comparison, names)),
   );
+}
+
+/** The searches of one model against each other. */
+function comparisonWithin(comparison, model) {
+  const color = (search) => (search === "keyword" ? "var(--no-model)" : model.color);
+  const { first, second } = comparison;
+  return comparisonBar(comparison, SEARCH_NAMES, { [first]: color(first), [second]: color(second) });
 }
 
 export function judgeChart(data, showChunked) {
@@ -110,16 +116,63 @@ export function judgeChart(data, showChunked) {
     ...(hasSeveralModels(data) ? [element("h3", {}, swatch(model.color), model.label)] : []),
     ...model.comparisons
       .filter(({ first, second }) => showChunked || !(isChunked(first) || isChunked(second)))
-      .map((comparison) => comparisonBar(comparison, model)),
+      .map((comparison) => comparisonWithin(comparison, model)),
   ]);
-  if (hasSeveralModels(data)) {
-    const names = new Intl.ListFormat("en").format(judged.map((model) => model.label));
-    parts.unshift(element("p", {}, `The judge has not compared the models with each other, only the searches of ${names}.`));
-  }
-  if (judged.some((model) => model.comparisons.some(({ tallies }) => tallies.overall.not_judged > 0))) {
+  const all = [...judged.flatMap((model) => model.comparisons), ...data.acrossModels];
+  if (all.some(({ tallies }) => tallies.overall.not_judged > 0)) {
     parts.unshift(element("p", {}, element("small", {}, "A part with a dashed border is queries that are not judged yet.")));
   }
   return parts;
+}
+
+/** The labels of the two models in a comparison, by the names that its file uses for the searches. */
+export function modelLabels({ sides }) {
+  return Object.fromEntries(Object.entries(sides).map(([search, model]) => [search, model.label]));
+}
+
+/** Two models that run the same kind of search, against each other. Empty with one model. */
+export function modelsChart(data) {
+  if (data.acrossModels.length === 0) return [];
+  return [
+    element("h3", {}, "One model against the other"),
+    element("p", {}, "Here both sides run the same kind of search, and only the model differs."),
+    ...data.acrossModels.flatMap((comparison) => {
+      const colors = Object.entries(comparison.sides).map(([search, model]) => [search, model.color]);
+      return [
+        element("h4", {}, SEARCH_NAMES[comparison.search]),
+        comparisonBar(comparison, modelLabels(comparison), Object.fromEntries(colors)),
+      ];
+    }),
+  ];
+}
+
+/** How often luck alone gives a split at least this uneven: the sign test, as in clear_winner in Python. */
+function chanceOfLuck({ first_wins: first, second_wins: second }) {
+  const wins = first + second;
+  // ways is how many of the 2^wins equally likely outcomes give one side exactly this number of wins.
+  let ways = 1;
+  let sum = 0;
+  for (let count = 0; count <= Math.min(first, second); count += 1) {
+    sum += ways;
+    ways = (ways * (wins - count)) / (count + 1);
+  }
+  // Twice, because luck could favour either side.
+  return Math.min(1, (2 * sum) / 2 ** wins);
+}
+
+/** What the asterisk after "No clear winner" means, with the comparison of the models as the example. */
+export function judgeNote(data) {
+  const examples = data.acrossModels
+    .filter(({ clear_winner: winner, tallies }) => winner === null && tallies.overall.not_judged === 0)
+    .map(({ search, tallies }) => {
+      const { first_wins: first, second_wins: second } = tallies.overall;
+      const chance = percent(chanceOfLuck(tallies.overall));
+      return ` For the two models in ${SEARCH_NAMES[search].toLowerCase()} search (${first} against ${second}), it is ${chance}.`;
+    });
+  const rule =
+    "* Without counting ties, luck alone would give a difference at least this large 5% of the time or more. " +
+    "We name a winner only below 5%, a common limit in research (p < 0.05).";
+  return [element("p", {}, element("small", {}, rule, ...examples))];
 }
 
 export function speedChart(data, showChunked) {

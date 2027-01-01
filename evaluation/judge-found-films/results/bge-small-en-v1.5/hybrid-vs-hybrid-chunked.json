@@ -1,7 +1,7 @@
 {
   "first": "hybrid",
   "second": "hybrid-chunked",
-  "saved_at": "2027-01-01T18:21:12+00:00",
+  "saved_at": "2027-01-01T18:44:59+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "clear_winner": null,

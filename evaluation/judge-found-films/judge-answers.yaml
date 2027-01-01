@@ -2,6 +2,18 @@
 # searches they stood for. Written by `filmseek judge-found-films record`: do not edit it.
 - query: Bungle Bungles
   top:
+    hybrid: [2020210, 2898822, 11251963, 32545395, 2020220, 7014541, 31527445, 35790646, 19963092, 31879389]
+    hybrid@voyage-4-large: [3737258, 2898822, 28122716, 8134017, 11251963, 7014541, 28207840, 23181726,
+      35790646, 9443272]
+  rounds:
+  - {answer: tie, reason: 'No film is about the Bungle Bungles, and the films with bungling characters,
+      such as The Masquerader, Homegrown and If You Go Down in the Woods Today, are mostly found by both.'}
+  - {answer: tie, reason: 'Neither list has a film about the Bungle Bungles or with that title, only bungling
+      characters in films such as The Masquerader and Homegrown, which both lists have.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Bungle Bungles
+  top:
     keyword: [2898822, 11251963, 7014541, 35790646, 19963092, 34454332, 1370930, 25851079, 9995174, 2450375]
     hybrid: [2020210, 2898822, 11251963, 32545395, 2020220, 7014541, 31527445, 35790646, 19963092, 31879389]
   rounds:
@@ -47,6 +59,18 @@
       mention bungling.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: Bungle Bungles
+  top:
+    semantic: [2020210, 32545395, 2020220, 31527445, 31879389, 32503910, 31751448, 1241475, 3980891, 29881363]
+    semantic@voyage-4-large: [28122716, 8134017, 28207840, 23181726, 9443272, 31065513, 18661279, 35237136,
+      6882241, 23600571]
+  rounds:
+  - {answer: tie, reason: No film is about the Bungle Bungles; cartoons such as Hare-um Scare-um and Crazy
+      Town only have similar-sounding titles.}
+  - {answer: tie, reason: 'Neither list has anything about the Bungle Bungles, only unrelated cartoons
+      and comedies such as Boilesk and Hare-um Scare-um.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Captain Chaos
   top:
     hybrid: [21308895, 14144230, 14143579, 5305725, 7307622, 3549468, 19031611, 23918620, 19163688, 26287729]
@@ -57,6 +81,18 @@
       such as Captain Jack and Captain Midnight.'}
   - {answer: tie, reason: 'Neither search found a film with a Captain Chaos, and both give nearly the
       same films that only share the word captain, such as Captain Jack and Captain Midnight.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Captain Chaos
+  top:
+    hybrid: [21308895, 14144230, 14143579, 5305725, 7307622, 3549468, 19031611, 23918620, 19163688, 26287729]
+    hybrid@voyage-4-large: [20273119, 21308895, 23918620, 31227986, 27031406, 14503994, 3549468, 2952434,
+      14144230, 23946168]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film with a character called Captain Chaos, only films that
+      share one of the two words, such as Captain Jack and Quiet Chaos.'}
+  - {answer: tie, reason: 'No film in either list has a character or a title called Captain Chaos, only
+      other captains such as Captain Jack and unrelated titles such as Quiet Chaos.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: Captain Chaos
@@ -108,6 +144,18 @@
       other captains such as Captain Jack and films such as Hollywood Chaos that share a word.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: Captain Chaos
+  top:
+    semantic: [19163688, 21308895, 14143579, 13075708, 16724406, 5305725, 2312853, 2523915, 7307622, 2686582]
+    semantic@voyage-4-large: [14503994, 20273119, 27031406, 23995219, 23946168, 31227986, 4179081, 33447804,
+      4198361, 8421314]
+  rounds:
+  - {answer: tie, reason: 'No film is called Captain Chaos or has a character of that name; Le Chaos,
+      Captain Eager and the Mark of Voth and Captain Midnight each match only one word.'}
+  - {answer: tie, reason: 'Neither list has a film or character called Captain Chaos, only other captains
+      such as Captain Midnight and Captain Eager, or unrelated films with chaos in the title.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Knights who say Ni
   top:
     hybrid: [16143348, 4702014, 22087976, 23094610, 17382714, 6787518, 13138495, 29083380, 236497, 65669]
@@ -120,6 +168,19 @@
       ten films in nearly the same order.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: Knights who say Ni
+  top:
+    hybrid: [16143348, 4702014, 22087976, 23094610, 17382714, 6787518, 13138495, 29083380, 236497, 65669]
+    hybrid@voyage-4-large: [16143348, 6787518, 236497, 14316363, 4702014, 23094610, 17382714, 22087976,
+      1743074, 31243901]
+  rounds:
+  - {answer: tie, reason: 'Neither list has the film with the knights who say Ni, and both offer nearly
+      the same other knight films, such as Gawain and the Green Knight and Knighty Knight Bugs.'}
+  - {answer: tie, reason: 'The query quotes Monty Python and the Holy Grail, which neither list has, and
+      both offer mostly the same other knight films, such as Gawain and the Green Knight and Knighty Knight
+      Bugs.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Knights who say Ni
   top:
     keyword: [19528112, 16143348, 29083380, 4039693, 23094610, 12092931, 2540713, 21702693, 4702014, 16071798]
@@ -182,6 +243,19 @@
       such as A Knight for a Day and A Knight''s Tale, which both lists have near the top.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: Knights who say Ni
+  top:
+    semantic: [22087976, 65669, 30084641, 25725626, 701781, 19664197, 17382714, 26814429, 26609228, 4702014]
+    semantic@voyage-4-large: [6787518, 1743074, 236497, 17382714, 31243901, 14316363, 16143348, 6964613,
+      22087976, 7029299]
+  rounds:
+  - {answer: tie, reason: 'Neither list has the film with the knights who say Ni, and other knight films
+      such as The Black Knight or A Knight''s Tale do not answer such an exact query.'}
+  - {answer: tie, reason: 'The query quotes Monty Python and the Holy Grail, which neither list has, and
+      other knight films such as The Black Knight or A Knight''s Tale are not what this person is looking
+      for.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Largo al factotum
   top:
     hybrid: [35002635, 2436901, 8679855, 8874926, 6181075, 11192670, 8583537, 25644474, 27744297, 8050436]
@@ -193,6 +267,19 @@
   - {answer: tie, reason: 'The lists are almost the same and neither has a film about the aria or The
       Barber of Seville, as Factotum only shares a word with the query, and Luna Caliente and A Man of
       Principle do not fit either.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Largo al factotum
+  top:
+    hybrid: [35002635, 2436901, 8679855, 8874926, 6181075, 11192670, 8583537, 25644474, 27744297, 8050436]
+    hybrid@voyage-4-large: [10597070, 35570826, 2436901, 10141485, 11192670, 23978071, 8583537, 12561949,
+      1412856, 27744297]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'The Barber of Seville and The Cat Above and the Mouse Below
+      both feature the aria Largo al factotum itself, while the other list only matches the word in the
+      title of Factotum.'}
+  - {answer: hybrid@voyage-4-large, reason: 'The Barber of Seville in first place and The Cat Above and
+      the Mouse Below both feature the aria being sung, while the other list has no film with it.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: Largo al factotum
@@ -256,6 +343,19 @@
       only shares a word with the query, and A Man of Principle and La Figlia del diavolo do not fit either.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: Largo al factotum
+  top:
+    semantic: [35002635, 2436901, 25644474, 34953728, 4767370, 21464156, 30356467, 34985332, 23212131,
+      23687866]
+    semantic@voyage-4-large: [23978071, 12561949, 1412856, 13164938, 10597070, 6791617, 35570671, 15395979,
+      30529193, 24274120]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'The Barber of Seville has Woody Woodpecker singing Rossini''s
+      Largo al factotum, while Factotum shares only a word with the aria.'}
+  - {answer: semantic@voyage-4-large, reason: 'The Barber of Seville, in which Woody Woodpecker sings
+      Rossini''s Largo al factotum, is exactly on the query, while Factotum only shares a word with it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Loch Ness monster
   top:
     hybrid: [6559084, 7966219, 1714514, 14977038, 36956792, 10502224, 7427038, 9595500, 21985080, 26007224]
@@ -266,6 +366,19 @@
       Horse, and the rest, such as Mystery Monsters and Sea Monsters, are not about Loch Ness.'}
   - {answer: tie, reason: 'Both lists open with the same five Loch Ness films in the same order, and the
       films that differ, Sea Monsters and Mystery Monsters, have nothing to do with Loch Ness.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Loch Ness monster
+  top:
+    hybrid: [6559084, 7966219, 1714514, 14977038, 36956792, 10502224, 7427038, 9595500, 21985080, 26007224]
+    hybrid@voyage-4-large: [6559084, 7966219, 1714514, 14977038, 9457226, 10502224, 36956792, 7427038,
+      9595500, 6166728]
+  rounds:
+  - {answer: hybrid, reason: 'Both lists start with the same four Loch Ness films, but The Water Horse:
+      Legend of the Deep follows directly in fifth place instead of coming seventh after two unrelated
+      monster films.'}
+  - {answer: tie, reason: 'Both lists have the same five Loch Ness films with the same first four, and
+      only The Water Horse stands slightly lower in one of them.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: Loch Ness monster
@@ -331,6 +444,32 @@
       Ness monster.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: Loch Ness monster
+  top:
+    semantic: [36956792, 15190087, 6559084, 14977038, 1714514, 7966219, 10502224, 10133874, 21985080,
+      23974943]
+    semantic@voyage-4-large: [6559084, 15190087, 7966219, 14977038, 36956792, 1714514, 23974943, 10502224,
+      9457226, 7427038]
+  rounds:
+  - {answer: tie, reason: 'Both lists fill their first six places with the same six Loch Ness films, including
+      Loch Ness, The Water Horse and The Ballad Of Nessie, and follow them with unrelated monster films.'}
+  - {answer: tie, reason: 'Both lists have the same six films about the Loch Ness monster in the first
+      six places, among them Loch Ness, The Water Horse and Incident at Loch Ness, and only other monsters
+      after them.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Texas Western Miners
+  top:
+    hybrid: [24142265, 2004939, 32048260, 5589674, 22915104, 34330236, 30366792, 12070585, 32120555, 25783621]
+    hybrid@voyage-4-large: [27350714, 12349229, 32048260, 24142265, 29102633, 12070585, 33777630, 4614452,
+      30366792, 34330236]
+  rounds:
+  - {answer: hybrid, reason: 'Glory Road, in second place, is exactly about the Texas Western Miners basketball
+      team, and the other list misses it and has only Texas-themed westerns and dramas.'}
+  - {answer: hybrid, reason: 'Glory Road, in second place, is about the Texas Western Miners basketball
+      team that the query names, and the other list has only westerns and other films set in Texas.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Texas Western Miners
   top:
     keyword: [12070585, 24142265, 31943270, 16690709, 32048260, 27350714, 6017242, 29102633, 21618156,
@@ -381,6 +520,19 @@
       the other list has only unrelated westerns and films with Texas in the title.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: Texas Western Miners
+  top:
+    semantic: [32120555, 3920193, 25917990, 23691144, 2004939, 5589674, 30366792, 22915104, 24142265,
+      3755302]
+    semantic@voyage-4-large: [27350714, 10069983, 28301986, 12349229, 12425697, 4573027, 31304479, 18702866,
+      32048260, 15895549]
+  rounds:
+  - {answer: semantic, reason: 'Glory Road is the film about the Texas Western Miners basketball team,
+      and the other list offers only westerns and mining stories.'}
+  - {answer: semantic, reason: 'Glory Road is the film about the Texas Western Miners basketball team,
+      and the other list has only westerns and mining films without it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Tommy Gnosis
   top:
     hybrid: [26318071, 5603801, 26195831, 35733178, 15904586, 6166201, 3555951, 9952965, 28372778, 12005731]
@@ -391,6 +543,18 @@
       only one list has, in third place.'}
   - {answer: hybrid-chunked, reason: 'Hedwig and the Angry Inch, the only film with a character called
       Tommy Gnosis, is third in one list and missing from the other.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Tommy Gnosis
+  top:
+    hybrid: [26318071, 5603801, 26195831, 35733178, 15904586, 6166201, 3555951, 9952965, 28372778, 12005731]
+    hybrid@voyage-4-large: [23700037, 26318071, 9952965, 6166201, 23570643, 12567618, 8830696, 35733178,
+      817516, 31802616]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film with the character Tommy Gnosis, only unrelated films
+      about other people called Tommy, such as His Royal Highness and Tailspin Tommy.'}
+  - {answer: tie, reason: 'No film in either list has a character called Tommy Gnosis, only other people
+      called Tommy, as in The Tommy Steele Story and Tailspin Tommy.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: Tommy Gnosis
@@ -441,6 +605,30 @@
       and the other list does not have it, only unrelated people called Tommy.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: Tommy Gnosis
+  top:
+    semantic: [26195831, 26318071, 4206673, 3555951, 28314445, 8265606, 2201463, 6166201, 36116590, 5603801]
+    semantic@voyage-4-large: [23700037, 26318071, 6166201, 23570643, 28284316, 31802616, 9889334, 21407645,
+      12058465, 14072881]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film with a character called Tommy Gnosis, only films with
+      other people named Tommy or Thomas.'}
+  - {answer: tie, reason: 'Neither list has a film with a character called Tommy Gnosis, only films with
+      other people named Tommy or Thomas.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: Valletta
+  top:
+    hybrid: [6231202, 958387, 9463843, 27365295, 21699468, 7917619, 34536204, 16994806, 28960054, 2140657]
+    hybrid@voyage-4-large: [6231202, 27365295, 958387, 35450200, 5119941, 33175021, 7917619, 28646947,
+      16908629, 17871536]
+  rounds:
+  - {answer: tie, reason: 'Both lists have the same four films set in Valletta or Malta, Malta Story,
+      Final Justice, Hell Boats and The Mackintosh Man, in almost the same places.'}
+  - {answer: tie, reason: 'Both lists have the same four films set in Valletta or Malta, Malta Story,
+      Hell Boats, Final Justice and The Mackintosh Man, at nearly the same places.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: Valletta
   top:
     keyword: [958387, 27365295, 6231202, 7917619]
@@ -495,6 +683,19 @@
       do with the city.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: Valletta
+  top:
+    semantic: [6231202, 9463843, 21699468, 34536204, 16994806, 28960054, 2140657, 30296647, 35005629,
+      4593958]
+    semantic@voyage-4-large: [35450200, 5119941, 33175021, 28646947, 16908629, 17871536, 14913280, 25520200,
+      12780416, 1664079]
+  rounds:
+  - {answer: semantic, reason: 'Malta Story, in first place, is set in Malta and shows Valletta harbour,
+      while the other list has only films with similar-sounding names, such as Valentina and Valencia.'}
+  - {answer: semantic, reason: 'Malta Story, in first place, is set in Malta and shows Valletta harbour,
+      while the other list has only films with similar-sounding titles, such as Valentina and Valencia.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive
   top:
     hybrid: [228496, 5169996, 26889567, 8916073, 11058754, 10637370, 25080803, 1670656, 29107564, 3909547]
@@ -506,6 +707,20 @@
       the same place.'}
   - {answer: tie, reason: 'The only film close to the query is Dulhan Wahi Jo Piya Man Bhaye, where a
       girl poses as another for a dying grandfather, and both lists have it at nearly the same place.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive
+  top:
+    hybrid: [228496, 5169996, 26889567, 8916073, 11058754, 10637370, 25080803, 1670656, 29107564, 3909547]
+    hybrid@voyage-4-large: [27954017, 5169996, 9901123, 9024870, 11058754, 10637370, 25053516, 1670656,
+      19897219, 21206525]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Ad-lib Night, where a girl stands in for a dying man''s estranged
+      daughter, is very close to the query and is missing from the other results, while both have Dulhan
+      Wahi Jo Piya Man Bhaye.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Ad-lib Night, about a girl who stands in for a dying man''s
+      estranged daughter, is by far the closest film to the query, and the other list has nothing like
+      it beyond Dulhan Wahi Jo Piya Man Bhaye, which both share.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive
@@ -571,6 +786,19 @@
       man.}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive
+  top:
+    semantic: [26889567, 8916073, 25080803, 29107564, 3909547, 3861321, 34631031, 9179202, 7744004, 3875986]
+    semantic@voyage-4-large: [9901123, 9024870, 25053516, 19897219, 28147421, 20157657, 20120996, 3759065,
+      18531165, 1186395]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Ad-lib Night, about a girl who stands in for a dying man''s
+      estranged daughter, is the film described and is in second place, while the other list has mostly
+      unrelated horror films.'}
+  - {answer: semantic@voyage-4-large, reason: 'Ad-lib Night, in second place, is about a girl who stands
+      in for a dying man''s estranged daughter, while the other list has nothing that fits.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
     mankind
   top:
@@ -584,6 +812,19 @@
       only loosely related one, Where Have All The People Gone?, is second in both.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
+    mankind
+  top:
+    hybrid: [18586060, 15018795, 24652213, 5495081, 28645500, 3718428, 28947608, 3937957, 4131838, 10990102]
+    hybrid@voyage-4-large: [15018795, 18586060, 28645500, 22751516, 33300657, 5495081, 19554890, 3718428,
+      34117192, 4131838]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film about survivors in Antarctica after a stolen germ kills
+      mankind, and the nearest one, Where Have All The People Gone?, is near the top of both.'}
+  - {answer: tie, reason: 'Neither list has the film about survivors of a germ in Antarctica, and both
+      have the loosely related Where Have All The People Gone? and Ice People in the first two places.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
     mankind
   top:
@@ -640,6 +881,22 @@
       such as The Crawling Hand and The Left Handed Gun only share words with the query.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: a handful of people on the frozen continent are all that is left after a stolen germ wipes out
+    mankind
+  top:
+    semantic: [18586060, 28947608, 3937957, 15018795, 35557785, 4733466, 33390824, 30080805, 26736480,
+      34953031]
+    semantic@voyage-4-large: [19554890, 34117192, 7055037, 4724962, 19525319, 30181713, 33432215, 1712658,
+      12196041, 24640663]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Fukkatsu no hi, in third place, is exactly the described
+      film, with a stolen virus killing everyone except a few hundred people in Antarctica, and the other
+      list does not have it.'}
+  - {answer: semantic@voyage-4-large, reason: 'Fukkatsu no hi, in third place, is exactly the film described,
+      with a stolen virus killing everyone except the people in Antarctica, and the other list does not
+      have it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her
   top:
     hybrid: [6057891, 15841116, 2661422, 3987540, 6296845, 14280823, 18766380, 27861014, 4201126, 29327755]
@@ -650,6 +907,18 @@
       then employs him, and the two lists share nearly all their films.'}
   - {answer: tie, reason: 'Neither list has a film about a jilted Frenchwoman who ruins a flyer and then
       employs him, and the films they share, such as The Girl He Left Behind and La Garçonne, do not fit.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her
+  top:
+    hybrid: [6057891, 15841116, 2661422, 3987540, 6296845, 14280823, 18766380, 27861014, 4201126, 29327755]
+    hybrid@voyage-4-large: [5216274, 5276217, 6057891, 2661422, 24110107, 14280823, 23753810, 8681526,
+      18766380, 13512650]
+  rounds:
+  - {answer: tie, reason: Neither list has a film about a jilted woman who ruins a pilot and then employs
+      him; La Femme de l'aviateur and La Guêpe only share a pilot with the query.}
+  - {answer: tie, reason: Neither list has a film about a jilted Frenchwoman who ruins a flyer's career
+      and then employs him.}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her
@@ -712,6 +981,31 @@
       Marquis de Sade: Justine nor Goodbye, New York, the only films that differ, fits the query.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her
+  top:
+    semantic: [15841116, 3987540, 6296845, 27861014, 4201126, 26974355, 33935599, 6764425, 9731588, 4147240]
+    semantic@voyage-4-large: [5276217, 24110107, 23753810, 8681526, 13512650, 24582227, 15085856, 10759815,
+      8690279, 5570661]
+  rounds:
+  - {answer: tie, reason: No film has a jilted Frenchwoman who ruins a flyer and then employs him; La
+      Femme de l'aviateur and Somewhere in France share only single details.}
+  - {answer: tie, reason: No film in either list has a jilted Frenchwoman taking revenge on a flyer and
+      then employing him; Somewhere in France and La Femme de l'aviateur each match only a fragment.}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son
+  top:
+    hybrid: [25062138, 161877, 13295969, 31703341, 19773923, 25790377, 1405743, 13473620, 15518145, 23400589]
+    hybrid@voyage-4-large: [5747187, 25062138, 22768591, 11567446, 13295969, 28596983, 25790377, 31708392,
+      9912104, 13473620]
+  rounds:
+  - {answer: tie, reason: 'Neither list has a film about a retired sports hero who pretends to lose his
+      ID to avoid his son''s sick mother, and near matches such as Playing for Keeps and El Hijo del crack
+      share only the ageing athlete with a son.'}
+  - {answer: tie, reason: 'No film in either list has a retired sports hero who pretends to lose his ID,
+      and Playing for Keeps and El Hijo del crack share only a former or aging athlete with a son.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son
   top:
     keyword: [13295969, 25790377, 13473620, 15518145, 24001036, 21811510, 26298466, 18957939, 5747187,
@@ -765,6 +1059,19 @@
       for Keeps shares only a former athlete with a son, and Mother and Son only a sick mother.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son
+  top:
+    semantic: [31703341, 19773923, 1405743, 23400589, 25062138, 20674415, 1175762, 8889869, 15336744,
+      8276181]
+    semantic@voyage-4-large: [28596983, 31708392, 9912104, 32507626, 26375917, 8150596, 16350869, 34973243,
+      21007560, 26552172]
+  rounds:
+  - {answer: tie, reason: No film has a retired sports hero dodging a visit to his son's sick mother;
+      Playing for Keeps and El Hijo del crack share only the former athlete with a son.}
+  - {answer: tie, reason: No film in either list has a retired sports hero avoiding a visit to his son's
+      sick mother; El Hijo del crack and Playing for Keeps only share the faded athlete with a son.}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a small town where everybody keeps the same guilty secret
   top:
     hybrid: [9362655, 23917609, 8863232, 33270972, 20555109, 9253157, 3105804, 1399631, 4415958, 16937946]
@@ -777,6 +1084,20 @@
   - {answer: hybrid-chunked, reason: 'The Secret of Convict Lake, where the whole settlement agrees to
       hide a killing from the sheriff, is the only film that fits, and it is in third place instead of
       seventh.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a small town where everybody keeps the same guilty secret
+  top:
+    hybrid: [9362655, 23917609, 8863232, 33270972, 20555109, 9253157, 3105804, 1399631, 4415958, 16937946]
+    hybrid@voyage-4-large: [23917609, 1290182, 1399631, 9362655, 5659653, 22037963, 20555109, 996094,
+      8863232, 24956977]
+  rounds:
+  - {answer: tie, reason: 'Each has one partial match in the middle, Wilby Wonderful with its town full
+      of secrets and The Secret of Convict Lake with its settlers who together hide the truth from the
+      sheriff, and the rest do not fit.'}
+  - {answer: hybrid, reason: 'The Secret of Convict Lake ends with a whole small settlement agreeing to
+      hide a killing from the sheriff, which is closer to a shared guilty secret than the separate private
+      secrets in Wilby Wonderful.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: a small town where everybody keeps the same guilty secret
@@ -835,6 +1156,33 @@
       town" or "secret".'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: a small town where everybody keeps the same guilty secret
+  top:
+    semantic: [16937946, 28145596, 8863232, 3055521, 19932254, 17372206, 4650872, 31095423, 23917609,
+      25922706]
+    semantic@voyage-4-large: [5659653, 16688658, 21997689, 30899685, 1399631, 16937946, 15354287, 28896404,
+      32246523, 32789431]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Wilby Wonderful, about a small town''s shared scandal and
+      secrets, and Hammer Bay, where everyone in a sleepy town is hiding something about a murder, come
+      first, while Our Town and Never Take Sweets from a Stranger do not have such a secret.'}
+  - {answer: semantic@voyage-4-large, reason: 'Hammer Bay, where everyone in a sleepy town is hiding something
+      about a murder, and Wilby Wonderful, about a small town''s secrets, come at the top and are closer
+      than Never Take Sweets from a Stranger, where a town only closes ranks.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking
+  top:
+    hybrid: [1364899, 11432032, 10344059, 22984649, 20904680, 32895091, 10538405, 24301630, 1059716, 4446720]
+    hybrid@voyage-4-large: [18973554, 11089906, 11432032, 15820119, 1635428, 10344059, 2558435, 32895091,
+      24301630, 25437854]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Even Pigeons Go To Heaven is exactly the film described and
+      is in fourth place, while the other list does not have it at all.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Even Pigeons Go To Heaven is exactly the described film and
+      stands fourth, while the other list does not have it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking
   top:
     keyword: [11432032, 10344059, 32895091, 24301630, 4446720, 14025276, 5251346, 27232037, 3258852, 8608263]
@@ -882,6 +1230,18 @@
       and films such as Monsignor and Paradise Murdered match only single words or ideas.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking
+  top:
+    semantic: [1364899, 22984649, 20904680, 10538405, 1059716, 25079889, 2982138, 28875276, 9862787, 2367161]
+    semantic@voyage-4-large: [15820119, 1635428, 2558435, 25437854, 20053344, 18973554, 31122996, 31805107,
+      3535258, 32655855]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Even Pigeons Go To Heaven is exactly the film described
+      and stands in first place, while the other list does not have it at all.'}
+  - {answer: semantic@voyage-4-large, reason: 'Even Pigeons Go To Heaven is exactly the described film
+      and stands first, while the other list does not have it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a warm, funny Christmas with a chaotic family
   top:
     hybrid: [20267384, 30476388, 29717684, 11021486, 32255889, 12121822, 3371225, 1125221, 12211624, 34183631]
@@ -893,6 +1253,20 @@
   - {answer: tie, reason: 'Both searches have the same ten films, with National Lampoon''s Christmas Vacation
       and A Very Brady Christmas in the same places, and only Christmas at Maxwell''s and I''ll Be Home
       for Christmas, two sad dramas, swap places.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a warm, funny Christmas with a chaotic family
+  top:
+    hybrid: [20267384, 30476388, 29717684, 11021486, 32255889, 12121822, 3371225, 1125221, 12211624, 34183631]
+    hybrid@voyage-4-large: [30476388, 8487305, 11021486, 25052421, 22558992, 20586022, 12144099, 12212954,
+      34183631, 25065935]
+  rounds:
+  - {answer: hybrid, reason: 'National Lampoon''s Christmas Vacation, A Very Brady Christmas and A Flintstone
+      Family Christmas are warm, funny and full of family chaos, which slightly outweighs the better placed
+      ''Twas the Night Before Christmas together with The Munsters'' Scary Little Christmas.'}
+  - {answer: tie, reason: '''Twas the Night Before Christmas, The Munsters'' Scary Little Christmas and
+      the lighter A Dennis the Menace Christmas help about as much as A Very Brady Christmas, National
+      Lampoon''s Christmas Vacation and A Flintstone Family Christmas, which come lower down.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: a warm, funny Christmas with a chaotic family
@@ -968,6 +1342,23 @@
       short, sad Christmas scene.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: a warm, funny Christmas with a chaotic family
+  top:
+    semantic: [29717684, 2261684, 20267384, 25557070, 12813263, 12121822, 16639443, 30476388, 31769079,
+      13861985]
+    semantic@voyage-4-large: [29679423, 25923604, 30476388, 25943455, 20586022, 1125221, 12813263, 14706880,
+      8806024, 3077087]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'National Lampoon''s Christmas Vacation, ''Twas the Night
+      Before Christmas, A Child''s Christmases in Wales, Will You Merry Me, Four Christmases and Tante
+      Pose are all comedies about chaotic family Christmases, while the other list offers mostly dramas
+      and romances with only All I Want for Christmas coming close.'}
+  - {answer: semantic@voyage-4-large, reason: 'Will You Merry Me, A Child''s Christmases in Wales, ''Twas
+      the Night Before Christmas, National Lampoon''s Christmas Vacation, Four Christmases and Tante Pose
+      are all comedies about a quarrelsome family at Christmas, while the other list has mostly dramas
+      and romances such as Christmas with a Capital C and Lovely, Still.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: a woman spends years proving that the charmer who shared her home killed her elderly relative
   top:
     hybrid: [24501467, 34776932, 8002658, 6196950, 28260594, 161874, 24389074, 1931788, 25340278, 3932157]
@@ -978,6 +1369,20 @@
       her relative, and the nearest one, Betrayal, is in second place in both.'}
   - {answer: tie, reason: 'Neither list has the described film, and the same loosely related films, Betrayal
       in second place and Beneath in tenth, are in the same places in both.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: a woman spends years proving that the charmer who shared her home killed her elderly relative
+  top:
+    hybrid: [24501467, 34776932, 8002658, 6196950, 28260594, 161874, 24389074, 1931788, 25340278, 3932157]
+    hybrid@voyage-4-large: [3873332, 29222508, 24381383, 24501467, 23746718, 28260594, 161874, 3623294,
+      25340278, 33498623]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Citizen Jane, about a woman who works for 13 years to convict
+      her charming boyfriend of her aunt''s murder, is the film described, and only one list has it, in
+      fifth place.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Citizen Jane is exactly the described film, about a woman
+      who spends years proving that her charming boyfriend killed her aunt, and the other list does not
+      have it.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: a woman spends years proving that the charmer who shared her home killed her elderly relative
@@ -1032,6 +1437,21 @@
       the crime.}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: a woman spends years proving that the charmer who shared her home killed her elderly relative
+  top:
+    semantic: [34776932, 6196950, 24389074, 1931788, 19155004, 2188459, 31305787, 31531490, 25902448,
+      18988278]
+    semantic@voyage-4-large: [24381383, 23746718, 3623294, 33498623, 30345305, 28611312, 9713368, 33206894,
+      212671, 34776932]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Citizen Jane, in second place, is exactly the film described,
+      a woman who spends 13 years getting her charming boyfriend convicted of murdering her aunt, and
+      the other results do not have it.'}
+  - {answer: semantic@voyage-4-large, reason: 'Citizen Jane, in second place, is exactly the film described,
+      with a woman who spends 13 years getting her charming live-in boyfriend convicted of her aunt''s
+      murder, and the other list does not have it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her
     husband
   top:
@@ -1043,6 +1463,21 @@
       lets her hope for marriage.}
   - {answer: tie, reason: 'Neither list has a film about an officer who pities a disabled aristocrat,
       and Nayak, As Young as You Feel, She Married Her Boss and Shame are all equally far from it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her
+    husband
+  top:
+    hybrid: [5349271, 25516274, 25612693, 4913880, 22863237, 12883423, 16044362, 10387338, 18758476, 2772791]
+    hybrid@voyage-4-large: [144778, 4913880, 16044362, 34426286, 15085856, 18758476, 9652328, 33935599,
+      5349271, 23650349]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Neither has the film described, but The Bridal Chair, about
+      a disabled woman engaged to a lord who is tempted to leave her, comes close to the situation, while
+      nothing in the other results does.'}
+  - {answer: tie, reason: 'No film in either list has an officer who lets a disabled aristocrat believe
+      in marriage out of pity; The Bridal Chair shares only a disabled woman with a fiancé, who is faithful
+      to her.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her
@@ -1114,6 +1549,36 @@
       expect marriage, and The Female and The Story of Esther Costello only share the theme of disability.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her
+    husband
+  top:
+    semantic: [22863237, 12883423, 10387338, 2772791, 25516274, 27767451, 24992429, 24559797, 33935599,
+      11693369]
+    semantic@voyage-4-large: [144778, 34426286, 15085856, 33935599, 23650349, 12976768, 32998580, 7445296,
+      25041206, 22378190]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'No film tells this exact story, but The Bridal Chair, about
+      a disabled woman engaged to a lord who stays with her, comes close in second place, while the other
+      list opens with unrelated police and marriage films.'}
+  - {answer: tie, reason: 'Neither list has a film about an officer who lets a disabled aristocrat believe
+      in a marriage out of pity; The Bridal Chair only shares a woman in a wheelchair, and her fiancé
+      is truly faithful.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: an unlikely friendship between a grumpy old person and a child
+  top:
+    hybrid: [15749688, 1934018, 33597212, 21165146, 24678360, 33124, 21605606, 561350, 27671577, 14452341]
+    hybrid@voyage-4-large: [15749688, 170139, 33597212, 24678360, 8677237, 17190300, 13464912, 19408520,
+      21605606, 26613802]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Both lists have A Very Serious Person and Three Quarter Moon
+      in the same places, but only this one adds Second Childhood, where a crotchety old lady is won over
+      by children, while Grumpy Old Men and Grumpy have no such friendship.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Both lists have A Very Serious Person and Three Quarter Moon
+      near the top, but only this one adds Second Childhood, where a crotchety old lady is won over by
+      children, while Grumpy Old Men and Grumpy have no such friendship.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: an unlikely friendship between a grumpy old person and a child
   top:
     keyword: [21605606, 15749688, 27671577, 14452341, 26729192, 32068821, 20138604, 22768591, 2676601,
@@ -1170,6 +1635,20 @@
       friendships but no grumpy old person.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: an unlikely friendship between a grumpy old person and a child
+  top:
+    semantic: [33124, 21165146, 561350, 33597212, 23438376, 11135832, 11855663, 26889567, 1934018, 22465691]
+    semantic@voyage-4-large: [19408520, 26613802, 33597212, 170139, 10256398, 19272325, 15749688, 16027100,
+      11490409, 13671006]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Second Childhood in first place, Three Quarter Moon and
+      Footsteps are all about an old or grumpy person befriending children, while the other list has only
+      Three Quarter Moon as a clear match.'}
+  - {answer: semantic@voyage-4-large, reason: 'Second Childhood, Three Quarter Moon and Footsteps are
+      about an older person who bonds with children, with Common Bonds and Granpa close to it, while the
+      other list has only Three Quarter Moon that really fits.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: childhood friends who have grown apart and no longer know what to say to each other
   top:
     hybrid: [29829393, 32955671, 23123057, 37501922, 5521767, 19238378, 5090583, 37492363, 9901123, 544413]
@@ -1184,6 +1663,20 @@
       and Normal Adolescent Behavior are not about childhood friends who have drifted into silence.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: childhood friends who have grown apart and no longer know what to say to each other
+  top:
+    hybrid: [29829393, 32955671, 23123057, 37501922, 5521767, 19238378, 5090583, 37492363, 9901123, 544413]
+    hybrid@voyage-4-large: [2994941, 22933412, 5366212, 32955671, 8848464, 23123057, 19238378, 28492687,
+      5090583, 8915914]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Friend, Grown Ups, Fan Chan and See You are all about childhood
+      friends who were separated or drifted apart, while the other list has little beyond Ten Year, Cherries
+      and Clover and the shared My Friend Pinto.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Friend, Grown Ups and Fan Chan, in the first three places,
+      all follow childhood friends whose lives went separate ways, while the other list has only Ten Year,
+      My Friend Pinto and Cherries and Clover as looser matches among films that do not fit.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: childhood friends who have grown apart and no longer know what to say to each other
   top:
     keyword: [32955671, 23123057, 19238378, 5090583, 1305939, 32026934, 23019704, 2994941, 32535109, 5158792]
@@ -1251,6 +1744,20 @@
       add little.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: childhood friends who have grown apart and no longer know what to say to each other
+  top:
+    semantic: [29829393, 37501922, 5521767, 37492363, 544413, 29324670, 217825, 27869109, 20003779, 25896358]
+    semantic@voyage-4-large: [5366212, 8848464, 28492687, 8915914, 28219052, 2324069, 2045991, 32091063,
+      33490819, 5521767]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Fan Chan, See You, Me Without You, Now and Then and The
+      Disappearance of Finbar all follow childhood friends whose bond fades or changes, while the other
+      list offers mainly Ten Year and Cherries and Clover among films about marriages and other subjects.'}
+  - {answer: semantic@voyage-4-large, reason: 'Fan Chan, See You, Lucien Brouillard, Me Without You, Now
+      and Then and The Disappearance of Finbar are all about childhood friends who drift or live apart,
+      while the other list has only Ten Year and Cherries and Clover close to that.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects
     to meet
   top:
@@ -1262,6 +1769,19 @@
       in Moscow, and near misses such as Bednye Rodstvenniki and The Experts are in both.'}
   - {answer: tie, reason: 'No film in either list shows con artists scaring an American in Moscow, and
       the nearest ones, Bednye Rodstvenniki and The Experts, stand in almost the same places in both.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects
+    to meet
+  top:
+    hybrid: [31874889, 8582101, 25187012, 6577108, 32427485, 374885, 18600705, 3267959, 17188776, 13756540]
+    hybrid@voyage-4-large: [29395410, 5374805, 17243300, 446934, 12092931, 20026897, 25187012, 3061610,
+      32427485, 13756540]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'The Extraordinary Adventures of Mr. West in the Land of the
+      Bolsheviks is exactly the film described, and only one list has it, in sixth place.'}
+  - {answer: hybrid@voyage-4-large, reason: 'The Extraordinary Adventures of Mr. West in the Land of the
+      Bolsheviks is exactly the described film, and the other list does not have it.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects
@@ -1334,6 +1854,21 @@
       and The Experts.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects
+    to meet
+  top:
+    semantic: [8582101, 6577108, 374885, 17188776, 13756540, 3657604, 25841008, 11656901, 35394284, 15797817]
+    semantic@voyage-4-large: [20026897, 3061610, 13756540, 3504856, 8447974, 11688451, 24784632, 17188776,
+      26456866, 8582101]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'The Extraordinary Adventures of Mr. West in the Land of
+      the Bolsheviks is exactly the film described and comes first, while the other list does not have
+      it.'}
+  - {answer: semantic@voyage-4-large, reason: 'The Extraordinary Adventures of Mr. West in the Land of
+      the Bolsheviks is exactly the film described and is in first place, while the other list does not
+      have it.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: finding a new purpose in life after retirement
   top:
     hybrid: [34139896, 31632887, 3303622, 29196894, 3384976, 226664, 32068821, 25202209, 34193772, 12596096]
@@ -1346,6 +1881,19 @@
   - {answer: tie, reason: 'About Schmidt and The Salt of Life, the films that really deal with life after
       retirement, are equally high in both lists, and Life Begins for Andy Hardy, Anne of Green Gables:
       A New Beginning, Where There''s Life and Air of Paris do not fit.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: finding a new purpose in life after retirement
+  top:
+    hybrid: [34139896, 31632887, 3303622, 29196894, 3384976, 226664, 32068821, 25202209, 34193772, 12596096]
+    hybrid@voyage-4-large: [31632887, 34139896, 18752872, 23674766, 29196894, 19259663, 32144036, 4883476,
+      226664, 32068821]
+  rounds:
+  - {answer: hybrid, reason: 'Both lists have The Salt of Life and About Schmidt, but this one ranks both
+      higher and adds Father of the Bride Part II, about a man starting again as a parent just before
+      retirement.'}
+  - {answer: hybrid, reason: 'The Salt of Life comes first and About Schmidt sixth, while the other list
+      has the same two films about retirement lower, in second and ninth place.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: finding a new purpose in life after retirement
@@ -1405,6 +1953,21 @@
       the other list.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: finding a new purpose in life after retirement
+  top:
+    semantic: [34193772, 32840421, 31157214, 3303622, 3384976, 34139896, 5230828, 15922861, 24160887,
+      1405054]
+    semantic@voyage-4-large: [34139896, 24978786, 31632887, 19272325, 21901669, 5739238, 29196894, 3557879,
+      11243442, 34206617]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'The Salt of Life, Footsteps, The Missing Postman and Forgotten
+      all show a retired man finding something new to live for, with one of them in first place, while
+      the other list has The Salt of Life only sixth and Common Places eighth.'}
+  - {answer: semantic@voyage-4-large, reason: 'The Salt of Life in first place, Footsteps, The Missing
+      Postman and Forgotten all show a retired man finding something new to live for, while the other
+      list has only Common Places and a lower-placed The Salt of Life.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: greed slowly turns friends against each other
   top:
     hybrid: [10797643, 33171729, 34943174, 8855335, 27546169, 1699911, 25507521, 2262145, 4306406, 28293855]
@@ -1417,6 +1980,19 @@
   - {answer: hybrid-chunked, reason: 'Greed, where lottery money turns two friends into deadly enemies,
       fits the query best and is in only one list, in fourth place, while both lists have Lak Yawm Ya
       Zalem and Sour Grapes.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: greed slowly turns friends against each other
+  top:
+    hybrid: [10797643, 33171729, 34943174, 8855335, 27546169, 1699911, 25507521, 2262145, 4306406, 28293855]
+    hybrid@voyage-4-large: [22667885, 8848464, 19862695, 14336880, 2262145, 33171729, 8156833, 27546169,
+      1699911, 29281218]
+  rounds:
+  - {answer: hybrid, reason: 'Lak Yawm Ya Zalem, about a greedy man who betrays his friend, and Sour Grapes
+      both fit, while the other list has only Sour Grapes as a clear match.'}
+  - {answer: hybrid, reason: 'Lak Yawm Ya Zalem has a greedy man betraying his friend, Mon Meilleur Ami
+      a bet that threatens a friendship, and Sour Grapes a feud over money, while the other list has only
+      Sour Grapes that clearly fits.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: greed slowly turns friends against each other
@@ -1492,6 +2068,21 @@
       deadly enemies.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: greed slowly turns friends against each other
+  top:
+    semantic: [34943174, 8855335, 25507521, 2262145, 28875276, 23174965, 15025803, 30899685, 2177168,
+      31326554]
+    semantic@voyage-4-large: [2262145, 8156833, 29281218, 18668186, 20555109, 28424860, 22667885, 73930,
+      6172917, 20703482]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Sour Grapes comes first and is joined by Kini and Adams,
+      Small Town Rivals and Greed, all about friends who become enemies, while the other list has Sour
+      Grapes lower and fewer films that fit.'}
+  - {answer: semantic@voyage-4-large, reason: 'Sour Grapes in first place, Kini and Adams and Greed all
+      show close friends or relatives becoming enemies over money or ambition, while the other list has
+      mainly Lak Yawm Ya Zalem and a lower Sour Grapes.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
     his life policy
   top:
@@ -1505,6 +2096,21 @@
       father for his life insurance.}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
+    his life policy
+  top:
+    hybrid: [26499171, 2636543, 20259032, 5330839, 9234454, 17456456, 12200509, 30766597, 20125873, 23172276]
+    hybrid@voyage-4-large: [9234454, 13166374, 8733867, 30766597, 23172276, 31699282, 2469205, 11891565,
+      60164, 19828754]
+  rounds:
+  - {answer: tie, reason: 'No film in either list has children hiding a supposedly drowned father for
+      his insurance; Hook, Line & Sinker shares only the faked death, and Dad and A Boy Called Dad share
+      only the word.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Neither list has the film described, but Hook, Line & Sinker
+      in third place is about a faked death for a life insurance payout, while films such as A Boy Called
+      Dad and Dad only share words with the query.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
     his life policy
   top:
@@ -1569,6 +2175,21 @@
       to collect insurance money.}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on
+    his life policy
+  top:
+    semantic: [5330839, 12200509, 20125873, 4362616, 12294476, 17674906, 26735500, 910742, 35645737, 9083492]
+    semantic@voyage-4-large: [13166374, 8733867, 31699282, 11891565, 19828754, 21652388, 33951497, 32620594,
+      20796085, 23813576]
+  rounds:
+  - {answer: tie, reason: 'No film in either list has children hiding a supposedly drowned father for
+      his insurance; Hook, Line & Sinker only shares the faked death for a policy, and All the Kind Strangers
+      only the children with a secret about their parents.'}
+  - {answer: semantic@voyage-4-large, reason: 'Neither list has the film described, but Hook, Line & Sinker
+      in second place is about a faked death for a life insurance payout and Black House is about a life
+      insurance claim, while films such as Parents and Abouna share only the family words.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: motocross race
   top:
     hybrid: [3520906, 31806250, 361135, 34213003, 17661373, 5079733, 31509437, 18098742, 1377382, 35028178]
@@ -1581,6 +2202,20 @@
   - {answer: tie, reason: 'Both lists have the same films, with Motocrossed, C.C. and Company, Spetters
       and Free Style in the same places, and only Racing Stripes and Fast Charlie... the Moonbeam Rider,
       neither about motocross, swap the last two places.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: motocross race
+  top:
+    hybrid: [3520906, 31806250, 361135, 34213003, 17661373, 5079733, 31509437, 18098742, 1377382, 35028178]
+    hybrid@voyage-4-large: [3520906, 31806250, 5319581, 361135, 34213003, 2572733, 18098742, 31509437,
+      27424702, 19290613]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Both lists have Motocrossed, C.C. and Company, Spetters and
+      Free Style, but only one adds You''re a Good Sport, Charlie Brown, whose plot centres on a motocross
+      race.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Motocrossed, C.C. and Company, Spetters and Free Style are
+      in both lists, but only this one adds You''re a Good Sport, Charlie Brown, which is largely about
+      a motocross race.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: motocross race
@@ -1651,6 +2286,21 @@
       motocross.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: motocross race
+  top:
+    semantic: [3520906, 35028178, 18098742, 5214669, 361135, 31806250, 4343392, 31509437, 10746524, 2400444]
+    semantic@voyage-4-large: [3520906, 31806250, 18098742, 33417649, 35028178, 35030681, 26182472, 1363646,
+      1779335, 31509437]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Besides Motocrossed and Free Style, which both lists have
+      near the top, C.C. and Company comes second and the dirt-bike film Un sábado más fourth, while the
+      other list has Spetters and C.C. and Company only fifth and sixth, after the moped documentary Swarm
+      and Destroy.'}
+  - {answer: semantic@voyage-4-large, reason: 'Motocrossed, C.C. and Company, Free Style and the dirt-bike
+      film Un sábado más fill the first four places, while the other list puts Swarm and Destroy, about
+      mopeds, above Spetters and C.C. and Company.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: planet Sakaar
   top:
     hybrid: [24090103, 33757322, 19059310, 8646774, 16593269, 2322506, 28074180, 3577909, 8108710, 21697982]
@@ -1661,6 +2311,18 @@
       Planet and Planeta Bur swap places.'}
   - {answer: tie, reason: 'Both lists have the same ten films in almost the same order, and none of them
       is about Sakaar.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: planet Sakaar
+  top:
+    hybrid: [24090103, 33757322, 19059310, 8646774, 16593269, 2322506, 28074180, 3577909, 8108710, 21697982]
+    hybrid@voyage-4-large: [17288991, 6436552, 33757322, 12698909, 3987041, 6720101, 14690165, 1851648,
+      35777727, 21089272]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Planet Hulk, in first place, is set on the planet Sakaar,
+      and no film in the other list is.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Planet Hulk, which takes place on Sakaar, is in first place,
+      and the other list does not have it.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: planet Sakaar
@@ -1711,6 +2373,34 @@
       and the other list does not have it.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: planet Sakaar
+  top:
+    semantic: [28074180, 3577909, 33269878, 32294620, 15808758, 24090103, 21406077, 19286380, 5204875,
+      19286279]
+    semantic@voyage-4-large: [1851648, 21089272, 35777727, 17288991, 3799058, 5327576, 28074180, 26240693,
+      29417879, 6720101]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Planet Hulk is the only film set on Sakaar and is in fourth
+      place, while the other list does not have it.'}
+  - {answer: semantic@voyage-4-large, reason: 'Planet Hulk takes place on Sakaar, and the other list has
+      no film about that planet.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: the children of immigrants, torn between their parents' traditions and the life around them
+  top:
+    hybrid: [2728573, 20259032, 33522398, 32440494, 23788777, 17062866, 29281218, 26896223, 25780238,
+      31207302]
+    hybrid@voyage-4-large: [10300664, 4527254, 2728573, 25780238, 32440494, 32549690, 2973132, 25862838,
+      29281218, 29391341]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'The Namesake and Land Gold Women are exactly about children
+      of immigrants caught between two cultures, and Based Down South is close, while the other list has
+      only the loosely related Festival of Lights and Children of Invention.'}
+  - {answer: hybrid@voyage-4-large, reason: 'The Namesake and Land Gold Women are exactly about immigrants''
+      children caught between two cultures, and Based Down South is close, while the other list has only
+      looser matches such as Festival of Lights and Children of the Stork.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: the children of immigrants, torn between their parents' traditions and the life around them
   top:
     keyword: [29281218, 26896223, 25780238, 9234454, 10300664, 2728573, 9328245, 24543059, 33030261, 28030619]
@@ -1784,6 +2474,23 @@
       touches the theme through a side character in last place.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: the children of immigrants, torn between their parents' traditions and the life around them
+  top:
+    semantic: [17062866, 2728573, 31207302, 20259032, 35013163, 31601288, 1688639, 26735500, 4127710,
+      32440494]
+    semantic@voyage-4-large: [29391341, 34973392, 27660461, 31207302, 35013163, 601923, 18497116, 13695204,
+      26073520, 31028189]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'Based Down South in first place, An American Rhapsody and
+      The Golden Pin all show immigrants'' children caught between two cultures, while the other list
+      has one excellent match, Everywhere and Nowhere, only in sixth place among many films that do not
+      fit.'}
+  - {answer: semantic@voyage-4-large, reason: 'Based Down South, Festival of Lights, An American Rhapsody
+      and The Golden Pin all show children of migrants caught between two cultures, and mostly stand high,
+      while the other list has the excellent Everywhere and Nowhere only in sixth place among several
+      films without immigrants.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: the guilt of a soldier who came home when his comrades did not
   top:
     hybrid: [3334667, 7084051, 15370691, 103011, 1079824, 16921881, 453573, 5867940, 7405036, 34088384]
@@ -1794,6 +2501,20 @@
       differ only in a swap of the neighbours Home of the Brave and Soldier Blue.'}
   - {answer: tie, reason: 'Both lists have the same films, with the best fit, Alive, in sixth place in
       each, and the swap of Home of the Brave and Soldier Blue in the lower half hardly matters.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: the guilt of a soldier who came home when his comrades did not
+  top:
+    hybrid: [3334667, 7084051, 15370691, 103011, 1079824, 16921881, 453573, 5867940, 7405036, 34088384]
+    hybrid@voyage-4-large: [7084051, 11492971, 1079824, 9950884, 10946905, 5867940, 16921881, 10377382,
+      19234163, 15370691]
+  rounds:
+  - {answer: hybrid@voyage-4-large, reason: 'Both lists have Alive and the 2006 Home of the Brave, but
+      only this one also has the 1949 Home of the Brave, about a veteran racked with guilt over the death
+      of his friend.'}
+  - {answer: hybrid@voyage-4-large, reason: 'Alive and both films called Home of the Brave deal with soldiers
+      haunted by dead comrades, and the 1949 one is directly about such guilt, while the other list has
+      only Alive and the 2006 Home of the Brave that fit as well.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: the guilt of a soldier who came home when his comrades did not
@@ -1867,6 +2588,21 @@
       and neither Springfield Rifle nor Oberst Redl in tenth place is about a surviving soldier''s guilt.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
+- query: the guilt of a soldier who came home when his comrades did not
+  top:
+    semantic: [34088384, 15221159, 22292130, 18571155, 26736842, 5257744, 23150423, 103011, 10514354,
+      15264095]
+    semantic@voyage-4-large: [9950884, 415881, 35271943, 16300437, 11492971, 2660232, 12297466, 10946905,
+      7084051, 18793990]
+  rounds:
+  - {answer: semantic, reason: 'Identity Unknown follows the only survivor of four soldiers as he visits
+      the families of the dead, and The Rack and Coming Home show tormented returned soldiers, while The
+      Burmese Harp and King & Country have sole survivors who do not come home.'}
+  - {answer: semantic, reason: 'Identity Unknown follows the only survivor of four soldiers as he visits
+      the families of the dead, and The Rack, Coming Home and Return also show troubled returning soldiers,
+      while in The Burmese Harp and King & Country the survivor never comes home.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: the loneliness of a long journey through space
   top:
     hybrid: [12698909, 24732078, 2681496, 21702693, 13040208, 4845813, 31306817, 20181213, 25127240, 16686643]
@@ -1879,6 +2615,20 @@
   - {answer: tie, reason: 'Airlock Or How To Say Goodbye In Space, Love and Solaris fit and have the same
       places in both lists, which differ only in the order of Journey and Such a Long Journey, and neither
       of those is about space.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: the loneliness of a long journey through space
+  top:
+    hybrid: [12698909, 24732078, 2681496, 21702693, 13040208, 4845813, 31306817, 20181213, 25127240, 16686643]
+    hybrid@voyage-4-large: [12698909, 21702693, 24732078, 19139672, 16686643, 1072033, 18972877, 9873472,
+      2375110, 32718826]
+  rounds:
+  - {answer: hybrid, reason: 'Love, about an astronaut stranded alone in orbit, and Solaris, about an
+      isolated and haunted space station crew, capture loneliness in space, while the other list shares
+      only Airlock Or How To Say Goodbye In Space and otherwise has space adventures.'}
+  - {answer: hybrid, reason: 'Love, about an astronaut stranded alone in orbit, and Solaris fit the loneliness
+      of space closely, while the other list shares Airlock Or How To Say Goodbye In Space but adds mostly
+      adventures such as Space Battleship Yamato and Journey to Saturn.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: the loneliness of a long journey through space
@@ -1939,6 +2689,21 @@
       and only Space Battleship Yamato has a long space voyage.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-30'
+- query: the loneliness of a long journey through space
+  top:
+    semantic: [4845813, 20181213, 30294906, 12698909, 16593269, 4338909, 26587696, 17024723, 18382722,
+      33623750]
+    semantic@voyage-4-large: [26240693, 4845813, 33623750, 21747613, 34992116, 21702693, 11254628, 35004830,
+      16833930, 32326508]
+  rounds:
+  - {answer: semantic, reason: 'Love, Solaris and Gravity fill the top three places with isolation in
+      space, while the other list has Ikarie XB-1 and Love at the top but then mostly films that are not
+      set in space.'}
+  - {answer: semantic, reason: 'Love, Solaris and Gravity fill the top three places with isolation in
+      space, while the other list has Ikarie XB-1 and Love at the top but then mostly films that are not
+      set in space.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: the quiet grief of parents after the death of their child
   top:
     hybrid: [2728573, 24396026, 3611352, 19024526, 23069508, 10050056, 20259032, 142482, 30957114, 20520879]
@@ -1953,6 +2718,19 @@
       a dead child.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: the quiet grief of parents after the death of their child
+  top:
+    hybrid: [2728573, 24396026, 3611352, 19024526, 23069508, 10050056, 20259032, 142482, 30957114, 20520879]
+    hybrid@voyage-4-large: [34954015, 24396026, 23069508, 12095072, 21605606, 12832450, 2728573, 19905844,
+      15114980, 30957114]
+  rounds:
+  - {answer: tie, reason: 'Each list has one film about parents grieving for a child: Antichrist is placed
+      higher but turns into violent horror, while After Jimmy fits the query better but comes only ninth.'}
+  - {answer: hybrid@voyage-4-large, reason: 'After Jimmy, though only in ninth place, is just the drama
+      of grieving parents that the query asks for, while Antichrist starts from the death of a child but
+      turns into violent horror, far from quiet grief.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: the quiet grief of parents after the death of their child
   top:
     keyword: [2728573, 30957114, 20520879, 3732862, 2350630, 32603943, 33365554, 15370691, 3341217, 26038444]
@@ -2021,6 +2799,20 @@
       while the other puts Vel, My Girl and The Others, which do not fit, among them.'}
   judge: claude-opus-5-6
   judged_on: '2026-12-31'
+- query: the quiet grief of parents after the death of their child
+  top:
+    semantic: [20259032, 142482, 23901929, 19992131, 24396026, 14836345, 4127710, 7093096, 23938010, 19905844]
+    semantic@voyage-4-large: [19905844, 15114980, 24479951, 34954015, 2642413, 8737296, 32377792, 23788777,
+      23867726, 18008366]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'After Jimmy, Still Walking, Andre''s Mother and Silence
+      of the Heart are all about parents mourning a dead child, while the other list only touches on it
+      in The Mothering Heart and Left Luggage.'}
+  - {answer: semantic@voyage-4-large, reason: 'After Jimmy, Still Walking, Andre''s Mother and Silence
+      of the Heart are all about parents mourning a dead child, while the other list has only The Mothering
+      Heart and, in part, Left Luggage.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
 - query: two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops
   top:
     hybrid: [2056480, 6169082, 4048300, 14074305, 1273515, 2367298, 17120757, 13663937, 35790646, 21880834]
@@ -2031,6 +2823,18 @@
       near the end, only one place apart.'}
   - {answer: tie, reason: 'Both lists have See No Evil, Hear No Evil first and Andipatti Arasampatti near
       the very end, only one place apart, and One: On the Run and Two Fists, One Heart do not fit.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops
+  top:
+    hybrid: [2056480, 6169082, 4048300, 14074305, 1273515, 2367298, 17120757, 13663937, 35790646, 21880834]
+    hybrid@voyage-4-large: [2056480, 13663937, 9483286, 14074305, 26301940, 1273515, 17120757, 35790646,
+      15941612, 21880834]
+  rounds:
+  - {answer: tie, reason: 'Both lists put See No Evil, Hear No Evil first and have Andipatti Arasampatti,
+      the other film that fits, near the bottom at almost the same place.'}
+  - {answer: tie, reason: 'Both lists start with See No Evil, Hear No Evil and have the other fitting
+      film, Andipatti Arasampatti, near the bottom at almost the same place.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'
 - query: two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops
@@ -2100,5 +2904,20 @@
       third, and the only films that differ, Fled and Thief of Hearts, do not fit.'}
   - {answer: tie, reason: 'Both searches put See No Evil, Hear No Evil first and Andipatti Arasampatti
       third, and the few films that differ, Thief of Hearts and Fled, have no blind and deaf pair.'}
+  judge: claude-opus-5-6
+  judged_on: '2027-01-01'
+- query: two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops
+  top:
+    semantic: [2056480, 2367298, 35790646, 32558509, 6169082, 29213267, 24491418, 33757147, 30146066,
+      5955514]
+    semantic@voyage-4-large: [2056480, 35790646, 15941612, 29126410, 34627142, 26017039, 2546884, 27308175,
+      20671625, 2367298]
+  rounds:
+  - {answer: semantic@voyage-4-large, reason: 'See No Evil, Hear No Evil comes first in both, but here
+      Andipatti Arasampatti, also about a blind and a deaf friend chased by criminals and bungling police,
+      follows directly instead of coming after If You Could See What I Hear, which has no deaf friend
+      and no chase.'}
+  - {answer: tie, reason: 'Both lists put See No Evil, Hear No Evil first and have Andipatti Arasampatti,
+      the other film about a blind and a deaf friend on the run, within the top three.'}
   judge: claude-opus-5-6
   judged_on: '2027-01-01'

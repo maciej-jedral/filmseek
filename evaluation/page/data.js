@@ -31,13 +31,26 @@ async function loadModel({ name, folder, searches, pairs }, index) {
   };
 }
 
+// The kinds of search with which the judge compares two models, as in ACROSS_MODELS in searches.py.
+const ACROSS_MODELS = ["semantic", "hybrid"];
+
+/** Load how the judge compares two models that run the same kind of search. */
+async function loadAcrossModels(search, models) {
+  const comparison = await loadJson(`judge-found-films/results/across-models/${search}.json`);
+  const [first, second] = comparison.embedding_models.map((name) => models.find((model) => model.name === name));
+  // By the names that the file uses, such as "hybrid@voyage-4-large".
+  return { ...comparison, search, sides: { [comparison.first]: first, [comparison.second]: second } };
+}
+
 /** Everything the page shows, or an error that names the file that is missing. */
 export async function loadAll() {
   const [list, keyword] = await Promise.all([
     loadJson("models.json"),
     loadJson("find-expected-films/results/keyword.json"),
   ]);
-  return { keyword, models: await Promise.all(list.map(loadModel)) };
+  const models = await Promise.all(list.map(loadModel));
+  const kinds = models.length > 1 ? ACROSS_MODELS : [];
+  return { keyword, models, acrossModels: await Promise.all(kinds.map((search) => loadAcrossModels(search, models))) };
 }
 
 export const isChunked = (search) => search.endsWith("-chunked");

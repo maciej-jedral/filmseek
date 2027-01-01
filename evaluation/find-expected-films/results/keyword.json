@@ -1,6 +1,6 @@
 {
   "search": "keyword",
-  "saved_at": "2027-01-01T18:21:12+00:00",
+  "saved_at": "2027-01-01T18:44:59+00:00",
   "films": 41892,
   "embedding_model": null,
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.1992063492063492
       },
       "precision": 0.05,
-      "total_ms": 255.16056699962064,
+      "total_ms": 249.9948280001263,
       "embedding_ms": 0.0,
-      "database_ms": 255.16056699962064
+      "database_ms": 249.9948280001263
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 646.7534710009204,
+      "total_ms": 689.0349324985436,
       "embedding_ms": 0.0,
-      "database_ms": 646.7534710009204
+      "database_ms": 689.0349324985436
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.5226190476190476
       },
       "precision": 0.13,
-      "total_ms": 6.553816499945242,
+      "total_ms": 7.270743000844959,
       "embedding_ms": 0.0,
-      "database_ms": 6.553816499945242
+      "database_ms": 7.270743000844959
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.075
       },
       "precision": 0.02,
-      "total_ms": 415.56495250006265,
+      "total_ms": 481.5923935002502,
       "embedding_ms": 0.0,
-      "database_ms": 415.56495250006265
+      "database_ms": 481.5923935002502
     }
   },
   "queries": [
