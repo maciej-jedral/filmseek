@@ -1,0 +1,333 @@
+/* light-dark() picks the first colour in light mode and the second in dark mode, as the visitor's system asks. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #191919);
+  --text: light-dark(#191919, #efefef);
+  --quiet-text: light-dark(#5f5f5f, #a6a6a6);
+  --line: light-dark(#dddddd, #3a3a3a);
+  --track: light-dark(#f0f0f0, #272727);
+  --ties: light-dark(#dedede, #474747);
+  --link: light-dark(#1b64be, #6aabf1);
+
+  /* One colour for each model, in the order of models.json. These stay apart for colour-blind readers too. */
+  --model-1: light-dark(#257de0, #338ced);
+  --model-2: light-dark(#f47230, #e76624);
+  --model-3: light-dark(#00b894, #00a888);
+  --no-model: #8a8a8a;
+  --text-on-color: #0b0b0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 1.75rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+section {
+  margin-top: 3.5rem;
+}
+
+a {
+  color: var(--link);
+}
+
+small {
+  color: var(--quiet-text);
+  font-size: 0.875rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.project {
+  margin: 0;
+}
+
+/* The answer */
+
+#answer {
+  margin-top: 2rem;
+}
+
+#answer h2 {
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.12;
+}
+
+/* The switches */
+
+label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  /* Large enough to tap. */
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--link);
+}
+
+.whole-page-switch {
+  margin: 2rem 0 0;
+  padding: 0.75rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.whole-page-switch small {
+  display: block;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+/* The bars */
+
+.search h3 {
+  margin-top: 1.25rem;
+}
+
+.search p {
+  margin: 0 0 0.25rem;
+  color: var(--quiet-text);
+  font-size: 0.9375rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem;
+  gap: 0 0.75rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.bar-name,
+.bar-row small {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
+
+.track {
+  height: 1.25rem;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Only here is the whole width a meaningful amount: all the expected films. */
+#found-chart .track {
+  background: var(--track);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+.bar,
+.swatch,
+.split-bar span {
+  /* Keep the colours in the high contrast mode of Windows, which would remove them. */
+  forced-color-adjust: none;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  border-radius: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+/* The judge's bars */
+
+.comparison {
+  display: grid;
+  grid-template: "first second" "bar bar" "conclusion conclusion" / 1fr 1fr;
+  gap: 0.2rem 0.75rem;
+  align-items: center;
+  margin: 1.1rem 0;
+}
+
+.comparison .first {
+  grid-area: first;
+}
+
+.comparison .second {
+  grid-area: second;
+  text-align: right;
+}
+
+.conclusion {
+  grid-area: conclusion;
+}
+
+.split-bar {
+  display: flex;
+  grid-area: bar;
+  gap: 2px;
+  height: 1.5rem;
+}
+
+.split-bar span {
+  /* The counts set flex-grow. Even a count of 1 on a phone is wide enough for its number. */
+  flex-basis: 0;
+  min-width: 1.25rem;
+  border-radius: 4px;
+  color: var(--text-on-color);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.split-bar .ties {
+  background: var(--ties);
+  color: var(--text);
+}
+
+.split-bar .not-judged {
+  border: 1px dashed var(--quiet-text);
+  color: var(--text);
+  line-height: calc(1.5rem - 2px);
+}
+
+/* The tables */
+
+.scrolls {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.45rem 0 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+thead th {
+  color: var(--quiet-text);
+  font-size: 0.8125rem;
+  vertical-align: bottom;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+td {
+  white-space: nowrap;
+}
+
+details {
+  margin-top: 1.5rem;
+}
+
+summary {
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.warning,
+#message {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--quiet-text);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+@media (min-width: 44rem) {
+  .bar-row:has(small) {
+    grid-template-columns: 1fr 4.5rem 15rem;
+  }
+
+  .bar-row small {
+    grid-column: auto;
+  }
+
+  .comparison {
+    grid-template: "first bar second conclusion" / 8.5rem 1fr 8.5rem 11rem;
+  }
+
+  .comparison .first {
+    text-align: right;
+  }
+
+  .comparison .second {
+    text-align: left;
+  }
+}

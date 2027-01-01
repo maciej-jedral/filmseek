@@ -30,6 +30,11 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
     records their answers. `vector_index.py` builds the temporary vector indexes.
 - `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
   `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
+  It is also a website: `index.html` and plain JavaScript modules in `page/` show the saved results, without a framework
+  or a build tool. Every number, and every sentence that names a winner, must come from the saved files. A new kind of
+  search or pair must also be added to the lists in `page/data.js`.
+- `docker compose run --rm --no-deps -p 127.0.0.1:8200:8200 app python -m http.server 8200 -d evaluation` serves that
+  page on port 8200.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
