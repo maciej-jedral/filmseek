@@ -140,7 +140,8 @@ model reads of the whole plot, so its embedding is copied. Pieces of 400 tokens 
 recall@10 from 0.23 to 0.20, partly because the first piece was shorter than what whole-plot search reads. A film ranks by its best piece. `embed` fills
 both tables and writes a film's pieces in one transaction.
 
-**Vector index.** An HNSW index on the vectors the API searches. With it on, semantic search still returns
+**Vector index.** An HNSW index on whole plots, which the API searches, and another on the pieces, so that the effect
+on both is measured. The second one costs under 20 seconds of building and no new embeddings. With it on, semantic search still returns
 `limit` different films and hybrid still gets 100. pgvector's defaults return about 40 rows, and several can be
 pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and the settings are reported.
 `evaluate` compares both ways of searching; if the index is not kept, it creates and removes it itself.
@@ -152,9 +153,10 @@ pieces of one film, so `hnsw.ef_search` and iterative scan are set to suit, and 
   again after T7.
 - Chunking becomes the default only if it raises semantic recall@10 by at least 0.05.
 - The index is kept only if it cuts the median total time by at least 20% and returns at least 95% of exact
-  search's top 10.
+  search's top 10. Both are measured on the default search, which is hybrid on whole plots.
 
-Times are taken after a warm-up query, with embedding the query and searching the database shown separately.
+Times are taken after a warm-up query. All the searches run one query before the next one starts, so that a busy
+computer slows them all. The times are reported with embedding the query and searching the database shown separately.
 
 **Tests and CI.** Tests run against a real Postgres with about 20 invented films and a fake embedder that
 returns fixed vectors, so CI downloads neither the corpus nor the model. Quality is measured by `evaluate`,
@@ -200,5 +202,6 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T6. Hybrid search, measured, the results saved with `evaluate --save`.
 - [x] T7. Chunking, measured, the results saved. It raised semantic recall@10 from 0.23 to 0.27, less than the 0.05
       asked for, so it is not the default.
-- [ ] T8. HNSW index, measured, the results saved.
+- [x] T8. HNSW index, measured, the results saved. It made hybrid search 10% faster, less than the 20% asked for, so
+      it is not kept: `evaluate` creates and removes it.
 - [ ] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.

@@ -68,11 +68,13 @@ The [README](../README.md#which-search-is-best) shows the latest scores.
 | [`hybrid.json`](find-expected-films/results/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
 | [`semantic-chunked.json`](find-expected-films/results/semantic-chunked.json) | semantic search on long plots split into pieces |
 | [`hybrid-chunked.json`](find-expected-films/results/hybrid-chunked.json) | hybrid search: keyword and chunked semantic search, merged |
+| `…-indexed.json` | the last four again, each with a vector index |
 
 A file holds the scores and median times, overall and per category, and for every query the top ten and the missed
 films. Saving again replaces all the files, so their times always come from the
 same run; Git keeps the older ones. On the same films, embeddings and code the scores stay the same, and only the
-times differ.
+times differ. The searches with an index are the exception: each run builds the index anew, with some chance in it, so
+a film can come or go.
 
 ## How far to trust it
 
@@ -100,6 +102,25 @@ least 0.05. They raised it by 0.04, from 0.23 to 0.27, so whole plots stay.
 This was the second try. The first one used pieces of 400 tokens, and semantic recall@10 fell to 0.20. The first piece
 was then shorter than what whole-plot search reads, so a film could score lower than before. Now a piece is as long as the
 model can read. We changed the size after seeing the scores of the same 30 queries, so trust this gain a little less.
+
+## With a vector index?
+
+The rule was set before measuring: the index stays only if it cuts the median time of the default search, hybrid on whole
+plots, by at least 20%, and returns at least 95% of exact search's top ten. It returned 98%, but cut the time by only
+10%, so the API keeps comparing the query with every film. `evaluate` builds an index on whole plots and one on pieces,
+and removes both at the end. The [README](../README.md#which-search-is-best) has the numbers for all four searches.
+
+- **The saving is 18 to 45 ms per search.** That is a lot for semantic search alone, but little for hybrid search,
+  where keyword search takes most of the time.
+- **Recall hardly changes**, as it should: an index can only miss films, not judge them better. Hybrid search went from
+  0.36 to 0.39, by luck: where semantic search misses a film, another one moves up. It gained Blade Runner for
+  "Voight-Kampff test" and lost 12 Angry Men for another query.
+- **The index looks at 600 candidates** (`hnsw.ef_search`), with iterative scan on (`strict_order`). pgvector's default of
+  40 found only about 69% of exact search's top ten. 400 found about 95%, too close to the limit, so we raised it.
+- **The size**: 82 MB for whole plots and 116 MB for pieces. Both are built in about half a minute.
+- **The times are rough.** An earlier run measured one search after the other and showed 26% for hybrid search, because
+  the laptop was busy during one of them: even embedding the query, which has nothing to do with the index, took twice as
+  long. Now all the searches take turns on each query. A separate test that took turns showed 5%.
 
 # Test 2: judge found films
 

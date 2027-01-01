@@ -12,12 +12,14 @@ from filmseek.database.connection import connect
 from filmseek.database.migrate import migrate
 from filmseek.evaluation.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
+    INDEXED,
     VARIANTS,
     Outcome,
     QueriesError,
+    agreement,
     by_category,
     check_films_exist,
-    evaluate,
+    evaluate_all,
     read_queries,
     summarise,
 )
@@ -43,6 +45,7 @@ from filmseek.evaluation.results import (
     save_comparisons,
     save_results,
 )
+from filmseek.evaluation.vector_index import temporary_indexes
 from filmseek.films import count_films
 from filmseek.loading.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.loading.download import DownloadError, download
@@ -172,10 +175,12 @@ def run_evaluate(save: bool) -> None:
         try:
             queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
             check_films_exist(connection, queries)
-            outcomes: dict[str, list[Outcome]] = {}
-            for name, search in VARIANTS.items():
-                outcomes[name] = evaluate(connection, embedder, queries, search)
-                print_evaluation(name, outcomes[name])
+            print("Building the vector indexes, which are removed at the end")
+            with temporary_indexes(connection):
+                outcomes = evaluate_all(connection, embedder, queries, VARIANTS)
+            for name, group in outcomes.items():
+                print_evaluation(name, group)
+            print_index_comparison(outcomes)
             verdicts = judged_comparisons(connection, embedder)
             print_verdicts(verdicts)
         except (QueriesError, EmbeddingsMissingError) as error:
@@ -242,6 +247,16 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
         if outcome.missed:
             titles = ", ".join(film.title for film in outcome.missed)
             print(f"  [{outcome.category}] {outcome.query}: {titles}")
+
+
+def print_index_comparison(outcomes: dict[str, list[Outcome]]) -> None:
+    print("\nThe vector index against exact search; times are median totals in milliseconds")
+    print(f"{'':18}{'same top 10':>12}{'exact':>7}{'index':>7}{'change':>8}")
+    for indexed, exact in INDEXED.items():
+        before = summarise(outcomes[exact]).total_ms
+        after = summarise(outcomes[indexed]).total_ms
+        same = agreement(outcomes[exact], outcomes[indexed])
+        print(f"{exact:18}{same:12.1%}{before:7.0f}{after:7.0f}{after / before - 1:+8.0%}")
 
 
 def print_verdicts(verdicts: list[Verdict]) -> None:
