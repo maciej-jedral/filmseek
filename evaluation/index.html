@@ -12,7 +12,7 @@
 <body>
 <main>
   <header>
-    <p class="project"><a href="https://github.com/maciej-jedral/filmseek">filmseek</a></p>
+    <p><a href="https://github.com/maciej-jedral/filmseek">filmseek on GitHub</a></p>
     <h1>Which film search works best?</h1>
   </header>
 
@@ -29,13 +29,15 @@
 
     <section id="answer" aria-label="The answer"></section>
 
-    <p class="whole-page-switch">
-      <label><input type="checkbox" id="show-chunked"> Show chunked searches</label>
-      <small>They split long plots into pieces, because the model reads only the start of a long text. This applies to the
-        whole page.</small>
-    </p>
+    <nav aria-label="On this page">
+      <a href="#films-found">Films found</a>
+      <a href="#judge">The judge’s results</a>
+      <a href="#speed">Speed</a>
+      <a href="#all-queries">All queries</a>
+      <a href="#trust">How far to trust it</a>
+    </nav>
 
-    <section>
+    <section id="films-found">
       <h2>Films found</h2>
       <p>Each query has a fixed list of films that a good search should return. A bar shows how many of them, on average,
         are in the top ten. This is called recall@10.</p>
@@ -46,6 +48,11 @@
         <label><input type="radio" name="kind" value="exact"> Exact names</label>
         <label><input type="radio" name="kind" value="theme"> Themes</label>
       </fieldset>
+      <p class="whole-page-switch">
+        <label><input type="checkbox" id="show-chunked"> Show chunked searches</label>
+        <small>They split long plots into pieces, because the model reads only the start of a long text. This applies to the
+          whole page.</small>
+      </p>
       <div id="found-chart"></div>
       <details>
         <summary>More scores</summary>
@@ -55,7 +62,7 @@
       </details>
     </section>
 
-    <section>
+    <section id="judge">
       <h2>The judge’s results</h2>
       <p>In a second test, with other queries, an LLM reads the top tens of two searches and picks the better one, without
         knowing which search made which. It judges twice, with the lists swapped. A search wins a query only if it is
@@ -65,7 +72,7 @@
       <div id="judge-chart"></div>
     </section>
 
-    <section>
+    <section id="speed">
       <h2>Speed</h2>
       <p>The median time of a search, for the queries of the first test.</p>
       <p id="speed-warning" class="warning" hidden></p>
@@ -80,14 +87,14 @@
       <ul id="runs"></ul>
     </section>
 
-    <section>
+    <section id="all-queries">
       <h2>All queries</h2>
       <p>Open a test, and then a query, to see what each search returned.</p>
       <div id="queries"></div>
       <p><small>The films link to Wikipedia by page numbers from 2012, so some links may be dead.</small></p>
     </section>
 
-    <section>
+    <section id="trust">
       <h2>How far to trust it</h2>
       <ul>
         <li><strong>An LLM made the list of expected films and judged the results.</strong> No person has checked all of it.</li>
