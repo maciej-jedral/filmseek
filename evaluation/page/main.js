@@ -3,6 +3,7 @@
 import { answer } from "./answer.js";
 import { foundChart, indexTable, judgeChart, runs, scoresTable, speedChart } from "./charts.js";
 import { loadAll } from "./data.js";
+import { allQueries } from "./queries.js";
 
 const byId = (id) => document.getElementById(id);
 
@@ -14,6 +15,8 @@ function drawOnce(data) {
     "by the words of the plot, by its meaning, and by both together.";
   byId("query-count").textContent = `The first test has ${queries.length} queries, and the second has ${data.models[0].comparisons[0].queries.length}.`;
   byId("answer").replaceChildren(...answer(data));
+
+  byId("queries").replaceChildren(...allQueries(data));
 
   const { items, warning } = runs(data);
   byId("runs").replaceChildren(...items);

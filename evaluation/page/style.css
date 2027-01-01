@@ -253,6 +253,67 @@ fieldset legend {
   line-height: calc(1.5rem - 2px);
 }
 
+/* All queries */
+
+body:not(:has(#show-chunked:checked)) .chunked {
+  display: none;
+}
+
+h4 {
+  margin: 1.5rem 0 0.25rem;
+}
+
+h5 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.query {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.query summary {
+  padding: 0.5rem 0;
+  font-weight: 400;
+}
+
+.query ul,
+.query ol {
+  margin: 0;
+  padding-left: 1.75rem;
+  font-size: 0.9375rem;
+}
+
+.query li {
+  margin-bottom: 0.25rem;
+}
+
+/* The lists stay side by side and scroll sideways in their own box. */
+.lists {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+}
+
+.lists > div {
+  flex: 1 0 13.5rem;
+  width: 13.5rem;
+}
+
+.expected {
+  font-weight: 600;
+}
+
+.mark {
+  white-space: nowrap;
+}
+
+.query[open] {
+  padding-bottom: 1.25rem;
+}
+
 /* The tables */
 
 .scrolls {

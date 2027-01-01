@@ -19,6 +19,7 @@ export const SEARCH_EXPLANATIONS = {
 // The kinds of query, by their names in the files.
 export const KINDS = { plot: "plot descriptions", exact: "exact names", theme: "themes" };
 
+export const capitalised = (text) => text[0].toUpperCase() + text.slice(1);
 export const percent = (share) => `${Math.round(share * 100)}%`;
 export const milliseconds = (time) => `${Math.round(time).toLocaleString("en")} ms`;
 
