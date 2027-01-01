@@ -72,6 +72,8 @@ function foundFilmsDetails(data, index) {
     model.comparisons.find(({ first, second }) => [first, second].includes(search)).queries[index].top[search];
   const lists = shownSearches(true)
     .flatMap((search) => resultsOf(data, search))
+    // A model without judged pairs has no lists for these queries.
+    .filter(({ model }) => model === null || model.comparisons.length > 0)
     // Keyword search has no model of its own, and its list is the same in the files of all of them.
     .map((entry) => topTen(rowName(entry, data), entry.search, topOf(entry.model ?? data.models[0], entry.search)));
   const verdicts = data.models.flatMap((model) =>

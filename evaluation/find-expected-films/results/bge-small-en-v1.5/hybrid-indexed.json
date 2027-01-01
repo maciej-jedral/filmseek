@@ -1,18 +1,18 @@
 {
   "search": "hybrid-indexed",
-  "saved_at": "2027-01-01T13:32:04+00:00",
+  "saved_at": "2027-01-01T18:21:12+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
     "overall": {
       "score": {
         "recall": 0.3888888888888889,
-        "reciprocal_rank": 0.29698412698412696
+        "reciprocal_rank": 0.2914285714285714
       },
       "precision": 0.07666666666666667,
-      "total_ms": 366.6622369999004,
-      "embedding_ms": 21.217198500153245,
-      "database_ms": 345.11585699988245
+      "total_ms": 458.5013144987897,
+      "embedding_ms": 24.496781501511578,
+      "database_ms": 434.9169734996394
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 702.2014115000275,
-      "embedding_ms": 22.283633500137512,
-      "database_ms": 680.6719999999586
+      "total_ms": 828.3235565013456,
+      "embedding_ms": 23.36764149913506,
+      "database_ms": 760.9975405011937
     },
     "exact": {
       "score": {
@@ -30,19 +30,19 @@
         "reciprocal_rank": 0.6576190476190477
       },
       "precision": 0.17,
-      "total_ms": 107.0440050000343,
-      "embedding_ms": 19.466764000071635,
-      "database_ms": 84.2641920000915
+      "total_ms": 181.60073350009043,
+      "embedding_ms": 27.2202499982086,
+      "database_ms": 152.14969200133055
     },
     "theme": {
       "score": {
         "recall": 0.16666666666666666,
-        "reciprocal_rank": 0.23333333333333334
+        "reciprocal_rank": 0.21666666666666667
       },
       "precision": 0.06,
-      "total_ms": 529.8987935002515,
-      "embedding_ms": 21.35948450018077,
-      "database_ms": 510.2575765001802
+      "total_ms": 685.7296979997045,
+      "embedding_ms": 24.740578501223354,
+      "database_ms": 665.5761559995881
     }
   },
   "queries": [
@@ -1489,12 +1489,12 @@
           "title": "Calling Dr. Death (1943)"
         },
         {
-          "id": 11072916,
-          "title": "Thou Shalt Honor Thy Wife (1925)"
-        },
-        {
           "id": 7415632,
           "title": "Sweet Memories (1911)"
+        },
+        {
+          "id": 11072916,
+          "title": "Thou Shalt Honor Thy Wife (1925)"
         },
         {
           "id": 22570919,
@@ -1715,6 +1715,10 @@
       ],
       "top": [
         {
+          "id": 29629987,
+          "title": "The Perfect Gift (2009)"
+        },
+        {
           "id": 23680379,
           "title": "Sad Story of Self Supporting Child (1965)"
         },
@@ -1749,10 +1753,6 @@
         {
           "id": 7583313,
           "title": "Genius (2003)"
-        },
-        {
-          "id": 32603943,
-          "title": "The Heart of a Child (1915)"
         }
       ],
       "missed": [

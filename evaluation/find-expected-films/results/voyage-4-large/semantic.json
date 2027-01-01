@@ -1,0 +1,1979 @@
+{
+  "search": "semantic@voyage-4-large",
+  "saved_at": "2027-01-01T18:21:12+00:00",
+  "films": 41892,
+  "embedding_model": "voyage-4-large",
+  "summaries": {
+    "overall": {
+      "score": {
+        "recall": 0.42896825396825394,
+        "reciprocal_rank": 0.4025
+      },
+      "precision": 0.09333333333333334,
+      "total_ms": 369.07866050023586,
+      "embedding_ms": 149.92270599941548,
+      "database_ms": 201.74408499769925
+    },
+    "plot": {
+      "score": {
+        "recall": 0.2,
+        "reciprocal_rank": 0.125
+      },
+      "precision": 0.02,
+      "total_ms": 373.98821850001696,
+      "embedding_ms": 152.86786350043258,
+      "database_ms": 207.92723549857328
+    },
+    "exact": {
+      "score": {
+        "recall": 0.6,
+        "reciprocal_rank": 0.5125
+      },
+      "precision": 0.1,
+      "total_ms": 335.6088699983957,
+      "embedding_ms": 139.1141445001267,
+      "database_ms": 190.4985619985382
+    },
+    "theme": {
+      "score": {
+        "recall": 0.4869047619047619,
+        "reciprocal_rank": 0.57
+      },
+      "precision": 0.16,
+      "total_ms": 369.1995190019952,
+      "embedding_ms": 146.6874875004578,
+      "database_ms": 204.99465449938725
+    }
+  },
+  "queries": [
+    {
+      "category": "plot",
+      "query": "a man who cannot hold on to anything he has just learned tracks down whoever took his beloved from him",
+      "expected": [
+        {
+          "id": 2750041,
+          "title": "Memento (2000)"
+        },
+        {
+          "id": 3050395,
+          "title": "Ghajini (2005)"
+        },
+        {
+          "id": 18640799,
+          "title": "Ghajini (2008)"
+        }
+      ],
+      "top": [
+        {
+          "id": 11434667,
+          "title": "Un homme perdu"
+        },
+        {
+          "id": 20354657,
+          "title": "The Constant Husband (1955)"
+        },
+        {
+          "id": 13748529,
+          "title": "Zero Focus (1961)"
+        },
+        {
+          "id": 23290290,
+          "title": "Zoeken naar Eileen (1987)"
+        },
+        {
+          "id": 25562315,
+          "title": "Here (2009)"
+        },
+        {
+          "id": 33512455,
+          "title": "Gone, But Not Forgotten (2003)"
+        },
+        {
+          "id": 3036635,
+          "title": "Lost & Found (1999)"
+        },
+        {
+          "id": 13402887,
+          "title": "A Handful of Time"
+        },
+        {
+          "id": 603224,
+          "title": "Pilgrim (2000)"
+        },
+        {
+          "id": 19512369,
+          "title": "One True Love (2008)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 2750041,
+          "title": "Memento (2000)"
+        },
+        {
+          "id": 3050395,
+          "title": "Ghajini (2005)"
+        },
+        {
+          "id": 18640799,
+          "title": "Ghajini (2008)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "an office worker realises that his neighbourhood is staged and that he has been a stranger's entertainment since he was a baby",
+      "expected": [
+        {
+          "id": 232711,
+          "title": "The Truman Show (1998)"
+        }
+      ],
+      "top": [
+        {
+          "id": 23432280,
+          "title": "Park Benches (2009)"
+        },
+        {
+          "id": 9305503,
+          "title": "Lurking in Suburbia (2006)"
+        },
+        {
+          "id": 25807103,
+          "title": "The Secret Cinema (1968)"
+        },
+        {
+          "id": 28855740,
+          "title": "Just One More Time (1974)"
+        },
+        {
+          "id": 31136421,
+          "title": "That Funny Feeling (1965)"
+        },
+        {
+          "id": 13261740,
+          "title": "Raving (2007)"
+        },
+        {
+          "id": 11030908,
+          "title": "Modern Man"
+        },
+        {
+          "id": 33082891,
+          "title": "No Picnic (1987)"
+        },
+        {
+          "id": 4521454,
+          "title": "Songs from the Second Floor (2000)"
+        },
+        {
+          "id": 19233817,
+          "title": "Younger and Younger (1993)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 232711,
+          "title": "The Truman Show (1998)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "a stubborn pensioner crosses several states at walking pace to make peace with his sibling",
+      "expected": [
+        {
+          "id": 31351,
+          "title": "The Straight Story (1999)"
+        }
+      ],
+      "top": [
+        {
+          "id": 31351,
+          "title": "The Straight Story (1999)"
+        },
+        {
+          "id": 27466117,
+          "title": "Sundance and the Kid (1969)"
+        },
+        {
+          "id": 13886616,
+          "title": "Coast to Coast (2003)"
+        },
+        {
+          "id": 31065306,
+          "title": "Heaven with a Barbed Wire Fence (1939)"
+        },
+        {
+          "id": 17231014,
+          "title": "Long Walk to Forever (1987)"
+        },
+        {
+          "id": 7976705,
+          "title": "A Hobo's Christmas (1987)"
+        },
+        {
+          "id": 26800826,
+          "title": "Provinces of Night (2010)"
+        },
+        {
+          "id": 12933842,
+          "title": "Brother John (1971)"
+        },
+        {
+          "id": 163462,
+          "title": "Harry and Tonto (1974)"
+        },
+        {
+          "id": 3261506,
+          "title": "Eggs (1995)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "plot",
+      "query": "a contractor trapped underground in a tiny box begs for help on a mobile while his air runs out",
+      "expected": [
+        {
+          "id": 24048632,
+          "title": "Buried (2010)"
+        }
+      ],
+      "top": [
+        {
+          "id": 718288,
+          "title": "La cabina (1972)"
+        },
+        {
+          "id": 14170318,
+          "title": "Macabre (1958)"
+        },
+        {
+          "id": 20956043,
+          "title": "The Inexhaustible Cab (1899)"
+        },
+        {
+          "id": 24048632,
+          "title": "Buried (2010)"
+        },
+        {
+          "id": 27615444,
+          "title": "Basement (2010)"
+        },
+        {
+          "id": 32079836,
+          "title": "On the Roof (1897)"
+        },
+        {
+          "id": 28492979,
+          "title": "Bunarman (2003)"
+        },
+        {
+          "id": 31122112,
+          "title": "Crawlspace (2004)"
+        },
+        {
+          "id": 9074461,
+          "title": "Toplo (1978)"
+        },
+        {
+          "id": 29836849,
+          "title": "Cave-In! (1983)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "plot",
+      "query": "a lonely bachelor dates a plastic dummy and all the neighbours humour him",
+      "expected": [
+        {
+          "id": 12685170,
+          "title": "Lars and the Real Girl (2007)"
+        }
+      ],
+      "top": [
+        {
+          "id": 22558719,
+          "title": "Air Doll (2009)"
+        },
+        {
+          "id": 23432280,
+          "title": "Park Benches (2009)"
+        },
+        {
+          "id": 28855740,
+          "title": "Just One More Time (1974)"
+        },
+        {
+          "id": 2506848,
+          "title": "Dummy (2003)"
+        },
+        {
+          "id": 23973599,
+          "title": "Misbehaving Husbands (1940)"
+        },
+        {
+          "id": 15112212,
+          "title": "Meet Mr. Lucifer (1953)"
+        },
+        {
+          "id": 9305503,
+          "title": "Lurking in Suburbia (2006)"
+        },
+        {
+          "id": 15235501,
+          "title": "The Student Boarder (1966)"
+        },
+        {
+          "id": 12717523,
+          "title": "Ersatz (1961)"
+        },
+        {
+          "id": 19248715,
+          "title": "Bachelor Flat (1962)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 12685170,
+          "title": "Lars and the Real Girl (2007)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "a boy hides from his sick mum that the country she believed in no longer exists",
+      "expected": [
+        {
+          "id": 401839,
+          "title": "Good bye, Lenin! (2003)"
+        }
+      ],
+      "top": [
+        {
+          "id": 34711939,
+          "title": "The Abandoned State (2013)"
+        },
+        {
+          "id": 26135272,
+          "title": "Georgica (1998)"
+        },
+        {
+          "id": 26613802,
+          "title": "Mommo the Bogeyman (2009)"
+        },
+        {
+          "id": 385299,
+          "title": "Aama (1964)"
+        },
+        {
+          "id": 19905844,
+          "title": "Dog (2001)"
+        },
+        {
+          "id": 10003264,
+          "title": "La Cara del Ángel (1998)"
+        },
+        {
+          "id": 19784041,
+          "title": "My Mother is Arb (1980)"
+        },
+        {
+          "id": 20796085,
+          "title": "Our Mother's House (1967)"
+        },
+        {
+          "id": 12757367,
+          "title": "Mon fils à moi (2006)"
+        },
+        {
+          "id": 25790377,
+          "title": "Mother and Son (1997)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 401839,
+          "title": "Good bye, Lenin! (2003)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "a penniless outcast bumps off his noble relatives one after another to get their castle",
+      "expected": [
+        {
+          "id": 350908,
+          "title": "Kind Hearts and Coronets (1949)"
+        }
+      ],
+      "top": [
+        {
+          "id": 8582101,
+          "title": "Bednye Rodstvenniki (2005)"
+        },
+        {
+          "id": 33184757,
+          "title": "The Lambeth Walk (1939)"
+        },
+        {
+          "id": 23015747,
+          "title": "The Matriarch (2007)"
+        },
+        {
+          "id": 27300461,
+          "title": "O katergaris (1971)"
+        },
+        {
+          "id": 30296647,
+          "title": "Castle in the Desert (1942)"
+        },
+        {
+          "id": 17822427,
+          "title": "Fuss and Feathers (1918)"
+        },
+        {
+          "id": 6250055,
+          "title": "Yo Yo (1965)"
+        },
+        {
+          "id": 26167528,
+          "title": "Bubbling Over (1934)"
+        },
+        {
+          "id": 10506215,
+          "title": "I Capture the Castle (2003)"
+        },
+        {
+          "id": 31153575,
+          "title": "Loyalties (1933)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 350908,
+          "title": "Kind Hearts and Coronets (1949)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "a crazy admirer holds an injured writer prisoner and makes him bring a dead heroine back",
+      "expected": [
+        {
+          "id": 7074043,
+          "title": "Misery (1990)"
+        }
+      ],
+      "top": [
+        {
+          "id": 6227263,
+          "title": "Suffering Man's Charity (2007)"
+        },
+        {
+          "id": 16036533,
+          "title": "Anna M. (2007)"
+        },
+        {
+          "id": 1693880,
+          "title": "The Night and the Moment (1994)"
+        },
+        {
+          "id": 17143077,
+          "title": "The Exquisite Cadaver"
+        },
+        {
+          "id": 6933675,
+          "title": "The Cool Surface (1994)"
+        },
+        {
+          "id": 36173338,
+          "title": "Short Night of the Glass Dolls (1971)"
+        },
+        {
+          "id": 14695721,
+          "title": "Deadly Intruder (1985)"
+        },
+        {
+          "id": 24642985,
+          "title": "O atsidas"
+        },
+        {
+          "id": 29381755,
+          "title": "The Last Rites of Ransom Pride (2010)"
+        },
+        {
+          "id": 1693128,
+          "title": "The Grotesque (1995)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 7074043,
+          "title": "Misery (1990)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "vermin with a refined palate secretly guides a clueless kitchen helper to fame",
+      "expected": [
+        {
+          "id": 14941280,
+          "title": "Ratatouille (2007)"
+        }
+      ],
+      "top": [
+        {
+          "id": 17700252,
+          "title": "Menu (1933)"
+        },
+        {
+          "id": 17407591,
+          "title": "Penny Wisdom (1937)"
+        },
+        {
+          "id": 16904693,
+          "title": "Shishkabugs (1962)"
+        },
+        {
+          "id": 3311144,
+          "title": "Red Gourmet Pellzik"
+        },
+        {
+          "id": 28646062,
+          "title": "Short Order (2005)"
+        },
+        {
+          "id": 14053126,
+          "title": "American Cuisine (1998)"
+        },
+        {
+          "id": 24282217,
+          "title": "The Naked Kitchen (2009)"
+        },
+        {
+          "id": 33321463,
+          "title": "Attack of the Helping Hand (1978)"
+        },
+        {
+          "id": 34985175,
+          "title": "HM HM (2005)"
+        },
+        {
+          "id": 19208267,
+          "title": "Estômago (2007)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 14941280,
+          "title": "Ratatouille (2007)"
+        }
+      ]
+    },
+    {
+      "category": "plot",
+      "query": "old pals trick an official so that their whole community can keep a late neighbour's jackpot",
+      "expected": [
+        {
+          "id": 3754316,
+          "title": "Waking Ned Devine (1998)"
+        }
+      ],
+      "top": [
+        {
+          "id": 12075306,
+          "title": "Double or Nothing (1937)"
+        },
+        {
+          "id": 33100124,
+          "title": "Country Gentlemen (1936)"
+        },
+        {
+          "id": 27197943,
+          "title": "Allos gia to ekatommyrio (1964)"
+        },
+        {
+          "id": 6302293,
+          "title": "Stariki-razboyniki (1971)"
+        },
+        {
+          "id": 23398669,
+          "title": "Toss (2009)"
+        },
+        {
+          "id": 3557879,
+          "title": "Never Too Late (1997)"
+        },
+        {
+          "id": 28611312,
+          "title": "Dead Man's Treasure (1959)"
+        },
+        {
+          "id": 2262145,
+          "title": "Sour Grapes (1998)"
+        },
+        {
+          "id": 28938547,
+          "title": "The Man Who Liked Funerals (1959)"
+        },
+        {
+          "id": 5374805,
+          "title": "Alias Mr. Twilight (1946)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 3754316,
+          "title": "Waking Ned Devine (1998)"
+        }
+      ]
+    },
+    {
+      "category": "exact",
+      "query": "Keyser Söze",
+      "expected": [
+        {
+          "id": 167857,
+          "title": "The Usual Suspects (1994)"
+        }
+      ],
+      "top": [
+        {
+          "id": 167857,
+          "title": "The Usual Suspects (1994)"
+        },
+        {
+          "id": 10202660,
+          "title": "The Master Key (1945)"
+        },
+        {
+          "id": 26068451,
+          "title": "He's in the Army Now (2003)"
+        },
+        {
+          "id": 34953464,
+          "title": "Khouya (2010)"
+        },
+        {
+          "id": 9539254,
+          "title": "Qeysar (1969)"
+        },
+        {
+          "id": 33038027,
+          "title": "Detective K: Secret of the Virtuous Widow"
+        },
+        {
+          "id": 2508590,
+          "title": "Keys to Tulsa (1996)"
+        },
+        {
+          "id": 4398477,
+          "title": "Kebab Connection (2005)"
+        },
+        {
+          "id": 35717108,
+          "title": "Kevi Rite Jaish (2012)"
+        },
+        {
+          "id": 25138426,
+          "title": "Seven Keys (1961)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "exact",
+      "query": "Nakatomi Plaza",
+      "expected": [
+        {
+          "id": 97646,
+          "title": "Die Hard (1988)"
+        }
+      ],
+      "top": [
+        {
+          "id": 32395829,
+          "title": "Horny House of Horror (2010)"
+        },
+        {
+          "id": 30700595,
+          "title": "Patisserie Coin de rue"
+        },
+        {
+          "id": 32571554,
+          "title": "Waya! Uchuu Ichi no Osekkai Daisakusen"
+        },
+        {
+          "id": 26743041,
+          "title": "Gincho Nagaremono: Mesuneko Bakuchi"
+        },
+        {
+          "id": 15832466,
+          "title": "All Purpose Cultural Cat-Girl Nuku Nuku DASH! (1998)"
+        },
+        {
+          "id": 2547324,
+          "title": "Tokyo Plastic (2004)"
+        },
+        {
+          "id": 31638293,
+          "title": "Sleepless Town (1998)"
+        },
+        {
+          "id": 27694763,
+          "title": "Immoral First Love: Loving from the Nipples (2001)"
+        },
+        {
+          "id": 27738177,
+          "title": "Company President's Secretary: Hunting Big Tit Sexual Harassment (2007)"
+        },
+        {
+          "id": 5454399,
+          "title": "Nishi Ginza Station (1958)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 97646,
+          "title": "Die Hard (1988)"
+        }
+      ]
+    },
+    {
+      "category": "exact",
+      "query": "Voight-Kampff test",
+      "expected": [
+        {
+          "id": 3746,
+          "title": "Blade Runner (1982)"
+        }
+      ],
+      "top": [
+        {
+          "id": 19844891,
+          "title": "Saw VI (2009)"
+        },
+        {
+          "id": 13944412,
+          "title": "Heartbeat Detector (2007)"
+        },
+        {
+          "id": 26761990,
+          "title": "At Last, Okemah!"
+        },
+        {
+          "id": 7210096,
+          "title": "Betty Boop, M.D. (1932)"
+        },
+        {
+          "id": 24856664,
+          "title": "Kompull Boros Mok 2 (1972)"
+        },
+        {
+          "id": 3636498,
+          "title": "Saw III (2006)"
+        },
+        {
+          "id": 25060238,
+          "title": "Eternity (1990)"
+        },
+        {
+          "id": 3746,
+          "title": "Blade Runner (1982)"
+        },
+        {
+          "id": 18491069,
+          "title": "The Reckless Driver (1946)"
+        },
+        {
+          "id": 7694669,
+          "title": "Saw IV (2007)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "exact",
+      "query": "flux capacitor",
+      "expected": [
+        {
+          "id": 42993,
+          "title": "Back to the Future (1985)"
+        },
+        {
+          "id": 213275,
+          "title": "Back to the Future Part III (1990)"
+        }
+      ],
+      "top": [
+        {
+          "id": 9013167,
+          "title": "The Golden Blaze (2005)"
+        },
+        {
+          "id": 17778996,
+          "title": "The Happiness Cage (1972)"
+        },
+        {
+          "id": 13910273,
+          "title": "Buzzin' Around (1933)"
+        },
+        {
+          "id": 34985157,
+          "title": "Give Me Spray"
+        },
+        {
+          "id": 9708819,
+          "title": "Socket (2007)"
+        },
+        {
+          "id": 15838860,
+          "title": "Static (1986)"
+        },
+        {
+          "id": 21089272,
+          "title": "Saint Elmo – Hikari no Raihousha (1986)"
+        },
+        {
+          "id": 18146509,
+          "title": "Edison and Leo (2008)"
+        },
+        {
+          "id": 10142618,
+          "title": "Go to Blazes"
+        },
+        {
+          "id": 5697437,
+          "title": "The Cockpit (1993)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 42993,
+          "title": "Back to the Future (1985)"
+        },
+        {
+          "id": 213275,
+          "title": "Back to the Future Part III (1990)"
+        }
+      ]
+    },
+    {
+      "category": "exact",
+      "query": "Kobayashi Maru",
+      "expected": [
+        {
+          "id": 27098,
+          "title": "Star Trek II: The Wrath of Khan (1982)"
+        },
+        {
+          "id": 3071743,
+          "title": "Star Trek (2009)"
+        }
+      ],
+      "top": [
+        {
+          "id": 34993670,
+          "title": "Lucky Dragon No. 5 (1959)"
+        },
+        {
+          "id": 11590938,
+          "title": "Case Closed: Strategy Above the Depths (2005)"
+        },
+        {
+          "id": 4318078,
+          "title": "Invisible Waves (2006)"
+        },
+        {
+          "id": 8950238,
+          "title": "Case Closed: Jolly Rogers in the Deep Azure (2007)"
+        },
+        {
+          "id": 31547560,
+          "title": "Hideko the Bus-Conductor (1941)"
+        },
+        {
+          "id": 12908387,
+          "title": "Sunset at Chaophraya (1995)"
+        },
+        {
+          "id": 2312019,
+          "title": "Reigo, the Deep-Sea Monster vs. the Battleship Yamato (2008)"
+        },
+        {
+          "id": 3451589,
+          "title": "Otoko-tachi no Yamato (2005)"
+        },
+        {
+          "id": 30607983,
+          "title": "Boat (2009)"
+        },
+        {
+          "id": 25371997,
+          "title": "Case Closed: The Lost Ship in the Sky (2010)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 27098,
+          "title": "Star Trek II: The Wrath of Khan (1982)"
+        },
+        {
+          "id": 3071743,
+          "title": "Star Trek (2009)"
+        }
+      ]
+    },
+    {
+      "category": "exact",
+      "query": "Grand Fenwick",
+      "expected": [
+        {
+          "id": 1258370,
+          "title": "The Mouse That Roared (1959)"
+        },
+        {
+          "id": 11378430,
+          "title": "The Mouse on the Moon (1963)"
+        }
+      ],
+      "top": [
+        {
+          "id": 29314296,
+          "title": "Can't Complain (2009)"
+        },
+        {
+          "id": 35834262,
+          "title": "Garuda di Dadaku (2009)"
+        },
+        {
+          "id": 7689323,
+          "title": "Net Worth (2000)"
+        },
+        {
+          "id": 24315911,
+          "title": "The Invisible Kid (1988)"
+        },
+        {
+          "id": 12739295,
+          "title": "The Grand (2008)"
+        },
+        {
+          "id": 34630340,
+          "title": "The Giants (2011)"
+        },
+        {
+          "id": 1475914,
+          "title": "Flower & Garnet (2002)"
+        },
+        {
+          "id": 26729747,
+          "title": "Grand Larceny (1987)"
+        },
+        {
+          "id": 19818008,
+          "title": "Unexpected Riches (1942)"
+        },
+        {
+          "id": 23307519,
+          "title": "Fimpen (1974)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 1258370,
+          "title": "The Mouse That Roared (1959)"
+        },
+        {
+          "id": 11378430,
+          "title": "The Mouse on the Moon (1963)"
+        }
+      ]
+    },
+    {
+      "category": "exact",
+      "query": "Iditarod sled dog race",
+      "expected": [
+        {
+          "id": 1487971,
+          "title": "Balto (1995)"
+        },
+        {
+          "id": 2195094,
+          "title": "Kevin of the North (2001)"
+        },
+        {
+          "id": 30784671,
+          "title": "Spirit of the Wind (1979)"
+        }
+      ],
+      "top": [
+        {
+          "id": 2195094,
+          "title": "Kevin of the North (2001)"
+        },
+        {
+          "id": 14992861,
+          "title": "Snow Buddies (2008)"
+        },
+        {
+          "id": 6317956,
+          "title": "Iron Will (1994)"
+        },
+        {
+          "id": 12766436,
+          "title": "Sun Dogs (2007)"
+        },
+        {
+          "id": 2093928,
+          "title": "Snow Dogs (2002)"
+        },
+        {
+          "id": 1487971,
+          "title": "Balto (1995)"
+        },
+        {
+          "id": 30784671,
+          "title": "Spirit of the Wind (1979)"
+        },
+        {
+          "id": 31076868,
+          "title": "The Courage of Kavik the Wolf Dog (1980)"
+        },
+        {
+          "id": 9631759,
+          "title": "The Law of the Wild (1934)"
+        },
+        {
+          "id": 23881223,
+          "title": "Call of the Yukon (1938)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "exact",
+      "query": "Enigma machine",
+      "expected": [
+        {
+          "id": 918886,
+          "title": "All the Queen's Men (2001)"
+        },
+        {
+          "id": 1241597,
+          "title": "Enigma (2001)"
+        }
+      ],
+      "top": [
+        {
+          "id": 1241597,
+          "title": "Enigma (2001)"
+        },
+        {
+          "id": 918886,
+          "title": "All the Queen's Men (2001)"
+        },
+        {
+          "id": 1099277,
+          "title": "Enigma (1983)"
+        },
+        {
+          "id": 10202660,
+          "title": "The Master Key (1945)"
+        },
+        {
+          "id": 5176136,
+          "title": "Conceiving Ada (1997)"
+        },
+        {
+          "id": 10947631,
+          "title": "Elsa Fraulein SS (1977)"
+        },
+        {
+          "id": 7350872,
+          "title": "Let George Do It (1940)"
+        },
+        {
+          "id": 10202862,
+          "title": "Secret Agent X-9 (1945)"
+        },
+        {
+          "id": 30880828,
+          "title": "Alchemy (2005)"
+        },
+        {
+          "id": 4102520,
+          "title": "Secret Agent (1947)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "exact",
+      "query": "Lipizzaner stallions",
+      "expected": [
+        {
+          "id": 12127900,
+          "title": "Miracle of the White Stallions (1963)"
+        }
+      ],
+      "top": [
+        {
+          "id": 12127900,
+          "title": "Miracle of the White Stallions (1963)"
+        },
+        {
+          "id": 10624891,
+          "title": "La Voltige"
+        },
+        {
+          "id": 35996006,
+          "title": "Flicka: Country Pride (2012)"
+        },
+        {
+          "id": 31811736,
+          "title": "Black Beauty (1946)"
+        },
+        {
+          "id": 1700874,
+          "title": "Lotna (1959)"
+        },
+        {
+          "id": 9226340,
+          "title": "Thunderhead, Son of Flicka (1945)"
+        },
+        {
+          "id": 27545105,
+          "title": "Crazy Over Horses (1951)"
+        },
+        {
+          "id": 8636983,
+          "title": "Lump Sugar (2006)"
+        },
+        {
+          "id": 3178798,
+          "title": "Pepe (1960)"
+        },
+        {
+          "id": 9162738,
+          "title": "Stablemates (1938)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "exact",
+      "query": "Bhopal gas tragedy",
+      "expected": [
+        {
+          "id": 20713032,
+          "title": "Bhopal: Prayer for Rain (2012)"
+        },
+        {
+          "id": 32253799,
+          "title": "Bhopal Express (1999)"
+        }
+      ],
+      "top": [
+        {
+          "id": 32253799,
+          "title": "Bhopal Express (1999)"
+        },
+        {
+          "id": 20713032,
+          "title": "Bhopal: Prayer for Rain (2012)"
+        },
+        {
+          "id": 7011080,
+          "title": "Rage (1972)"
+        },
+        {
+          "id": 28408537,
+          "title": "Tar Creek (2009)"
+        },
+        {
+          "id": 36151270,
+          "title": "Agneekaal (1990)"
+        },
+        {
+          "id": 33364034,
+          "title": "DAMs - The Lethal Water Bombs"
+        },
+        {
+          "id": 3038787,
+          "title": "Diya Aur Toofan (1969)"
+        },
+        {
+          "id": 32546276,
+          "title": "Memories in March"
+        },
+        {
+          "id": 9314445,
+          "title": "The Sky's On Fire"
+        },
+        {
+          "id": 20581421,
+          "title": "Do Gaz Zameen Ke Neeche (1972)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "theme",
+      "query": "a ballerina consumed by her art until it destroys her",
+      "expected": [
+        {
+          "id": 60169,
+          "title": "The Red Shoes (1948)"
+        },
+        {
+          "id": 24480838,
+          "title": "Black Swan (2010)"
+        },
+        {
+          "id": 7053488,
+          "title": "The Story of Three Loves (1953)"
+        }
+      ],
+      "top": [
+        {
+          "id": 5146327,
+          "title": "The Fine Art of Love: Mine Ha-Ha (2005)"
+        },
+        {
+          "id": 31423765,
+          "title": "Black Tights (1961)"
+        },
+        {
+          "id": 30329313,
+          "title": "Belinda (1988)"
+        },
+        {
+          "id": 22439052,
+          "title": "Shadow Dancing (1988)"
+        },
+        {
+          "id": 12633541,
+          "title": "Das Spielzeug von Paris (1925)"
+        },
+        {
+          "id": 31015058,
+          "title": "La falena"
+        },
+        {
+          "id": 31799966,
+          "title": "Étoile (1988)"
+        },
+        {
+          "id": 3759065,
+          "title": "Wishing Stairs (2003)"
+        },
+        {
+          "id": 31327605,
+          "title": "Dance Macabre (1992)"
+        },
+        {
+          "id": 26146275,
+          "title": "The Toast of Death"
+        }
+      ],
+      "missed": [
+        {
+          "id": 60169,
+          "title": "The Red Shoes (1948)"
+        },
+        {
+          "id": 24480838,
+          "title": "Black Swan (2010)"
+        },
+        {
+          "id": 7053488,
+          "title": "The Story of Three Loves (1953)"
+        }
+      ]
+    },
+    {
+      "category": "theme",
+      "query": "the dread of a nuclear war that starts by mistake",
+      "expected": [
+        {
+          "id": 8695,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)"
+        },
+        {
+          "id": 34130,
+          "title": "WarGames (1983)"
+        },
+        {
+          "id": 123464,
+          "title": "Fail-Safe (1964)"
+        },
+        {
+          "id": 993867,
+          "title": "By Dawn's Early Light (1990)"
+        },
+        {
+          "id": 4951286,
+          "title": "Fail-Safe (2000)"
+        },
+        {
+          "id": 905533,
+          "title": "The Bedford Incident (1965)"
+        }
+      ],
+      "top": [
+        {
+          "id": 123464,
+          "title": "Fail-Safe (1964)"
+        },
+        {
+          "id": 4667507,
+          "title": "Danger Beneath the Sea (2001)"
+        },
+        {
+          "id": 7533751,
+          "title": "One Night Stand (1984)"
+        },
+        {
+          "id": 5081636,
+          "title": "The Last War (1961)"
+        },
+        {
+          "id": 4951286,
+          "title": "Fail-Safe (2000)"
+        },
+        {
+          "id": 29079479,
+          "title": "Take Aim (1975)"
+        },
+        {
+          "id": 27909940,
+          "title": "First Strike (1979)"
+        },
+        {
+          "id": 993867,
+          "title": "By Dawn's Early Light (1990)"
+        },
+        {
+          "id": 8863891,
+          "title": "When the Wind Blows (1986)"
+        },
+        {
+          "id": 4841603,
+          "title": "Dead Man's Letters (1987)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 8695,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)"
+        },
+        {
+          "id": 34130,
+          "title": "WarGames (1983)"
+        },
+        {
+          "id": 905533,
+          "title": "The Bedford Incident (1965)"
+        }
+      ]
+    },
+    {
+      "category": "theme",
+      "query": "one doubting juror slowly wins over all the others",
+      "expected": [
+        {
+          "id": 92605,
+          "title": "12 Angry Men (1957)"
+        },
+        {
+          "id": 11081144,
+          "title": "12 Angry Men (1997)"
+        },
+        {
+          "id": 11094452,
+          "title": "Ek Ruka Hua Faisla (1986)"
+        },
+        {
+          "id": 14141235,
+          "title": "12 (2007)"
+        }
+      ],
+      "top": [
+        {
+          "id": 14141235,
+          "title": "12 (2007)"
+        },
+        {
+          "id": 11081144,
+          "title": "12 Angry Men (1997)"
+        },
+        {
+          "id": 2295249,
+          "title": "A Killer Among Us (1990)"
+        },
+        {
+          "id": 21586321,
+          "title": "Trial by Jury (1994)"
+        },
+        {
+          "id": 92605,
+          "title": "12 Angry Men (1957)"
+        },
+        {
+          "id": 11094452,
+          "title": "Ek Ruka Hua Faisla (1986)"
+        },
+        {
+          "id": 2142721,
+          "title": "The Juror (1996)"
+        },
+        {
+          "id": 26165142,
+          "title": "Circumstantial Evidence (1945)"
+        },
+        {
+          "id": 27382757,
+          "title": "Beyond a Reasonable Doubt (2009)"
+        },
+        {
+          "id": 25012105,
+          "title": "The Tattered Dress (1957)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "theme",
+      "query": "the devotion of an elderly husband whose wife is losing her memory",
+      "expected": [
+        {
+          "id": 184158,
+          "title": "Iris (2001)"
+        },
+        {
+          "id": 4939088,
+          "title": "Away From Her (2007)"
+        },
+        {
+          "id": 17917662,
+          "title": "The Notebook (2004)"
+        },
+        {
+          "id": 35367166,
+          "title": "Late Blossom (2011)"
+        },
+        {
+          "id": 10707864,
+          "title": "Son of the Bride (2001)"
+        },
+        {
+          "id": 24267412,
+          "title": "Zindagi Tere Naam (2012)"
+        },
+        {
+          "id": 25016098,
+          "title": "U Me Aur Hum (2008)"
+        }
+      ],
+      "top": [
+        {
+          "id": 20354657,
+          "title": "The Constant Husband (1955)"
+        },
+        {
+          "id": 30823356,
+          "title": "Married to a Stranger"
+        },
+        {
+          "id": 12674435,
+          "title": "Memories of tomorrow (2006)"
+        },
+        {
+          "id": 29819573,
+          "title": "Blank"
+        },
+        {
+          "id": 4939088,
+          "title": "Away From Her (2007)"
+        },
+        {
+          "id": 14964780,
+          "title": "Diminished Capacity (2008)"
+        },
+        {
+          "id": 184158,
+          "title": "Iris (2001)"
+        },
+        {
+          "id": 7724880,
+          "title": "A Piano for Mrs. Cimino (1982)"
+        },
+        {
+          "id": 16248850,
+          "title": "Dancing in the Dark (1986)"
+        },
+        {
+          "id": 9803131,
+          "title": "Calling Dr. Death (1943)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 17917662,
+          "title": "The Notebook (2004)"
+        },
+        {
+          "id": 35367166,
+          "title": "Late Blossom (2011)"
+        },
+        {
+          "id": 10707864,
+          "title": "Son of the Bride (2001)"
+        },
+        {
+          "id": 24267412,
+          "title": "Zindagi Tere Naam (2012)"
+        },
+        {
+          "id": 25016098,
+          "title": "U Me Aur Hum (2008)"
+        }
+      ]
+    },
+    {
+      "category": "theme",
+      "query": "a paralysed man's longing to die with dignity",
+      "expected": [
+        {
+          "id": 1267059,
+          "title": "The Sea Inside (2004)"
+        },
+        {
+          "id": 19509640,
+          "title": "Whose Life Is It Anyway? (1981)"
+        },
+        {
+          "id": 23904207,
+          "title": "Guzaarish (2010)"
+        }
+      ],
+      "top": [
+        {
+          "id": 19509640,
+          "title": "Whose Life Is It Anyway? (1981)"
+        },
+        {
+          "id": 1267059,
+          "title": "The Sea Inside (2004)"
+        },
+        {
+          "id": 15868571,
+          "title": "Manners of Dying (2005)"
+        },
+        {
+          "id": 25945345,
+          "title": "The Art of Negative Thinking (2007)"
+        },
+        {
+          "id": 26477451,
+          "title": "You Don't Know Jack (2010)"
+        },
+        {
+          "id": 1710716,
+          "title": "The End (1978)"
+        },
+        {
+          "id": 2567839,
+          "title": "Rory O'Shea Was Here (2004)"
+        },
+        {
+          "id": 16393302,
+          "title": "Death's Requiem (2007)"
+        },
+        {
+          "id": 1285833,
+          "title": "The Men (1950)"
+        },
+        {
+          "id": 12491178,
+          "title": "A Broken Life (2007)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 23904207,
+          "title": "Guzaarish (2010)"
+        }
+      ]
+    },
+    {
+      "category": "theme",
+      "query": "delicious food softens the hearts of a strict, pious village",
+      "expected": [
+        {
+          "id": 979825,
+          "title": "Babette's Feast (1987)"
+        },
+        {
+          "id": 1765026,
+          "title": "Chocolat (2000)"
+        }
+      ],
+      "top": [
+        {
+          "id": 12136473,
+          "title": "Tortilla Heaven (2007)"
+        },
+        {
+          "id": 30586621,
+          "title": "A Feast at Midnight (1994)"
+        },
+        {
+          "id": 979825,
+          "title": "Babette's Feast (1987)"
+        },
+        {
+          "id": 34521349,
+          "title": "Shiawase no Pan (2012)"
+        },
+        {
+          "id": 7460316,
+          "title": "Saving Grace (1985)"
+        },
+        {
+          "id": 1765026,
+          "title": "Chocolat (2000)"
+        },
+        {
+          "id": 8691247,
+          "title": "The Baker's Wife (1938)"
+        },
+        {
+          "id": 6187293,
+          "title": "Hermit Village (1961)"
+        },
+        {
+          "id": 7305656,
+          "title": "Nina's Heavenly Delights (2006)"
+        },
+        {
+          "id": 33653136,
+          "title": "? (2011)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "theme",
+      "query": "the burden of being an extraordinarily gifted child",
+      "expected": [
+        {
+          "id": 489156,
+          "title": "Little Man Tate (1991)"
+        },
+        {
+          "id": 573912,
+          "title": "Searching for Bobby Fischer (1993)"
+        },
+        {
+          "id": 11496314,
+          "title": "Vitus (2006)"
+        },
+        {
+          "id": 142443,
+          "title": "Shine (1996)"
+        },
+        {
+          "id": 232325,
+          "title": "Swathi Kiranam (1992)"
+        },
+        {
+          "id": 2964301,
+          "title": "Together (2003)"
+        }
+      ],
+      "top": [
+        {
+          "id": 489156,
+          "title": "Little Man Tate (1991)"
+        },
+        {
+          "id": 35986999,
+          "title": "The Kid with the 200 I.Q. (1983)"
+        },
+        {
+          "id": 13413539,
+          "title": "If I Had Known I Was a Genius (2006)"
+        },
+        {
+          "id": 28258355,
+          "title": "The Boy Who Had Everything (1985)"
+        },
+        {
+          "id": 36332870,
+          "title": "The Young and Prodigious Spivet (2013)"
+        },
+        {
+          "id": 5793348,
+          "title": "Thursday's Child (1943)"
+        },
+        {
+          "id": 12583278,
+          "title": "Imagination (2007)"
+        },
+        {
+          "id": 33082797,
+          "title": "Da grande (1987)"
+        },
+        {
+          "id": 21427980,
+          "title": "Gifted Hands: The Ben Carson Story (2009)"
+        },
+        {
+          "id": 7583313,
+          "title": "Genius (2003)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 573912,
+          "title": "Searching for Bobby Fischer (1993)"
+        },
+        {
+          "id": 11496314,
+          "title": "Vitus (2006)"
+        },
+        {
+          "id": 142443,
+          "title": "Shine (1996)"
+        },
+        {
+          "id": 232325,
+          "title": "Swathi Kiranam (1992)"
+        },
+        {
+          "id": 2964301,
+          "title": "Together (2003)"
+        }
+      ]
+    },
+    {
+      "category": "theme",
+      "query": "two lonely Americans find comfort in each other in a big foreign city",
+      "expected": [
+        {
+          "id": 369682,
+          "title": "Lost in Translation (2003)"
+        }
+      ],
+      "top": [
+        {
+          "id": 30232904,
+          "title": "Lonesome (1929)"
+        },
+        {
+          "id": 19933490,
+          "title": "Immigrants (2008)"
+        },
+        {
+          "id": 16357786,
+          "title": "Quiet City (2007)"
+        },
+        {
+          "id": 32326508,
+          "title": "Sue (1997)"
+        },
+        {
+          "id": 12298624,
+          "title": "American Visa"
+        },
+        {
+          "id": 369682,
+          "title": "Lost in Translation (2003)"
+        },
+        {
+          "id": 4147240,
+          "title": "Goodbye, New York (1985)"
+        },
+        {
+          "id": 24631427,
+          "title": "Love Is a Funny Thing (1969)"
+        },
+        {
+          "id": 6300110,
+          "title": "Americano (2005)"
+        },
+        {
+          "id": 33622171,
+          "title": "Keep It for Yourself (1991)"
+        }
+      ],
+      "missed": []
+    },
+    {
+      "category": "theme",
+      "query": "nostalgia for an old picture house and the people who loved it",
+      "expected": [
+        {
+          "id": 1249349,
+          "title": "Nuovo Cinema Paradiso (1988)"
+        },
+        {
+          "id": 11791674,
+          "title": "Splendor (1989)"
+        },
+        {
+          "id": 1598456,
+          "title": "Goodbye, Dragon Inn (2004)"
+        },
+        {
+          "id": 8505878,
+          "title": "Electric Shadows (2005)"
+        }
+      ],
+      "top": [
+        {
+          "id": 31521717,
+          "title": "Miyar House"
+        },
+        {
+          "id": 33437103,
+          "title": "The Picture Show Man (1977)"
+        },
+        {
+          "id": 2695420,
+          "title": "Shooting the Past (1999)"
+        },
+        {
+          "id": 13299171,
+          "title": "Pictures of Hollis Woods (2007)"
+        },
+        {
+          "id": 8661478,
+          "title": "Book of Love (1990)"
+        },
+        {
+          "id": 21858973,
+          "title": "The Doll Lady (1996)"
+        },
+        {
+          "id": 32568176,
+          "title": "Photographic Memory"
+        },
+        {
+          "id": 17065679,
+          "title": "Red Grooms: Sunflower in a Hothouse (1986)"
+        },
+        {
+          "id": 7415632,
+          "title": "Sweet Memories (1911)"
+        },
+        {
+          "id": 1572821,
+          "title": "Liebestraum (1991)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 1249349,
+          "title": "Nuovo Cinema Paradiso (1988)"
+        },
+        {
+          "id": 11791674,
+          "title": "Splendor (1989)"
+        },
+        {
+          "id": 1598456,
+          "title": "Goodbye, Dragon Inn (2004)"
+        },
+        {
+          "id": 8505878,
+          "title": "Electric Shadows (2005)"
+        }
+      ]
+    },
+    {
+      "category": "theme",
+      "query": "heartless generals sacrifice their own men in the trenches of the First World War",
+      "expected": [
+        {
+          "id": 23255,
+          "title": "Paths of Glory (1957)"
+        },
+        {
+          "id": 354122,
+          "title": "Gallipoli (1981)"
+        },
+        {
+          "id": 174437,
+          "title": "Oh! What a Lovely War (1969)"
+        },
+        {
+          "id": 5307150,
+          "title": "The Lost Battalion (2001)"
+        }
+      ],
+      "top": [
+        {
+          "id": 23255,
+          "title": "Paths of Glory (1957)"
+        },
+        {
+          "id": 6320176,
+          "title": "The Trench (1999)"
+        },
+        {
+          "id": 32817844,
+          "title": "Two Minutes Silence (1933)"
+        },
+        {
+          "id": 1137529,
+          "title": "Deathwatch (2002)"
+        },
+        {
+          "id": 26085169,
+          "title": "Hell on Earth (1931)"
+        },
+        {
+          "id": 21437626,
+          "title": "Duped Till Doomsday (1957)"
+        },
+        {
+          "id": 20822903,
+          "title": "Journey's End (1930)"
+        },
+        {
+          "id": 10460270,
+          "title": "The Great War (1959)"
+        },
+        {
+          "id": 16300437,
+          "title": "King & Country (1964)"
+        },
+        {
+          "id": 22012794,
+          "title": "The Naked and the Dead (1958)"
+        }
+      ],
+      "missed": [
+        {
+          "id": 354122,
+          "title": "Gallipoli (1981)"
+        },
+        {
+          "id": 174437,
+          "title": "Oh! What a Lovely War (1969)"
+        },
+        {
+          "id": 5307150,
+          "title": "The Lost Battalion (2001)"
+        }
+      ]
+    }
+  ]
+}

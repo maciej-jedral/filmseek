@@ -84,6 +84,14 @@ These are the files of today's model, `BAAI/bge-small-en-v1.5`:
 | [`hybrid-chunked.json`](find-expected-films/results/bge-small-en-v1.5/hybrid-chunked.json) | hybrid search: keyword and chunked semantic search, merged |
 | `…-indexed.json` | the last four again, each with a vector index |
 
+[Spec 0004](../docs/specs/0004-second-embedding-model.md) adds a second model, `voyage-4-large`, which reads every plot whole. So it has
+only two files:
+
+| File | What was measured |
+|---|---|
+| [`semantic.json`](find-expected-films/results/voyage-4-large/semantic.json) | semantic search on whole plots |
+| [`hybrid.json`](find-expected-films/results/voyage-4-large/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
+
 A file holds the scores and median times, overall and per category, and for every query the expected films, the top
 ten and the missed films. Saving again replaces all the files, and Git keeps the older ones. One run measures every
 model, and all searches take turns in it, so their times can be compared. On the same films, embeddings and code the
@@ -210,7 +218,7 @@ score of about 21 to 9. Otherwise it says "no clear winner".
 | File in [`judge-found-films/`](judge-found-films) | What it holds |
 |---|---|
 | [`judge-answers.yaml`](judge-found-films/judge-answers.yaml) | what the judges answered in both rounds, with their reasons |
-| [`results/`](judge-found-films/results) | in each model's folder, a file for each pair of searches, such as [`keyword-vs-hybrid.json`](judge-found-films/results/bge-small-en-v1.5/keyword-vs-hybrid.json): the counts, and for every query the verdict, the reasons and both top tens |
+| [`results/`](judge-found-films/results) | in each model's folder, a file for each pair of searches, such as [`keyword-vs-hybrid.json`](judge-found-films/results/bge-small-en-v1.5/keyword-vs-hybrid.json): the counts, and for every query the verdict, the reasons and both top tens. [`across-models/`](judge-found-films/results/across-models) compares the two models, which nobody has judged yet |
 
 Claude Opus 5.6 judged all the comparisons. The first three pairs took 180 packets, 20 judges and about
 2.5 million tokens. The three pairs with chunked searches took 138 packets, 16 judges and about 1.8 million tokens.

@@ -1,6 +1,6 @@
 {
   "search": "semantic-indexed",
-  "saved_at": "2027-01-01T13:32:04+00:00",
+  "saved_at": "2027-01-01T18:21:12+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.24972222222222223
       },
       "precision": 0.060000000000000005,
-      "total_ms": 101.88615499987463,
-      "embedding_ms": 20.705257499912477,
-      "database_ms": 78.79886250020718
+      "total_ms": 174.6229480013426,
+      "embedding_ms": 31.77449649774644,
+      "database_ms": 139.249148500312
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 103.76296499998716,
-      "embedding_ms": 24.155053000185944,
-      "database_ms": 75.15893100003268
+      "total_ms": 167.58027899959416,
+      "embedding_ms": 37.57295900140889,
+      "database_ms": 135.91095399897313
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.5125
       },
       "precision": 0.09000000000000001,
-      "total_ms": 97.49623450011313,
-      "embedding_ms": 19.5949855001345,
-      "database_ms": 76.85635799975898
+      "total_ms": 173.62733899972227,
+      "embedding_ms": 24.752366000029724,
+      "database_ms": 143.24019200103066
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.23666666666666666
       },
       "precision": 0.09,
-      "total_ms": 100.77577099991686,
-      "embedding_ms": 20.395098500102904,
-      "database_ms": 81.67934249991049
+      "total_ms": 177.49533650021476,
+      "embedding_ms": 35.202702498281724,
+      "database_ms": 133.09374900018156
     }
   },
   "queries": [
@@ -209,6 +209,10 @@
           "title": "The Savages (2007)"
         },
         {
+          "id": 24817139,
+          "title": "Across the Bridge (1957)"
+        },
+        {
           "id": 26587696,
           "title": "Orkkuka Vallappozhum (2009)"
         },
@@ -223,10 +227,6 @@
         {
           "id": 28138586,
           "title": "Touch and Go (1955)"
-        },
-        {
-          "id": 26613802,
-          "title": "Mommo the Bogeyman (2009)"
         }
       ],
       "missed": [

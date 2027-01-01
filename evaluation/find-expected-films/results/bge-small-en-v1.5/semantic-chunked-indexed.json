@@ -1,6 +1,6 @@
 {
   "search": "semantic-chunked-indexed",
-  "saved_at": "2027-01-01T13:32:04+00:00",
+  "saved_at": "2027-01-01T18:21:12+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.2583333333333333
       },
       "precision": 0.06666666666666667,
-      "total_ms": 104.86506950019248,
-      "embedding_ms": 21.920083000168233,
-      "database_ms": 79.94144499980393
+      "total_ms": 188.51222549892555,
+      "embedding_ms": 24.453252499370137,
+      "database_ms": 158.69523699802812
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 103.1885585002783,
-      "embedding_ms": 21.108807500013427,
-      "database_ms": 80.80474450025577
+      "total_ms": 206.26792149960238,
+      "embedding_ms": 28.31992049868859,
+      "database_ms": 164.51081799823442
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.55
       },
       "precision": 0.1,
-      "total_ms": 108.8327564998508,
-      "embedding_ms": 21.542907499906505,
-      "database_ms": 79.08579249988179
+      "total_ms": 185.0990794991958,
+      "embedding_ms": 20.657414501329185,
+      "database_ms": 158.35967649945815
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.225
       },
       "precision": 0.1,
-      "total_ms": 111.38332099994841,
-      "embedding_ms": 24.656566000203384,
-      "database_ms": 83.02093699967372
+      "total_ms": 180.26309950073482,
+      "embedding_ms": 24.931682000897126,
+      "database_ms": 149.82119999876886
     }
   },
   "queries": [
@@ -611,10 +611,6 @@
           "title": "Bednye Rodstvenniki (2005)"
         },
         {
-          "id": 14746758,
-          "title": "Pals and Gals (1954)"
-        },
-        {
           "id": 21321778,
           "title": "Jackpot (2009)"
         },
@@ -633,6 +629,10 @@
         {
           "id": 14489554,
           "title": "Too Many Crooks (1959)"
+        },
+        {
+          "id": 6992578,
+          "title": "The Billion Dollar Hobo (1977)"
         }
       ],
       "missed": [
@@ -850,10 +850,6 @@
           "title": "Les Fils de la vie et de la mort (2007)"
         },
         {
-          "id": 4343413,
-          "title": "Pulse (1988)"
-        },
-        {
           "id": 8066735,
           "title": "Cosmic Voyage (1996)"
         },
@@ -864,6 +860,10 @@
         {
           "id": 3799058,
           "title": "Gorath (1962)"
+        },
+        {
+          "id": 26458693,
+          "title": "Space Master X-7 (1958)"
         }
       ],
       "missed": [
@@ -982,8 +982,8 @@
           "title": "Elizabethan Express (1954)"
         },
         {
-          "id": 26729747,
-          "title": "Grand Larceny (1987)"
+          "id": 23719367,
+          "title": "Robinsonada or My English Grandfather (1987)"
         },
         {
           "id": 19401407,
