@@ -1,5 +1,7 @@
 # The search tests
 
+**[The results page](https://maciej-jedral.github.io/filmseek/)** shows the results of both tests, with every query.
+
 These tests show which kind of search finds films best. This page describes them, the reasons behind them, and how
 far to trust them. The exact rules are in [spec 0001](../docs/specs/0001-film-search.md) and
 [spec 0002](../docs/specs/0002-judge-found-films.md).
@@ -57,7 +59,15 @@ the list, and would then score too low.
 Precision is low for every search, because most queries have only a few expected films: a query with one cannot score
 above 0.1. Use it only to compare searches.
 
-The [README](../README.md#which-search-is-best) shows the latest scores.
+The [README](../README.md#which-search-is-best) shows the scores over all queries. Recall@10 again, for each kind of query:
+
+| Search | Plot descriptions | Exact names | Themes |
+|---|---|---|---|
+| keyword | 0.00 | 0.82 | 0.05 |
+| semantic | 0.00 | 0.47 | 0.22 |
+| **hybrid** (the default) | 0.00 | 0.90 | 0.19 |
+| semantic, chunked | 0.00 | 0.57 | 0.24 |
+| hybrid, chunked | 0.00 | 1.00 | 0.19 |
 
 ## The saved results
 
@@ -93,6 +103,9 @@ a film can come or go.
 
 ## Whole plots or pieces?
 
+The model reads only the start of a long plot, and 28% of the plots are too long for it. The chunked searches split those
+into overlapping pieces, and a film ranks by its best piece.
+
 The rule was set before measuring: pieces become the default only if they raise the recall@10 of semantic search by at
 least 0.05. They raised it by 0.04, from 0.23 to 0.27, so whole plots stay.
 
@@ -112,7 +125,14 @@ model can read. We changed the size after seeing the scores of the same 30 queri
 The rule was set before measuring: the index stays only if it cuts the median time of the default search, hybrid on whole
 plots, by at least 20%, and returns at least 95% of exact search's top ten. It returned 98%, but cut the time by only
 10%, so the API keeps comparing the query with every film. `evaluate` builds an index on whole plots and one on pieces,
-and removes both at the end. The [README](../README.md#which-search-is-best) has the numbers for all four searches.
+and removes both at the end. These are the numbers for all four searches:
+
+| Search | Exact | With the index | Change | Same top ten |
+|---|---|---|---|---|
+| semantic | 120 ms | 102 ms | -15% | 97% |
+| **hybrid** (the default) | 405 ms | 367 ms | -10% | 98% |
+| semantic, chunked | 150 ms | 105 ms | -30% | 98% |
+| hybrid, chunked | 406 ms | 372 ms | -8% | 97% |
 
 - **The saving is 18 to 45 ms per search.** That is a lot for semantic search alone, but little for hybrid search,
   where keyword search takes most of the time.

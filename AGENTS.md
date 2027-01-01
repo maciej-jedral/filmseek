@@ -9,9 +9,9 @@ and ideas that nobody has agreed to build in `docs/ideas.md`.
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
 other projects. The first version is spec `docs/specs/0001-film-search.md`.
-Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results. Both are
-implemented. Spec `docs/specs/0003-results-page.md`, a public page with the results, is accepted; its task list shows
-what is built. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
+Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results, and spec
+`docs/specs/0003-results-page.md` a public page with those results, <https://maciej-jedral.github.io/filmseek/>. All three are
+implemented. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
 measured but not the default, because it raised semantic recall@10 by 0.04 and the rule asks for 0.05, and the
 judges found no clear winner; only the search tests use it. The vector index (T8) is not kept either: it made
 hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and removes it again.
@@ -34,7 +34,8 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
   or a build tool. Every number, and every sentence that names a winner, must come from the saved files. A new kind of
   search or pair must also be added to the lists in `page/data.js`.
 - `docker compose run --rm --no-deps -p 127.0.0.1:8200:8200 app python -m http.server 8200 -d evaluation` serves that
-  page on port 8200.
+  page on port 8200. A change under `evaluation/` that reaches `main` is published by
+  `.github/workflows/pages.yml`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
