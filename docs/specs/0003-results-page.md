@@ -1,8 +1,8 @@
 # 0003. Results page
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2027-01-01
-- **Implemented in:** —
+- **Implemented in:** [#24](https://github.com/maciej-jedral/filmseek/pull/24), [#25](https://github.com/maciej-jedral/filmseek/pull/25), [#26](https://github.com/maciej-jedral/filmseek/pull/26), [#27](https://github.com/maciej-jedral/filmseek/pull/27)
 
 ## Problem
 
@@ -136,4 +136,4 @@ One PR each, ending with the tour described in `AGENTS.md`.
       `AGENTS.md`.
 - [x] T2. The page: the answer, films found, the judge's results, speed, and how far to trust it (R5-R11).
 - [x] T3. The page: all queries with their details (R5, R8, R11).
-- [ ] T4. Publish it, and shorten the README (R12, R13). Spec → Implemented.
+- [x] T4. Publish it, and shorten the README (R12, R13). Spec → Implemented.

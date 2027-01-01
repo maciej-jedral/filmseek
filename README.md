@@ -3,6 +3,8 @@
 Search films by meaning: describe a plot in your own words and find the film. A learning and portfolio
 project in Python, comparing keyword, semantic and hybrid search over about 42,000 film plots.
 
+**[See which search works best](https://maciej-jedral.github.io/filmseek/)**: a page with charts, and every query with the films that each search found.
+
 For example, these are the first five films for "toys come alive when their owner leaves the room":
 
 | | Keyword | Semantic | Hybrid |
@@ -65,7 +67,7 @@ Two tests compare the searches, each with its own 30 queries: descriptions of a 
 - **Judge found films:** an LLM reads the top tens of two searches, without knowing which search made which, and picks
   the better one. It judges twice, with the two lists swapped, and a search wins only if it is picked both times.
 
-The first test:
+The first test. The chunked searches split long plots into pieces, because the model reads only the start of a long text:
 
 | Search | Recall@10 | MRR@10 | Median time |
 |---|---|---|---|
@@ -75,52 +77,13 @@ The first test:
 | semantic, chunked | 0.27 | 0.26 | 150 ms |
 | hybrid, chunked | 0.40 | 0.31 | 406 ms |
 
-Recall@10 again, for each kind of query:
-
-| Search | Plot descriptions | Exact names | Themes |
-|---|---|---|---|
-| keyword | 0.00 | 0.82 | 0.05 |
-| semantic | 0.00 | 0.47 | 0.22 |
-| **hybrid** (the default) | 0.00 | 0.90 | 0.19 |
-| semantic, chunked | 0.00 | 0.57 | 0.24 |
-| hybrid, chunked | 0.00 | 1.00 | 0.19 |
-
-The second test:
-
-| Pair | First wins | Second wins | Ties | Result |
-|---|---|---|---|---|
-| keyword against semantic | 4 | 14 | 12 | semantic is better |
-| keyword against hybrid | 4 | 16 | 10 | hybrid is better |
-| semantic against hybrid | 8 | 7 | 15 | no clear winner |
-| semantic against semantic, chunked | 2 | 2 | 26 | no clear winner |
-| hybrid against hybrid, chunked | 1 | 3 | 26 | no clear winner |
-| semantic, chunked against hybrid, chunked | 8 | 8 | 14 | no clear winner |
-
 Semantic and hybrid search are both clearly better than keyword search in the second test; between the two there is no
 clear winner. Hybrid is the default because it also finds more expected films than either, mainly because it is better
 at exact names. It is slower than keyword or semantic search alone, and it needs the embeddings.
 
-**Chunking helped a little.** The model reads only the start of a long plot, and 28% of the plots are too long for it. The
-chunked searches split those into overlapping pieces, and a film ranks by its best piece. Semantic search then
-found expected films for two more queries, and hybrid search for one more. That is less than the gain we had asked for
-before measuring, so the default still uses whole plots. In the second test, chunking made no clear difference: 26 of
-the 30 queries are ties, for semantic and for hybrid search.
-
-**A vector index helped too little.** Semantic search compares the query with every film. An index (HNSW) looks at only a
-part of them, which is faster but can miss some:
-
-| Search | Exact | With the index | Change | Same top ten |
-|---|---|---|---|---|
-| semantic | 120 ms | 102 ms | -15% | 97% |
-| **hybrid** (the default) | 405 ms | 367 ms | -10% | 98% |
-| semantic, chunked | 150 ms | 105 ms | -30% | 98% |
-| hybrid, chunked | 406 ms | 372 ms | -8% | 97% |
-
-Before measuring, we had asked for 20% less time on the default search, so the API stays exact. Comparing 42,000 vectors is
-already fast, and hybrid search spends most of its time on the keyword part.
-
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
-large differences. [The search tests](evaluation/README.md) has the details, the limits and every verdict.
+large differences. [The results page](https://maciej-jedral.github.io/filmseek/) shows both tests in full, and [the search tests](evaluation/README.md) explains
+how they work and what their limits are.
 
 ### What was learned
 
@@ -131,7 +94,9 @@ large differences. [The search tests](evaluation/README.md) has the details, the
   themes. Hybrid search is good at names and nearly as good as semantic search at themes, though no search finds most of
   the expected films there.
 - **The usual improvements have to earn their place.** Chunking and a vector index are common advice, but with these films
-  and this model neither gained enough. Setting the limits before measuring made it easy to leave them out.
+  and this model neither gained enough: [pieces](evaluation/README.md#whole-plots-or-pieces) found a few more expected
+  films, and [the index](evaluation/README.md#with-a-vector-index) saved 10% of the time. Setting the limits before
+  measuring made it easy to leave them out.
 - **One test is not enough.** Keyword search finds more expected films than semantic search, but the judge
   prefers the results of semantic search.
 - **Measuring time is easy to get wrong.** An earlier run showed the index saving 26% on hybrid search, because the laptop

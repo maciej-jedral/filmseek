@@ -1,0 +1,37 @@
+name: Publish the results page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - evaluation/**
+      - .github/workflows/pages.yml
+  # Also by hand, from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  # Lets GitHub Pages check that the files come from this workflow.
+  id-token: write
+
+# One at a time. A run that has started is never cancelled halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      # The folder is the website as it is, so there is nothing to build.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: evaluation
+      - id: deployment
+        uses: actions/deploy-pages@v5
