@@ -72,7 +72,7 @@ def outcome(films: list[int], total_ms: float) -> Outcome:
         score=Score(0, 0),
         precision=0,
         top=[FilmTitle(id, str(id)) for id in films],
-        missed=[],
+        expected=[],
         embedding_ms=0,
         database_ms=total_ms,
     )

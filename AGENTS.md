@@ -35,9 +35,11 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
 - `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
 - `docker compose run --rm app filmseek evaluate` measures every kind of search. Never reword
   a query or change its expected films.
-  `evaluate --save` rewrites `evaluation/find-expected-films/results/`, one file per kind of search, and
-  `evaluation/judge-found-films/results/`, one file per pair of searches. Each step that changes the search
-  saves again and lists a new file in `evaluation/README.md`.
+  `evaluate --save` rewrites the files of the current embedding model: one per kind of search in
+  `evaluation/find-expected-films/results/<model>/`, and one per pair of searches in
+  `evaluation/judge-found-films/results/<model>/`. Keyword search uses no model, so its one file is
+  `evaluation/find-expected-films/results/keyword.json`. `evaluation/models.json` lists the saved models.
+  Each step that changes the search saves again and lists a new file in `evaluation/README.md`.
 - `docker compose run --rm app filmseek judge-found-films prepare` and `record` are steps of the judging, which
   `evaluation/README.md` describes. Only `record` writes `judge-answers.yaml`; never edit it by hand.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,

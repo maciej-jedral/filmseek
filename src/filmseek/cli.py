@@ -42,6 +42,8 @@ from filmseek.evaluation.judging import JudgingError, prepare, record
 from filmseek.evaluation.results import (
     EXPECTED_FILMS_RESULTS,
     FOUND_FILMS_RESULTS,
+    MODELS_FILE,
+    add_model,
     save_comparisons,
     save_results,
 )
@@ -192,6 +194,8 @@ def run_evaluate(save: bool) -> None:
         now = datetime.now(UTC)
         files = save_results(EXPECTED_FILMS_RESULTS, now, films, embedder.model, outcomes)
         files += save_comparisons(FOUND_FILMS_RESULTS, now, films, embedder.model, verdicts)
+        # Last, so that the list never names a model whose files are not there.
+        add_model(MODELS_FILE, embedder.model)
         print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
 
 
