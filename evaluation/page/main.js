@@ -1,7 +1,7 @@
 // Loads the files, fills the page, and draws the charts again when a switch changes.
 
 import { answer } from "./answer.js";
-import { foundChart, indexTable, judgeChart, modelsChart, runs, scoresTable, speedChart } from "./charts.js";
+import { foundChart, indexTable, judgeChart, judgeNote, modelsChart, runs, scoresTable, speedChart } from "./charts.js";
 import { loadAll } from "./data.js";
 import { allQueries } from "./queries.js";
 
@@ -17,6 +17,7 @@ function drawOnce(data) {
   byId("answer").replaceChildren(...answer(data));
 
   byId("models-chart").replaceChildren(...modelsChart(data));
+  byId("judge-note").replaceChildren(...judgeNote(data));
   byId("queries").replaceChildren(...allQueries(data));
 
   const { items, warning } = runs(data);

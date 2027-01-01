@@ -72,7 +72,8 @@ function conclusion({ clear_winner: winner, queries, tallies }, names) {
   const missing = tallies.overall.not_judged;
   // The files have no winner in both cases, but "no clear winner" would be wrong while judging goes on.
   if (missing > 0) return `Not fully judged yet: ${missing} of ${queries.length} missing`;
-  return winner === null ? "No clear winner" : `${names[winner]} is better`;
+  // judgeNote explains the asterisk.
+  return winner === null ? "No clear winner*" : `${names[winner]} is better`;
 }
 
 /** One pair of searches: wins of the first, ties, and wins of the second. The names and colours are by search. */
@@ -143,6 +144,35 @@ export function modelsChart(data) {
       ];
     }),
   ];
+}
+
+/** How often luck alone gives a split at least this uneven: the sign test, as in clear_winner in Python. */
+function chanceOfLuck({ first_wins: first, second_wins: second }) {
+  const wins = first + second;
+  // ways is how many of the 2^wins equally likely outcomes give one side exactly this number of wins.
+  let ways = 1;
+  let sum = 0;
+  for (let count = 0; count <= Math.min(first, second); count += 1) {
+    sum += ways;
+    ways = (ways * (wins - count)) / (count + 1);
+  }
+  // Twice, because luck could favour either side.
+  return Math.min(1, (2 * sum) / 2 ** wins);
+}
+
+/** What the asterisk after "No clear winner" means, with the comparison of the models as the example. */
+export function judgeNote(data) {
+  const examples = data.acrossModels
+    .filter(({ clear_winner: winner, tallies }) => winner === null && tallies.overall.not_judged === 0)
+    .map(({ search, tallies }) => {
+      const { first_wins: first, second_wins: second } = tallies.overall;
+      const chance = percent(chanceOfLuck(tallies.overall));
+      return ` For the two models in ${SEARCH_NAMES[search].toLowerCase()} search (${first} against ${second}), it is ${chance}.`;
+    });
+  const rule =
+    "* Without counting ties, luck alone would give a difference at least this large 5% of the time or more. " +
+    "We name a winner only below 5%, a common limit in research (p < 0.05).";
+  return [element("p", {}, element("small", {}, rule, ...examples))];
 }
 
 export function speedChart(data, showChunked) {
