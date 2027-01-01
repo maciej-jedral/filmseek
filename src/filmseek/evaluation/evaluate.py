@@ -24,10 +24,18 @@ type Search = Callable[[psycopg.Connection, Embedder, str, int], list[SearchResu
 VARIANTS: dict[str, Search] = {
     "keyword": lambda connection, _embedder, query, limit: keyword_search(connection, query, limit),
     "semantic": semantic_search,
+    "semantic-indexed": partial(semantic_search, indexed=True),
     "hybrid": hybrid_search,
+    "hybrid-indexed": partial(hybrid_search, indexed=True),
     "semantic-chunked": partial(semantic_search, table="film_chunk_embeddings"),
+    "semantic-chunked-indexed": partial(
+        semantic_search, table="film_chunk_embeddings", indexed=True
+    ),
     "hybrid-chunked": partial(hybrid_search, table="film_chunk_embeddings"),
+    "hybrid-chunked-indexed": partial(hybrid_search, table="film_chunk_embeddings", indexed=True),
 }
+# Each search that uses a vector index, with the exact search that it should agree with.
+INDEXED = {name: name.removesuffix("-indexed") for name in VARIANTS if name.endswith("-indexed")}
 
 
 class QueriesError(Exception):
@@ -166,34 +174,67 @@ def evaluate(
     search: Search,
 ) -> list[Outcome]:
     """Run every query through one kind of search."""
-    # The first search loads the model and fills the database's cache, so it is not timed.
-    search(connection, embedder, "warm-up", TOP)
+    return evaluate_all(connection, embedder, queries, {"search": search})["search"]
 
-    outcomes: list[Outcome] = []
+
+def evaluate_all(
+    connection: psycopg.Connection,
+    embedder: Embedder,
+    queries: dict[str, list[TestQuery]],
+    searches: dict[str, Search],
+) -> dict[str, list[Outcome]]:
+    """Run every query through several kinds of search, and return the outcomes of each by name.
+
+    All of them run one query before the next one starts. If the computer is busy for a while, that
+    slows them all, and not only the one being measured.
+    """
+    # The first search loads the model and fills the database's cache, so it is not timed.
+    for search in searches.values():
+        search(connection, embedder, "warm-up", TOP)
+
+    outcomes: dict[str, list[Outcome]] = {name: [] for name in searches}
+    names = list(searches)
     for category, group in queries.items():
         for test in group:
-            timed = TimedEmbedder(embedder)
-            start = time.perf_counter()
-            results = search(connection, timed, test.query, TOP)
-            seconds = time.perf_counter() - start
-
-            top = [film_title(result) for result in results]
-            found = [film.id for film in top]
-            outcomes.append(
-                Outcome(
-                    category=category,
-                    query=test.query,
-                    score=score(found, set(test.films)),
-                    precision=len(test.films.keys() & found) / TOP,
-                    top=top,
-                    missed=[
-                        FilmTitle(id, title) for id, title in test.films.items() if id not in found
-                    ],
-                    embedding_ms=timed.seconds * 1000,
-                    database_ms=(seconds - timed.seconds) * 1000,
-                )
-            )
+            for name in names:
+                outcome = run_query(connection, embedder, category, test, searches[name])
+                outcomes[name].append(outcome)
+            # The other way round next time, because a search can profit from the one before it.
+            names.reverse()
     return outcomes
+
+
+def run_query(
+    connection: psycopg.Connection,
+    embedder: Embedder,
+    category: str,
+    test: TestQuery,
+    search: Search,
+) -> Outcome:
+    timed = TimedEmbedder(embedder)
+    start = time.perf_counter()
+    results = search(connection, timed, test.query, TOP)
+    seconds = time.perf_counter() - start
+
+    top = [film_title(result) for result in results]
+    found = [film.id for film in top]
+    return Outcome(
+        category=category,
+        query=test.query,
+        score=score(found, set(test.films)),
+        precision=len(test.films.keys() & found) / TOP,
+        top=top,
+        missed=[FilmTitle(id, title) for id, title in test.films.items() if id not in found],
+        embedding_ms=timed.seconds * 1000,
+        database_ms=(seconds - timed.seconds) * 1000,
+    )
+
+
+def agreement(exact: list[Outcome], indexed: list[Outcome]) -> float:
+    """The share of exact search's top tens that the search with an index found as well."""
+    pairs = list(zip(exact, indexed, strict=True))
+    same = sum(len(set(first.top) & set(second.top)) for first, second in pairs)
+    return same / sum(len(first.top) for first, _ in pairs)
 
 
 class HasCategory(Protocol):

@@ -10,6 +10,8 @@ services:
       - "127.0.0.1:5442:5432"
     volumes:
       - database:/var/lib/postgresql
+    # Workers that build a vector index together share memory, and Docker's default is only 64 MB.
+    shm_size: 512mb
     healthcheck:
       # Over TCP, because the temporary server that runs during first-time setup listens only on a socket.
       test: pg_isready -h 127.0.0.1 -U filmseek -d filmseek

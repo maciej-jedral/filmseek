@@ -12,7 +12,8 @@ other projects. The first version is spec `docs/specs/0001-film-search.md`; its 
 Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results; all its
 tasks are done. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
 measured but not the default, because it raised semantic recall@10 by 0.04 and the rule asks for 0.05, and the
-judges found no clear winner; only the search tests use it.
+judges found no clear winner; only the search tests use it. The vector index (T8) is not kept either: it made
+hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and removes it again.
 
 ## Code and commands
 
@@ -25,7 +26,7 @@ judges found no clear winner; only the search tests use it.
     It never imports from `evaluation/`.
   - `evaluation/`: `evaluate.py` measures; `results.py` saves the results. The judge-found-films test:
     `judge_found_films.py` compares searches and counts verdicts; `judging.py` writes the judges' packets and
-    records their answers.
+    records their answers. `vector_index.py` builds the temporary vector indexes.
 - `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
   `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.

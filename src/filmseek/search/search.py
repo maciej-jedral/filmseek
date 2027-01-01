@@ -13,6 +13,10 @@ HYBRID_DEPTH = 100
 # The usual constant of reciprocal rank fusion. The larger it is, the less the very first places
 # count, and the more it counts that both searches found a film.
 RANK_CONSTANT = 60
+# How many candidates a search of the vector index keeps while it looks around. More candidates miss
+# fewer films and take longer. Of exact search's top ten, 600 finds about 98%, and pgvector's
+# default of 40 only about 69%.
+INDEX_CANDIDATES = 600
 
 
 class SearchMode(StrEnum):
@@ -75,10 +79,13 @@ def semantic_search(
     query: str,
     limit: int,
     table: EmbeddingTable = "film_embeddings",
+    indexed: bool = False,
 ) -> list[SearchResult]:
     """Find the films whose title and plot are closest in meaning to the query, best first.
 
-    The table decides whether that means the plot as a whole or its best piece.
+    The table decides whether that means the plot as a whole or its best piece. By default the query
+    is compared with every film. With `indexed`, Postgres can use a vector index, if there is one:
+    that is faster, but can miss films.
     """
     missing = count_missing_embeddings(connection, embedder.model, table)
     if missing:
@@ -87,6 +94,9 @@ def semantic_search(
         )
 
     vector = embedder.embed_query(query)
+    if indexed:
+        return nearest_by_index(connection, vector, embedder.model, limit, table)
+
     with connection.cursor(row_factory=class_row(SearchResult)) as cursor:
         # <=> is cosine distance: 0 for the same direction. The score is 1 - distance, so that, as
         # with keywords, higher is better. min() picks a film's closest piece; a whole plot is one.
@@ -109,17 +119,69 @@ def semantic_search(
         return cursor.fetchall()
 
 
+def nearest_by_index(
+    connection: psycopg.Connection,
+    vector: list[float],
+    model: str,
+    limit: int,
+    table: EmbeddingTable,
+) -> list[SearchResult]:
+    """Find the films closest to the vector with a query that can use a vector index."""
+    # An index gives the nearest rows, and several can be pieces of one film. So ask for more rows
+    # than films, and for twice as many again while that is not enough.
+    rows = limit * 2
+    while True:
+        # Both settings last until the end of the transaction. An iterative scan keeps looking when
+        # the first candidates are fewer than the rows asked for.
+        with connection.transaction():
+            connection.execute(
+                "SELECT set_config('hnsw.ef_search', %s, true)", (str(INDEX_CANDIDATES),)
+            )
+            connection.execute("SET LOCAL hnsw.iterative_scan = strict_order")
+            nearest = connection.execute(
+                f"""
+                SELECT film_id, embedding <=> %(vector)s::vector AS distance
+                FROM {table}
+                WHERE model = %(model)s
+                ORDER BY distance
+                LIMIT %(rows)s
+                """,
+                {"vector": vector, "model": model, "rows": rows},
+            ).fetchall()
+
+        # The rows are sorted, so the first one of a film is its closest piece.
+        distances: dict[int, float] = {}
+        for film_id, distance in nearest:
+            distances.setdefault(film_id, distance)
+        if len(distances) >= limit or len(nearest) < rows:
+            break
+        rows *= 2
+
+    best = sorted(distances.items(), key=lambda film: (film[1], film[0]))[:limit]
+    with connection.cursor(row_factory=class_row(SearchResult)) as cursor:
+        cursor.execute(
+            """
+            SELECT id, title, year, genres, left(plot, 200) AS excerpt, 1 - distance AS score
+            FROM unnest(%s::integer[], %s::float8[]) AS best (id, distance) JOIN films USING (id)
+            ORDER BY distance, id
+            """,
+            ([film_id for film_id, _ in best], [distance for _, distance in best]),
+        )
+        return cursor.fetchall()
+
+
 def hybrid_search(
     connection: psycopg.Connection,
     embedder: Embedder,
     query: str,
     limit: int,
     table: EmbeddingTable = "film_embeddings",
+    indexed: bool = False,
 ) -> list[SearchResult]:
     """Merge the best films of keyword and semantic search, best first."""
     # Always 100 of each, whatever the limit: a film that is 40th in both lists can beat one that
     # is first in only one of them.
-    by_meaning = semantic_search(connection, embedder, query, HYBRID_DEPTH, table)
+    by_meaning = semantic_search(connection, embedder, query, HYBRID_DEPTH, table, indexed)
     by_keyword = keyword_search(connection, query, HYBRID_DEPTH)
     return fuse([by_keyword, by_meaning])[:limit]
 

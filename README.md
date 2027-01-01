@@ -47,11 +47,11 @@ The first test:
 
 | Search | Recall@10 | MRR@10 | Median time |
 |---|---|---|---|
-| keyword | 0.29 | 0.20 | 131 ms |
-| semantic | 0.23 | 0.25 | 101 ms |
-| **hybrid** (the default) | 0.36 | 0.29 | 406 ms |
-| semantic, chunked | 0.27 | 0.26 | 107 ms |
-| hybrid, chunked | 0.40 | 0.31 | 411 ms |
+| keyword | 0.29 | 0.20 | 237 ms |
+| semantic | 0.23 | 0.25 | 120 ms |
+| **hybrid** (the default) | 0.36 | 0.29 | 405 ms |
+| semantic, chunked | 0.27 | 0.26 | 150 ms |
+| hybrid, chunked | 0.40 | 0.31 | 406 ms |
 
 The second test:
 
@@ -73,6 +73,19 @@ chunked searches split those into overlapping pieces, and a film ranks by its be
 found expected films for two more queries, and hybrid search for one more. That is less than the gain we had asked for
 before measuring, so the default still uses whole plots. In the second test, chunking made no clear difference: 26 of
 the 30 queries are ties, for semantic and for hybrid search.
+
+**A vector index helped too little.** Semantic search compares the query with every film. An index (HNSW) looks at only a
+part of them, which is faster but can miss some:
+
+| Search | Exact | With the index | Change | Same top ten |
+|---|---|---|---|---|
+| semantic | 120 ms | 102 ms | -15% | 97% |
+| **hybrid** (the default) | 405 ms | 367 ms | -10% | 98% |
+| semantic, chunked | 150 ms | 105 ms | -30% | 98% |
+| hybrid, chunked | 406 ms | 372 ms | -8% | 97% |
+
+Before measuring, we had asked for 20% less time on the default search, so the API stays exact. Comparing 42,000 vectors is
+already fast, and hybrid search spends most of its time on the keyword part.
 
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
 large differences. [The search tests](evaluation/README.md) has the details, the limits and every verdict.

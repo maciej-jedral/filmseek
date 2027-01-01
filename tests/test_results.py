@@ -115,10 +115,14 @@ def test_the_command_prints_the_report_and_saves_only_when_asked(
     assert "semantic search, 2 queries" in capsys.readouterr().out
     files = sorted((project / "results").iterdir())
     assert [file.name for file in files] == [
+        "hybrid-chunked-indexed.json",
         "hybrid-chunked.json",
+        "hybrid-indexed.json",
         "hybrid.json",
         "keyword.json",
+        "semantic-chunked-indexed.json",
         "semantic-chunked.json",
+        "semantic-indexed.json",
         "semantic.json",
     ]
 

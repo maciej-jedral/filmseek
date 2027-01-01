@@ -9,15 +9,19 @@ from filmseek.evaluation.evaluate import (
     Outcome,
     QueriesError,
     Score,
+    Search,
     TestQuery,
     check_films_exist,
     evaluate,
+    evaluate_all,
     read_queries,
     recall,
     reciprocal_rank,
     summarise,
 )
 from filmseek.search.embed import embed_films
+from filmseek.search.embedder import Embedder
+from filmseek.search.search import SearchResult
 from tests.fake_embedder import FakeEmbedder
 
 
@@ -64,6 +68,28 @@ def test_each_kind_of_search_is_measured(
     assert FilmTitle(3, "Last Train") in semantic[1].top
     assert all(outcome.embedding_ms == 0 for outcome in keyword)
     assert all(outcome.embedding_ms > 0 and outcome.database_ms > 0 for outcome in semantic)
+
+
+def test_searches_take_turns_and_swap_their_order(
+    migrated: psycopg.Connection, embedder: FakeEmbedder
+) -> None:
+    calls: list[tuple[str, str]] = []
+
+    def search_named(name: str) -> Search:
+        def search(
+            _connection: psycopg.Connection, _embedder: Embedder, query: str, _limit: int
+        ) -> list[SearchResult]:
+            calls.append((query, name))
+            return []
+
+        return search
+
+    queries = {"plot": [TestQuery(query=query, films={1: "The Seal"}) for query in ("q1", "q2")]}
+    searches = {"a": search_named("a"), "b": search_named("b")}
+    outcomes = evaluate_all(migrated, embedder, queries, searches)
+
+    assert calls[2:] == [("q1", "a"), ("q1", "b"), ("q2", "b"), ("q2", "a")]
+    assert [outcome.query for outcome in outcomes["b"]] == ["q1", "q2"]
 
 
 def outcome(category: str, score: Score, database_ms: float, missed: list[str]) -> Outcome:
