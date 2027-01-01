@@ -1,7 +1,7 @@
 {
   "first": "hybrid",
   "second": "hybrid@voyage-4-large",
-  "saved_at": "2027-01-01T18:21:12+00:00",
+  "saved_at": "2027-01-01T18:44:59+00:00",
   "films": 41892,
   "embedding_models": [
     "BAAI/bge-small-en-v1.5",
@@ -10,38 +10,47 @@
   "clear_winner": null,
   "tallies": {
     "overall": {
-      "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 30
+      "first_wins": 4,
+      "second_wins": 11,
+      "ties": 15,
+      "not_judged": 0
     },
     "plot": {
       "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 10
+      "second_wins": 4,
+      "ties": 6,
+      "not_judged": 0
     },
     "exact": {
-      "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 10
+      "first_wins": 1,
+      "second_wins": 3,
+      "ties": 6,
+      "not_judged": 0
     },
     "theme": {
-      "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 10
+      "first_wins": 3,
+      "second_wins": 4,
+      "ties": 3,
+      "not_judged": 0
     }
   },
-  "rounds_agree": 0,
-  "judged_in_two_rounds": 0,
+  "rounds_agree": 24,
+  "judged_in_two_rounds": 30,
   "queries": [
     {
       "category": "plot",
       "query": "a handful of people on the frozen continent are all that is left after a stolen germ wipes out mankind",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about survivors in Antarctica after a stolen germ kills mankind, and the nearest one, Where Have All The People Gone?, is near the top of both."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film about survivors of a germ in Antarctica, and both have the loosely related Where Have All The People Gone? and Ice People in the first two places."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -132,8 +141,17 @@
     {
       "category": "plot",
       "query": "grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on his life policy",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film in either list has children hiding a supposedly drowned father for his insurance; Hook, Line & Sinker shares only the faked death, and Dad and A Boy Called Dad share only the word."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Neither list has the film described, but Hook, Line & Sinker in third place is about a faked death for a life insurance payout, while films such as A Boy Called Dad and Dad only share words with the query."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -224,8 +242,17 @@
     {
       "category": "plot",
       "query": "a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about a retired sports hero who pretends to lose his ID to avoid his son's sick mother, and near matches such as Playing for Keeps and El Hijo del crack share only the ageing athlete with a son."
+        },
+        {
+          "answer": "tie",
+          "reason": "No film in either list has a retired sports hero who pretends to lose his ID, and Playing for Keeps and El Hijo del crack share only a former or aging athlete with a son."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -316,8 +343,17 @@
     {
       "category": "plot",
       "query": "two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Both lists put See No Evil, Hear No Evil first and have Andipatti Arasampatti, the other film that fits, near the bottom at almost the same place."
+        },
+        {
+          "answer": "tie",
+          "reason": "Both lists start with See No Evil, Hear No Evil and have the other fitting film, Andipatti Arasampatti, near the bottom at almost the same place."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -408,8 +444,17 @@
     {
       "category": "plot",
       "query": "a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about a jilted woman who ruins a pilot and then employs him; La Femme de l'aviateur and La Guêpe only share a pilot with the query."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about a jilted Frenchwoman who ruins a flyer's career and then employs him."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -500,8 +545,17 @@
     {
       "category": "plot",
       "query": "a woman spends years proving that the charmer who shared her home killed her elderly relative",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Citizen Jane, about a woman who works for 13 years to convict her charming boyfriend of her aunt's murder, is the film described, and only one list has it, in fifth place."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Citizen Jane is exactly the described film, about a woman who spends years proving that her charming boyfriend killed her aunt, and the other list does not have it."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -592,8 +646,17 @@
     {
       "category": "plot",
       "query": "a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Even Pigeons Go To Heaven is exactly the film described and is in fourth place, while the other list does not have it at all."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Even Pigeons Go To Heaven is exactly the described film and stands fourth, while the other list does not have it."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -684,8 +747,17 @@
     {
       "category": "plot",
       "query": "an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her husband",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Neither has the film described, but The Bridal Chair, about a disabled woman engaged to a lord who is tempted to leave her, comes close to the situation, while nothing in the other results does."
+        },
+        {
+          "answer": "tie",
+          "reason": "No film in either list has an officer who lets a disabled aristocrat believe in marriage out of pity; The Bridal Chair shares only a disabled woman with a fiancé, who is faithful to her."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -776,8 +848,17 @@
     {
       "category": "plot",
       "query": "con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects to meet",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks is exactly the film described, and only one list has it, in sixth place."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks is exactly the described film, and the other list does not have it."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -868,8 +949,17 @@
     {
       "category": "plot",
       "query": "a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Ad-lib Night, where a girl stands in for a dying man's estranged daughter, is very close to the query and is missing from the other results, while both have Dulhan Wahi Jo Piya Man Bhaye."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Ad-lib Night, about a girl who stands in for a dying man's estranged daughter, is by far the closest film to the query, and the other list has nothing like it beyond Dulhan Wahi Jo Piya Man Bhaye, which both share."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -960,8 +1050,17 @@
     {
       "category": "exact",
       "query": "Knights who say Ni",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film with the knights who say Ni, and both offer nearly the same other knight films, such as Gawain and the Green Knight and Knighty Knight Bugs."
+        },
+        {
+          "answer": "tie",
+          "reason": "The query quotes Monty Python and the Holy Grail, which neither list has, and both offer mostly the same other knight films, such as Gawain and the Green Knight and Knighty Knight Bugs."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1052,8 +1151,17 @@
     {
       "category": "exact",
       "query": "Valletta",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Both lists have the same four films set in Valletta or Malta, Malta Story, Final Justice, Hell Boats and The Mackintosh Man, in almost the same places."
+        },
+        {
+          "answer": "tie",
+          "reason": "Both lists have the same four films set in Valletta or Malta, Malta Story, Hell Boats, Final Justice and The Mackintosh Man, at nearly the same places."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1144,8 +1252,17 @@
     {
       "category": "exact",
       "query": "planet Sakaar",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Planet Hulk, in first place, is set on the planet Sakaar, and no film in the other list is."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Planet Hulk, which takes place on Sakaar, is in first place, and the other list does not have it."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1236,8 +1353,17 @@
     {
       "category": "exact",
       "query": "motocross race",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Both lists have Motocrossed, C.C. and Company, Spetters and Free Style, but only one adds You're a Good Sport, Charlie Brown, whose plot centres on a motocross race."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Motocrossed, C.C. and Company, Spetters and Free Style are in both lists, but only this one adds You're a Good Sport, Charlie Brown, which is largely about a motocross race."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1328,8 +1454,17 @@
     {
       "category": "exact",
       "query": "Captain Chaos",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film with a character called Captain Chaos, only films that share one of the two words, such as Captain Jack and Quiet Chaos."
+        },
+        {
+          "answer": "tie",
+          "reason": "No film in either list has a character or a title called Captain Chaos, only other captains such as Captain Jack and unrelated titles such as Quiet Chaos."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1420,8 +1555,17 @@
     {
       "category": "exact",
       "query": "Bungle Bungles",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film is about the Bungle Bungles, and the films with bungling characters, such as The Masquerader, Homegrown and If You Go Down in the Woods Today, are mostly found by both."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about the Bungle Bungles or with that title, only bungling characters in films such as The Masquerader and Homegrown, which both lists have."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1512,8 +1656,17 @@
     {
       "category": "exact",
       "query": "Tommy Gnosis",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film with the character Tommy Gnosis, only unrelated films about other people called Tommy, such as His Royal Highness and Tailspin Tommy."
+        },
+        {
+          "answer": "tie",
+          "reason": "No film in either list has a character called Tommy Gnosis, only other people called Tommy, as in The Tommy Steele Story and Tailspin Tommy."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1604,8 +1757,17 @@
     {
       "category": "exact",
       "query": "Texas Western Miners",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid",
+      "rounds": [
+        {
+          "answer": "hybrid",
+          "reason": "Glory Road, in second place, is exactly about the Texas Western Miners basketball team, and the other list misses it and has only Texas-themed westerns and dramas."
+        },
+        {
+          "answer": "hybrid",
+          "reason": "Glory Road, in second place, is about the Texas Western Miners basketball team that the query names, and the other list has only westerns and other films set in Texas."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1696,8 +1858,17 @@
     {
       "category": "exact",
       "query": "Largo al factotum",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "The Barber of Seville and The Cat Above and the Mouse Below both feature the aria Largo al factotum itself, while the other list only matches the word in the title of Factotum."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "The Barber of Seville in first place and The Cat Above and the Mouse Below both feature the aria being sung, while the other list has no film with it."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1788,8 +1959,17 @@
     {
       "category": "exact",
       "query": "Loch Ness monster",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "hybrid",
+          "reason": "Both lists start with the same four Loch Ness films, but The Water Horse: Legend of the Deep follows directly in fifth place instead of coming seventh after two unrelated monster films."
+        },
+        {
+          "answer": "tie",
+          "reason": "Both lists have the same five Loch Ness films with the same first four, and only The Water Horse stands slightly lower in one of them."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1880,8 +2060,17 @@
     {
       "category": "theme",
       "query": "childhood friends who have grown apart and no longer know what to say to each other",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Friend, Grown Ups, Fan Chan and See You are all about childhood friends who were separated or drifted apart, while the other list has little beyond Ten Year, Cherries and Clover and the shared My Friend Pinto."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Friend, Grown Ups and Fan Chan, in the first three places, all follow childhood friends whose lives went separate ways, while the other list has only Ten Year, My Friend Pinto and Cherries and Clover as looser matches among films that do not fit."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -1972,8 +2161,17 @@
     {
       "category": "theme",
       "query": "the quiet grief of parents after the death of their child",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Each list has one film about parents grieving for a child: Antichrist is placed higher but turns into violent horror, while After Jimmy fits the query better but comes only ninth."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "After Jimmy, though only in ninth place, is just the drama of grieving parents that the query asks for, while Antichrist starts from the death of a child but turns into violent horror, far from quiet grief."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2064,8 +2262,17 @@
     {
       "category": "theme",
       "query": "finding a new purpose in life after retirement",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid",
+      "rounds": [
+        {
+          "answer": "hybrid",
+          "reason": "Both lists have The Salt of Life and About Schmidt, but this one ranks both higher and adds Father of the Bride Part II, about a man starting again as a parent just before retirement."
+        },
+        {
+          "answer": "hybrid",
+          "reason": "The Salt of Life comes first and About Schmidt sixth, while the other list has the same two films about retirement lower, in second and ninth place."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2156,8 +2363,17 @@
     {
       "category": "theme",
       "query": "greed slowly turns friends against each other",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid",
+      "rounds": [
+        {
+          "answer": "hybrid",
+          "reason": "Lak Yawm Ya Zalem, about a greedy man who betrays his friend, and Sour Grapes both fit, while the other list has only Sour Grapes as a clear match."
+        },
+        {
+          "answer": "hybrid",
+          "reason": "Lak Yawm Ya Zalem has a greedy man betraying his friend, Mon Meilleur Ami a bet that threatens a friendship, and Sour Grapes a feud over money, while the other list has only Sour Grapes that clearly fits."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2248,8 +2464,17 @@
     {
       "category": "theme",
       "query": "the children of immigrants, torn between their parents' traditions and the life around them",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "The Namesake and Land Gold Women are exactly about children of immigrants caught between two cultures, and Based Down South is close, while the other list has only the loosely related Festival of Lights and Children of Invention."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "The Namesake and Land Gold Women are exactly about immigrants' children caught between two cultures, and Based Down South is close, while the other list has only looser matches such as Festival of Lights and Children of the Stork."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2340,8 +2565,17 @@
     {
       "category": "theme",
       "query": "the loneliness of a long journey through space",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid",
+      "rounds": [
+        {
+          "answer": "hybrid",
+          "reason": "Love, about an astronaut stranded alone in orbit, and Solaris, about an isolated and haunted space station crew, capture loneliness in space, while the other list shares only Airlock Or How To Say Goodbye In Space and otherwise has space adventures."
+        },
+        {
+          "answer": "hybrid",
+          "reason": "Love, about an astronaut stranded alone in orbit, and Solaris fit the loneliness of space closely, while the other list shares Airlock Or How To Say Goodbye In Space but adds mostly adventures such as Space Battleship Yamato and Journey to Saturn."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2432,8 +2666,17 @@
     {
       "category": "theme",
       "query": "a small town where everybody keeps the same guilty secret",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Each has one partial match in the middle, Wilby Wonderful with its town full of secrets and The Secret of Convict Lake with its settlers who together hide the truth from the sheriff, and the rest do not fit."
+        },
+        {
+          "answer": "hybrid",
+          "reason": "The Secret of Convict Lake ends with a whole small settlement agreeing to hide a killing from the sheriff, which is closer to a shared guilty secret than the separate private secrets in Wilby Wonderful."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2524,8 +2767,17 @@
     {
       "category": "theme",
       "query": "the guilt of a soldier who came home when his comrades did not",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Both lists have Alive and the 2006 Home of the Brave, but only this one also has the 1949 Home of the Brave, about a veteran racked with guilt over the death of his friend."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Alive and both films called Home of the Brave deal with soldiers haunted by dead comrades, and the 1949 one is directly about such guilt, while the other list has only Alive and the 2006 Home of the Brave that fit as well."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2616,8 +2868,17 @@
     {
       "category": "theme",
       "query": "an unlikely friendship between a grumpy old person and a child",
-      "better": null,
-      "rounds": [],
+      "better": "hybrid@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Both lists have A Very Serious Person and Three Quarter Moon in the same places, but only this one adds Second Childhood, where a crotchety old lady is won over by children, while Grumpy Old Men and Grumpy have no such friendship."
+        },
+        {
+          "answer": "hybrid@voyage-4-large",
+          "reason": "Both lists have A Very Serious Person and Three Quarter Moon near the top, but only this one adds Second Childhood, where a crotchety old lady is won over by children, while Grumpy Old Men and Grumpy have no such friendship."
+        }
+      ],
       "top": {
         "hybrid": [
           {
@@ -2708,8 +2969,17 @@
     {
       "category": "theme",
       "query": "a warm, funny Christmas with a chaotic family",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "hybrid",
+          "reason": "National Lampoon's Christmas Vacation, A Very Brady Christmas and A Flintstone Family Christmas are warm, funny and full of family chaos, which slightly outweighs the better placed 'Twas the Night Before Christmas together with The Munsters' Scary Little Christmas."
+        },
+        {
+          "answer": "tie",
+          "reason": "'Twas the Night Before Christmas, The Munsters' Scary Little Christmas and the lighter A Dennis the Menace Christmas help about as much as A Very Brady Christmas, National Lampoon's Christmas Vacation and A Flintstone Family Christmas, which come lower down."
+        }
+      ],
       "top": {
         "hybrid": [
           {

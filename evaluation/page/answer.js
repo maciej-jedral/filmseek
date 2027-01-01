@@ -43,6 +43,20 @@ function judgeFacts({ search, model }) {
     });
 }
 
+/** Which model the judge prefers for hybrid search, the default kind. Empty with one model. */
+function modelOpinion(data) {
+  return data.acrossModels
+    .filter(({ search }) => search === "hybrid")
+    .map(({ first, second, sides, tallies, clear_winner: winner }) => {
+      const both = `${sides[first].label} and ${sides[second].label}`;
+      if (tallies.overall.not_judged > 0) return `The judge has not finished comparing ${both} for hybrid search.`;
+      if (winner === null) return `For hybrid search, the judge sees no clear winner between ${both}.`;
+      const loser = winner === first ? second : first;
+      return `For hybrid search, the judge prefers ${sides[winner].label} to ${sides[loser].label}.`;
+    })
+    .map((text) => element("p", {}, text));
+}
+
 export function answer(data) {
   const all = shownSearches(true).flatMap((search) => resultsOf(data, search));
   const whole = all.filter((entry) => !isChunked(entry.search));
@@ -59,6 +73,7 @@ export function answer(data) {
     element("h2", {}, winners.length === 1 ? `${names} finds the most expected films.` : `${names} share first place.`),
     element("ul", { class: "facts" }, ...facts),
     element("p", {}, "This compares the searches on whole plots."),
+    ...modelOpinion(data),
   ];
 
   const bestChunked = best(all.filter((entry) => isChunked(entry.search)));

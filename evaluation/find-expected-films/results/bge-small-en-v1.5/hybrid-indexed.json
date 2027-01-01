@@ -1,18 +1,18 @@
 {
   "search": "hybrid-indexed",
-  "saved_at": "2027-01-01T18:21:12+00:00",
+  "saved_at": "2027-01-01T18:44:59+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
     "overall": {
       "score": {
-        "recall": 0.3888888888888889,
+        "recall": 0.3972222222222222,
         "reciprocal_rank": 0.2914285714285714
       },
-      "precision": 0.07666666666666667,
-      "total_ms": 458.5013144987897,
-      "embedding_ms": 24.496781501511578,
-      "database_ms": 434.9169734996394
+      "precision": 0.08,
+      "total_ms": 478.9416949988663,
+      "embedding_ms": 35.08900150154659,
+      "database_ms": 443.97634850065515
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 828.3235565013456,
-      "embedding_ms": 23.36764149913506,
-      "database_ms": 760.9975405011937
+      "total_ms": 854.5474905004085,
+      "embedding_ms": 31.9371189980302,
+      "database_ms": 821.7434840007627
     },
     "exact": {
       "score": {
@@ -30,19 +30,19 @@
         "reciprocal_rank": 0.6576190476190477
       },
       "precision": 0.17,
-      "total_ms": 181.60073350009043,
-      "embedding_ms": 27.2202499982086,
-      "database_ms": 152.14969200133055
+      "total_ms": 222.08876250078902,
+      "embedding_ms": 52.507522001178586,
+      "database_ms": 173.83714900097402
     },
     "theme": {
       "score": {
-        "recall": 0.16666666666666666,
+        "recall": 0.19166666666666665,
         "reciprocal_rank": 0.21666666666666667
       },
-      "precision": 0.06,
-      "total_ms": 685.7296979997045,
-      "embedding_ms": 24.740578501223354,
-      "database_ms": 665.5761559995881
+      "precision": 0.07,
+      "total_ms": 709.7904559996095,
+      "embedding_ms": 33.36497999953281,
+      "database_ms": 634.9462825000955
     }
   },
   "queries": [
@@ -135,10 +135,6 @@
           "title": "Two Living, One Dead (1961)"
         },
         {
-          "id": 2272726,
-          "title": "Angie (1994)"
-        },
-        {
           "id": 4155050,
           "title": "Stranger Than Fiction (2006)"
         },
@@ -169,6 +165,10 @@
         {
           "id": 13468494,
           "title": "The Stranger Within (1971)"
+        },
+        {
+          "id": 26735500,
+          "title": "All the Kind Strangers (1974)"
         }
       ],
       "missed": [
@@ -251,10 +251,6 @@
           "title": "City of Ember (2008)"
         },
         {
-          "id": 11663591,
-          "title": "The Contractor (2007)"
-        },
-        {
           "id": 718288,
           "title": "La cabina (1972)"
         },
@@ -285,6 +281,10 @@
         {
           "id": 2679331,
           "title": "The Hole (1999)"
+        },
+        {
+          "id": 22055246,
+          "title": "Elevator (2008)"
         }
       ],
       "missed": [
@@ -333,16 +333,16 @@
           "title": "Lonely Joe"
         },
         {
-          "id": 5321349,
-          "title": "Dating the Enemy (1996)"
-        },
-        {
           "id": 11056435,
           "title": "Doctor Benny (2003)"
         },
         {
           "id": 17718246,
           "title": "Blind Date (2008)"
+        },
+        {
+          "id": 6899017,
+          "title": "Funny Farm (1988)"
         }
       ],
       "missed": [
@@ -537,16 +537,12 @@
       ],
       "top": [
         {
-          "id": 672737,
-          "title": "Kitchen Stories (2003)"
+          "id": 33321463,
+          "title": "Attack of the Helping Hand (1978)"
         },
         {
           "id": 13590180,
           "title": "Magic Kitchen (2004)"
-        },
-        {
-          "id": 33321463,
-          "title": "Attack of the Helping Hand (1978)"
         },
         {
           "id": 8156833,
@@ -575,6 +571,10 @@
         {
           "id": 23219350,
           "title": "Flakes (2007)"
+        },
+        {
+          "id": 30323221,
+          "title": "Charlie Chan in the Secret Service (1944)"
         }
       ],
       "missed": [
@@ -738,8 +738,8 @@
           "title": "Roti (1974)"
         },
         {
-          "id": 424829,
-          "title": "Maborosi (1995)"
+          "id": 1016655,
+          "title": "Nousukausi (2003)"
         },
         {
           "id": 36173338,
@@ -844,16 +844,16 @@
           "title": "Les Fils de la vie et de la mort (2007)"
         },
         {
-          "id": 8066735,
-          "title": "Cosmic Voyage (1996)"
+          "id": 4343413,
+          "title": "Pulse (1988)"
         },
         {
           "id": 34386545,
           "title": "I Will Follow You Into the Dark (2012)"
         },
         {
-          "id": 19940419,
-          "title": "Spectacular! (2009)"
+          "id": 8066735,
+          "title": "Cosmic Voyage (1996)"
         }
       ],
       "missed": []
@@ -1403,6 +1403,10 @@
           "title": "A Killer Among Us (1990)"
         },
         {
+          "id": 92605,
+          "title": "12 Angry Men (1957)"
+        },
+        {
           "id": 11094452,
           "title": "Ek Ruka Hua Faisla (1986)"
         },
@@ -1429,18 +1433,9 @@
         {
           "id": 6312422,
           "title": "Uncommon Women and Others (1978)"
-        },
-        {
-          "id": 16993468,
-          "title": "On Trial (1928)"
         }
       ],
-      "missed": [
-        {
-          "id": 92605,
-          "title": "12 Angry Men (1957)"
-        }
-      ]
+      "missed": []
     },
     {
       "category": "theme",
@@ -1489,12 +1484,12 @@
           "title": "Calling Dr. Death (1943)"
         },
         {
-          "id": 7415632,
-          "title": "Sweet Memories (1911)"
-        },
-        {
           "id": 11072916,
           "title": "Thou Shalt Honor Thy Wife (1925)"
+        },
+        {
+          "id": 7415632,
+          "title": "Sweet Memories (1911)"
         },
         {
           "id": 22570919,
@@ -1665,12 +1660,12 @@
           "title": "The Soldier's Food (1942)"
         },
         {
-          "id": 30273493,
-          "title": "Food Beware: The French Organic Revolution (2009)"
-        },
-        {
           "id": 1665781,
           "title": "So Dear to My Heart (1949)"
+        },
+        {
+          "id": 30273493,
+          "title": "Food Beware: The French Organic Revolution (2009)"
         },
         {
           "id": 9381312,

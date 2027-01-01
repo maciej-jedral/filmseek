@@ -173,6 +173,6 @@ says that the judge has not compared the models goes.
 - [x] T2. The Voyage embedder, the migration, the settings, `embed --limit` and the token limit (R1-R7)
 - [x] T3. The owner makes the account, adds a payment method, and makes the key. Embed 200 films, check tokens and cost, and after the owner's yes the rest. Save the
   first test's results, and show both models on the page (R1, R4, R7, R9, R13)
-- [ ] T4. Judge old against new, in batches that the owner agrees to: at most 120 packets, about 1.7 million tokens of the
+- [x] T4. Judge old against new, in batches that the owner agrees to: at most 120 packets, about 1.7 million tokens of the
   Claude plan. Show the results on the page (R11, R14)
 - [ ] T5. Apply the rule, write the ADR, and update the README, `evaluation/README.md`, `AGENTS.md` and `docs/ideas.md` (R15)

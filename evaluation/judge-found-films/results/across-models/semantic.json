@@ -1,47 +1,56 @@
 {
   "first": "semantic",
   "second": "semantic@voyage-4-large",
-  "saved_at": "2027-01-01T18:21:12+00:00",
+  "saved_at": "2027-01-01T18:44:59+00:00",
   "films": 41892,
   "embedding_models": [
     "BAAI/bge-small-en-v1.5",
     "voyage-4-large"
   ],
-  "clear_winner": null,
+  "clear_winner": "semantic@voyage-4-large",
   "tallies": {
     "overall": {
-      "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 30
+      "first_wins": 4,
+      "second_wins": 16,
+      "ties": 10,
+      "not_judged": 0
     },
     "plot": {
       "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 10
+      "second_wins": 5,
+      "ties": 5,
+      "not_judged": 0
     },
     "exact": {
-      "first_wins": 0,
-      "second_wins": 0,
-      "ties": 0,
-      "not_judged": 10
+      "first_wins": 2,
+      "second_wins": 3,
+      "ties": 5,
+      "not_judged": 0
     },
     "theme": {
-      "first_wins": 0,
-      "second_wins": 0,
+      "first_wins": 2,
+      "second_wins": 8,
       "ties": 0,
-      "not_judged": 10
+      "not_judged": 0
     }
   },
-  "rounds_agree": 0,
-  "judged_in_two_rounds": 0,
+  "rounds_agree": 27,
+  "judged_in_two_rounds": 30,
   "queries": [
     {
       "category": "plot",
       "query": "a handful of people on the frozen continent are all that is left after a stolen germ wipes out mankind",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Fukkatsu no hi, in third place, is exactly the described film, with a stolen virus killing everyone except a few hundred people in Antarctica, and the other list does not have it."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Fukkatsu no hi, in third place, is exactly the film described, with a stolen virus killing everyone except the people in Antarctica, and the other list does not have it."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -132,8 +141,17 @@
     {
       "category": "plot",
       "query": "grown-up children hide their dad, whom everyone believes drowned, so that they can cash in on his life policy",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film in either list has children hiding a supposedly drowned father for his insurance; Hook, Line & Sinker only shares the faked death for a policy, and All the Kind Strangers only the children with a secret about their parents."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Neither list has the film described, but Hook, Line & Sinker in second place is about a faked death for a life insurance payout and Black House is about a life insurance claim, while films such as Parents and Abouna share only the family words."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -224,8 +242,17 @@
     {
       "category": "plot",
       "query": "a retired sports hero pretends to misplace his ID to put off seeing the sick mother of his son",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film has a retired sports hero dodging a visit to his son's sick mother; Playing for Keeps and El Hijo del crack share only the former athlete with a son."
+        },
+        {
+          "answer": "tie",
+          "reason": "No film in either list has a retired sports hero avoiding a visit to his son's sick mother; El Hijo del crack and Playing for Keeps only share the faded athlete with a son."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -316,8 +343,17 @@
     {
       "category": "plot",
       "query": "two pals, one who cannot see and one who cannot hear, run from crooks and clumsy cops",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "See No Evil, Hear No Evil comes first in both, but here Andipatti Arasampatti, also about a blind and a deaf friend chased by criminals and bungling police, follows directly instead of coming after If You Could See What I Hear, which has no deaf friend and no chase."
+        },
+        {
+          "answer": "tie",
+          "reason": "Both lists put See No Evil, Hear No Evil first and have Andipatti Arasampatti, the other film about a blind and a deaf friend on the run, within the top three."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -408,8 +444,17 @@
     {
       "category": "plot",
       "query": "a jilted Frenchwoman ruins the career of the flyer who left her, then gets him to work for her",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film has a jilted Frenchwoman who ruins a flyer and then employs him; La Femme de l'aviateur and Somewhere in France share only single details."
+        },
+        {
+          "answer": "tie",
+          "reason": "No film in either list has a jilted Frenchwoman taking revenge on a flyer and then employing him; Somewhere in France and La Femme de l'aviateur each match only a fragment."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -500,8 +545,17 @@
     {
       "category": "plot",
       "query": "a woman spends years proving that the charmer who shared her home killed her elderly relative",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Citizen Jane, in second place, is exactly the film described, a woman who spends 13 years getting her charming boyfriend convicted of murdering her aunt, and the other results do not have it."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Citizen Jane, in second place, is exactly the film described, with a woman who spends 13 years getting her charming live-in boyfriend convicted of her aunt's murder, and the other list does not have it."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -592,8 +646,17 @@
     {
       "category": "plot",
       "query": "a swindling clergyman sells an old skinflint a fake ride to paradise, and then death comes knocking",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Even Pigeons Go To Heaven is exactly the film described and stands in first place, while the other list does not have it at all."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Even Pigeons Go To Heaven is exactly the described film and stands first, while the other list does not have it."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -684,8 +747,17 @@
     {
       "category": "plot",
       "query": "an officer feels sorry for a disabled aristocrat and lets her believe that he wants to be her husband",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "No film tells this exact story, but The Bridal Chair, about a disabled woman engaged to a lord who stays with her, comes close in second place, while the other list opens with unrelated police and marriage films."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film about an officer who lets a disabled aristocrat believe in a marriage out of pity; The Bridal Chair only shares a woman in a wheelchair, and her fiancé is truly faithful."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -776,8 +848,17 @@
     {
       "category": "plot",
       "query": "con artists scare a gullible Yankee visitor to Moscow by dressing up as the brutes he expects to meet",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks is exactly the film described and comes first, while the other list does not have it."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "The Extraordinary Adventures of Mr. West in the Land of the Bolsheviks is exactly the film described and is in first place, while the other list does not have it."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -868,8 +949,17 @@
     {
       "category": "plot",
       "query": "a girl pretends to be her friend at the bedside of a dying man whom the friend refuses to forgive",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Ad-lib Night, about a girl who stands in for a dying man's estranged daughter, is the film described and is in second place, while the other list has mostly unrelated horror films."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Ad-lib Night, in second place, is about a girl who stands in for a dying man's estranged daughter, while the other list has nothing that fits."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -960,8 +1050,17 @@
     {
       "category": "exact",
       "query": "Knights who say Ni",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has the film with the knights who say Ni, and other knight films such as The Black Knight or A Knight's Tale do not answer such an exact query."
+        },
+        {
+          "answer": "tie",
+          "reason": "The query quotes Monty Python and the Holy Grail, which neither list has, and other knight films such as The Black Knight or A Knight's Tale are not what this person is looking for."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1052,8 +1151,17 @@
     {
       "category": "exact",
       "query": "Valletta",
-      "better": null,
-      "rounds": [],
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Malta Story, in first place, is set in Malta and shows Valletta harbour, while the other list has only films with similar-sounding names, such as Valentina and Valencia."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Malta Story, in first place, is set in Malta and shows Valletta harbour, while the other list has only films with similar-sounding titles, such as Valentina and Valencia."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1144,8 +1252,17 @@
     {
       "category": "exact",
       "query": "planet Sakaar",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Planet Hulk is the only film set on Sakaar and is in fourth place, while the other list does not have it."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Planet Hulk takes place on Sakaar, and the other list has no film about that planet."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1236,8 +1353,17 @@
     {
       "category": "exact",
       "query": "motocross race",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Besides Motocrossed and Free Style, which both lists have near the top, C.C. and Company comes second and the dirt-bike film Un sábado más fourth, while the other list has Spetters and C.C. and Company only fifth and sixth, after the moped documentary Swarm and Destroy."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Motocrossed, C.C. and Company, Free Style and the dirt-bike film Un sábado más fill the first four places, while the other list puts Swarm and Destroy, about mopeds, above Spetters and C.C. and Company."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1328,8 +1454,17 @@
     {
       "category": "exact",
       "query": "Captain Chaos",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film is called Captain Chaos or has a character of that name; Le Chaos, Captain Eager and the Mark of Voth and Captain Midnight each match only one word."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film or character called Captain Chaos, only other captains such as Captain Midnight and Captain Eager, or unrelated films with chaos in the title."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1420,8 +1555,17 @@
     {
       "category": "exact",
       "query": "Bungle Bungles",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "No film is about the Bungle Bungles; cartoons such as Hare-um Scare-um and Crazy Town only have similar-sounding titles."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has anything about the Bungle Bungles, only unrelated cartoons and comedies such as Boilesk and Hare-um Scare-um."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1512,8 +1656,17 @@
     {
       "category": "exact",
       "query": "Tommy Gnosis",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film with a character called Tommy Gnosis, only films with other people named Tommy or Thomas."
+        },
+        {
+          "answer": "tie",
+          "reason": "Neither list has a film with a character called Tommy Gnosis, only films with other people named Tommy or Thomas."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1604,8 +1757,17 @@
     {
       "category": "exact",
       "query": "Texas Western Miners",
-      "better": null,
-      "rounds": [],
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Glory Road is the film about the Texas Western Miners basketball team, and the other list offers only westerns and mining stories."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Glory Road is the film about the Texas Western Miners basketball team, and the other list has only westerns and mining films without it."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1696,8 +1858,17 @@
     {
       "category": "exact",
       "query": "Largo al factotum",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "The Barber of Seville has Woody Woodpecker singing Rossini's Largo al factotum, while Factotum shares only a word with the aria."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "The Barber of Seville, in which Woody Woodpecker sings Rossini's Largo al factotum, is exactly on the query, while Factotum only shares a word with it."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1788,8 +1959,17 @@
     {
       "category": "exact",
       "query": "Loch Ness monster",
-      "better": null,
-      "rounds": [],
+      "better": "tie",
+      "rounds": [
+        {
+          "answer": "tie",
+          "reason": "Both lists fill their first six places with the same six Loch Ness films, including Loch Ness, The Water Horse and The Ballad Of Nessie, and follow them with unrelated monster films."
+        },
+        {
+          "answer": "tie",
+          "reason": "Both lists have the same six films about the Loch Ness monster in the first six places, among them Loch Ness, The Water Horse and Incident at Loch Ness, and only other monsters after them."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1880,8 +2060,17 @@
     {
       "category": "theme",
       "query": "childhood friends who have grown apart and no longer know what to say to each other",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Fan Chan, See You, Me Without You, Now and Then and The Disappearance of Finbar all follow childhood friends whose bond fades or changes, while the other list offers mainly Ten Year and Cherries and Clover among films about marriages and other subjects."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Fan Chan, See You, Lucien Brouillard, Me Without You, Now and Then and The Disappearance of Finbar are all about childhood friends who drift or live apart, while the other list has only Ten Year and Cherries and Clover close to that."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -1972,8 +2161,17 @@
     {
       "category": "theme",
       "query": "the quiet grief of parents after the death of their child",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "After Jimmy, Still Walking, Andre's Mother and Silence of the Heart are all about parents mourning a dead child, while the other list only touches on it in The Mothering Heart and Left Luggage."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "After Jimmy, Still Walking, Andre's Mother and Silence of the Heart are all about parents mourning a dead child, while the other list has only The Mothering Heart and, in part, Left Luggage."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2064,8 +2262,17 @@
     {
       "category": "theme",
       "query": "finding a new purpose in life after retirement",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "The Salt of Life, Footsteps, The Missing Postman and Forgotten all show a retired man finding something new to live for, with one of them in first place, while the other list has The Salt of Life only sixth and Common Places eighth."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "The Salt of Life in first place, Footsteps, The Missing Postman and Forgotten all show a retired man finding something new to live for, while the other list has only Common Places and a lower-placed The Salt of Life."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2156,8 +2363,17 @@
     {
       "category": "theme",
       "query": "greed slowly turns friends against each other",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Sour Grapes comes first and is joined by Kini and Adams, Small Town Rivals and Greed, all about friends who become enemies, while the other list has Sour Grapes lower and fewer films that fit."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Sour Grapes in first place, Kini and Adams and Greed all show close friends or relatives becoming enemies over money or ambition, while the other list has mainly Lak Yawm Ya Zalem and a lower Sour Grapes."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2248,8 +2464,17 @@
     {
       "category": "theme",
       "query": "the children of immigrants, torn between their parents' traditions and the life around them",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Based Down South in first place, An American Rhapsody and The Golden Pin all show immigrants' children caught between two cultures, while the other list has one excellent match, Everywhere and Nowhere, only in sixth place among many films that do not fit."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Based Down South, Festival of Lights, An American Rhapsody and The Golden Pin all show children of migrants caught between two cultures, and mostly stand high, while the other list has the excellent Everywhere and Nowhere only in sixth place among several films without immigrants."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2340,8 +2565,17 @@
     {
       "category": "theme",
       "query": "the loneliness of a long journey through space",
-      "better": null,
-      "rounds": [],
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Love, Solaris and Gravity fill the top three places with isolation in space, while the other list has Ikarie XB-1 and Love at the top but then mostly films that are not set in space."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Love, Solaris and Gravity fill the top three places with isolation in space, while the other list has Ikarie XB-1 and Love at the top but then mostly films that are not set in space."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2432,8 +2666,17 @@
     {
       "category": "theme",
       "query": "a small town where everybody keeps the same guilty secret",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Wilby Wonderful, about a small town's shared scandal and secrets, and Hammer Bay, where everyone in a sleepy town is hiding something about a murder, come first, while Our Town and Never Take Sweets from a Stranger do not have such a secret."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Hammer Bay, where everyone in a sleepy town is hiding something about a murder, and Wilby Wonderful, about a small town's secrets, come at the top and are closer than Never Take Sweets from a Stranger, where a town only closes ranks."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2524,8 +2767,17 @@
     {
       "category": "theme",
       "query": "the guilt of a soldier who came home when his comrades did not",
-      "better": null,
-      "rounds": [],
+      "better": "semantic",
+      "rounds": [
+        {
+          "answer": "semantic",
+          "reason": "Identity Unknown follows the only survivor of four soldiers as he visits the families of the dead, and The Rack and Coming Home show tormented returned soldiers, while The Burmese Harp and King & Country have sole survivors who do not come home."
+        },
+        {
+          "answer": "semantic",
+          "reason": "Identity Unknown follows the only survivor of four soldiers as he visits the families of the dead, and The Rack, Coming Home and Return also show troubled returning soldiers, while in The Burmese Harp and King & Country the survivor never comes home."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2616,8 +2868,17 @@
     {
       "category": "theme",
       "query": "an unlikely friendship between a grumpy old person and a child",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Second Childhood in first place, Three Quarter Moon and Footsteps are all about an old or grumpy person befriending children, while the other list has only Three Quarter Moon as a clear match."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Second Childhood, Three Quarter Moon and Footsteps are about an older person who bonds with children, with Common Bonds and Granpa close to it, while the other list has only Three Quarter Moon that really fits."
+        }
+      ],
       "top": {
         "semantic": [
           {
@@ -2708,8 +2969,17 @@
     {
       "category": "theme",
       "query": "a warm, funny Christmas with a chaotic family",
-      "better": null,
-      "rounds": [],
+      "better": "semantic@voyage-4-large",
+      "rounds": [
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "National Lampoon's Christmas Vacation, 'Twas the Night Before Christmas, A Child's Christmases in Wales, Will You Merry Me, Four Christmases and Tante Pose are all comedies about chaotic family Christmases, while the other list offers mostly dramas and romances with only All I Want for Christmas coming close."
+        },
+        {
+          "answer": "semantic@voyage-4-large",
+          "reason": "Will You Merry Me, A Child's Christmases in Wales, 'Twas the Night Before Christmas, National Lampoon's Christmas Vacation, Four Christmases and Tante Pose are all comedies about a quarrelsome family at Christmas, while the other list has mostly dramas and romances such as Christmas with a Capital C and Lovely, Still."
+        }
+      ],
       "top": {
         "semantic": [
           {

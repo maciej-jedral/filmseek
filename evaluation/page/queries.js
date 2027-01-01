@@ -1,7 +1,7 @@
 // The list of all queries of both tests. What a query opens to is built when it is first opened, because all of them
 // together are thousands of links.
 
-import { rowName } from "./charts.js";
+import { modelLabels, rowName } from "./charts.js";
 import { isChunked, resultsOf, shownSearches } from "./data.js";
 import { KINDS, SEARCH_NAMES, capitalised, element } from "./elements.js";
 
@@ -42,43 +42,64 @@ function expectedFilmsDetails(data, index) {
   ];
 }
 
-function verdictText({ better, rounds }) {
+function verdictText({ better, rounds }, names) {
   if (better === null) return "not judged yet";
-  if (better !== "tie") return `${SEARCH_NAMES[better]} won`;
+  if (better !== "tie") return `${names[better]} won`;
   // Identical lists are a tie that no judge had to look at.
   return rounds.length ? "tie" : "tie, because both lists are the same";
 }
 
-function verdict(comparison, model, data, index) {
+/** The verdict on one pair, with the judge's reasons. The names are by search. */
+function verdict(comparison, title, names, index) {
   const { first, second } = comparison;
   const query = comparison.queries[index];
-  const pair = `${SEARCH_NAMES[first]} against ${SEARCH_NAMES[second].toLowerCase()}`;
   const reasons = query.rounds.map(({ answer, reason }) => {
-    const picked = answer === "tie" ? "Tie" : SEARCH_NAMES[answer];
+    const picked = answer === "tie" ? "Tie" : names[answer];
     return element("li", {}, element("strong", {}, `${picked}: `), reason);
   });
   return element(
     "div",
     chunkedClass(first, second),
-    element("h5", {}, data.models.length > 1 ? `${pair}, ${model.label}` : pair, `: ${verdictText(query)}`),
+    element("h5", {}, `${title}: ${verdictText(query, names)}`),
     ...(reasons.length ? [element("ol", { class: "reasons" }, ...reasons)] : []),
   );
 }
 
+function verdictWithin(comparison, model, data, index) {
+  const pair = `${SEARCH_NAMES[comparison.first]} against ${SEARCH_NAMES[comparison.second].toLowerCase()}`;
+  const title = data.models.length > 1 ? `${pair}, ${model.label}` : pair;
+  return verdict(comparison, title, SEARCH_NAMES, index);
+}
+
+function verdictAcross(comparison, index) {
+  const names = modelLabels(comparison);
+  const title = `${SEARCH_NAMES[comparison.search]}, ${names[comparison.first]} against ${names[comparison.second]}`;
+  return verdict(comparison, title, names, index);
+}
+
+/** The top ten of a search for a query of the second test, or undefined if no pair has it. */
+function judgedTop(data, search, model, index) {
+  // Each pair holds the lists of its two searches, so most lists are in the files several times.
+  const within = model.comparisons.find(({ first, second }) => [first, second].includes(search));
+  if (within) return within.queries[index].top[search];
+  // A model without pairs of its own can still be compared with another model.
+  const across = data.acrossModels.find((comparison) => comparison.search === search);
+  const name = across && Object.keys(across.sides).find((key) => across.sides[key] === model);
+  return name && across.queries[index].top[name];
+}
+
 /** A query of the second test: the top ten of every search once, and the verdict on every pair. */
 function foundFilmsDetails(data, index) {
-  // Each pair holds the lists of its two searches, so most lists are in the files several times.
-  const topOf = (model, search) =>
-    model.comparisons.find(({ first, second }) => [first, second].includes(search)).queries[index].top[search];
   const lists = shownSearches(true)
     .flatMap((search) => resultsOf(data, search))
-    // A model without judged pairs has no lists for these queries.
-    .filter(({ model }) => model === null || model.comparisons.length > 0)
     // Keyword search has no model of its own, and its list is the same in the files of all of them.
-    .map((entry) => topTen(rowName(entry, data), entry.search, topOf(entry.model ?? data.models[0], entry.search)));
+    .map((entry) => ({ entry, top: judgedTop(data, entry.search, entry.model ?? data.models[0], index) }))
+    .filter(({ top }) => top)
+    .map(({ entry, top }) => topTen(rowName(entry, data), entry.search, top));
   const verdicts = data.models.flatMap((model) =>
-    model.comparisons.map((comparison) => verdict(comparison, model, data, index)),
+    model.comparisons.map((comparison) => verdictWithin(comparison, model, data, index)),
   );
+  verdicts.push(...data.acrossModels.map((comparison) => verdictAcross(comparison, index)));
   return [element("div", { class: "lists" }, ...lists), ...verdicts];
 }
 

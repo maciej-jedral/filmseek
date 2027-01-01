@@ -156,9 +156,10 @@ and removes both at the end. These are the numbers for all four searches:
 
 # Test 2: judge found films
 
-Two searches answer the same query, and an LLM reads both top tens and says which list is better. Six pairs of
-searches are compared this way. Three compare keyword, semantic and hybrid search on whole plots. The other three
-bring in the chunked searches, which split long plots into pieces.
+Two searches answer the same query, and an LLM reads both top tens and says which list is better. Eight pairs of
+searches are compared this way. Three compare keyword, semantic and hybrid search on whole plots. Three
+bring in the chunked searches, which split long plots into pieces. All six use today's model. The last two compare
+[the two models](#the-two-models), each running the same kind of search.
 
 ## The results
 
@@ -179,12 +180,27 @@ bring in the chunked searches, which split long plots into pieces.
   queries, and hybrid search for 7. Most of the other lists were judged equally good. Pieces won "Tommy Gnosis" for hybrid
   search, because they found Hedwig and the Angry Inch. All the other wins, for either side, are themes.
 - **With pieces, semantic and hybrid search are still even**, as they are on whole plots.
-- **The judging is steady.** Both rounds gave the same answer in 156 of 159 comparisons. The other 21 needed no judge,
-  because the two lists were identical.
+- **The judging is steady.** Both rounds gave the same answer in 156 of these 159 comparisons. The other 21 needed no
+  judge, because the two lists were identical.
 
 **The default is hybrid search.** The project's owner chose it after seeing both tests: it beats keyword search in both,
 and it finds more expected films than semantic search. The tests disagree about semantic search: it finds fewer
 expected films than keyword search, but the judge prefers its results.
+
+### The two models
+
+| Search | `bge-small-en-v1.5` wins | `voyage-4-large` wins | Ties | Result |
+|---|---|---|---|---|
+| semantic | 4 | 16 | 10 | `voyage-4-large` is better |
+| hybrid | 4 | 11 | 15 | no clear winner |
+
+- **The new model wins plot descriptions and never loses one**: 5 to 0 in semantic search and 4 to 0 in hybrid search.
+  The others are ties.
+- **Hybrid search makes the difference smaller.** In semantic search the new model wins themes 8 to 2, but in hybrid
+  search only 4 to 3. Half of each hybrid search is the same keyword search.
+- **11 to 4 is not enough for a clear winner**: luck alone gives a difference at least that large about one time in
+  eight (p = 0.12).
+- **The judges agreed less often here**: in 51 of 60 comparisons. The other nine count as ties.
 
 ## The queries
 
@@ -218,10 +234,11 @@ score of about 21 to 9. Otherwise it says "no clear winner".
 | File in [`judge-found-films/`](judge-found-films) | What it holds |
 |---|---|
 | [`judge-answers.yaml`](judge-found-films/judge-answers.yaml) | what the judges answered in both rounds, with their reasons |
-| [`results/`](judge-found-films/results) | in each model's folder, a file for each pair of searches, such as [`keyword-vs-hybrid.json`](judge-found-films/results/bge-small-en-v1.5/keyword-vs-hybrid.json): the counts, and for every query the verdict, the reasons and both top tens. [`across-models/`](judge-found-films/results/across-models) compares the two models, which nobody has judged yet |
+| [`results/`](judge-found-films/results) | in each model's folder, a file for each pair of searches, such as [`keyword-vs-hybrid.json`](judge-found-films/results/bge-small-en-v1.5/keyword-vs-hybrid.json): the counts, and for every query the verdict, the reasons and both top tens. [`across-models/`](judge-found-films/results/across-models) compares the two models |
 
 Claude Opus 5.6 judged all the comparisons. The first three pairs took 180 packets, 20 judges and about
-2.5 million tokens. The three pairs with chunked searches took 138 packets, 16 judges and about 1.8 million tokens.
+2.5 million tokens. The three pairs with chunked searches took 138 packets, 16 judges and about 1.8 million tokens. The two pairs
+across models took 120 packets, 10 judges and about 1.5 million tokens.
 
 ## Running the judging
 
