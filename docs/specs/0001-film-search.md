@@ -1,8 +1,10 @@
 # 0001. Film search: keyword, semantic and hybrid
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-28
-- **Implemented in:** —
+- **Implemented in:** [#1](https://github.com/maciej-jedral/filmseek/pull/1), [#2](https://github.com/maciej-jedral/filmseek/pull/2), [#3](https://github.com/maciej-jedral/filmseek/pull/3), [#4](https://github.com/maciej-jedral/filmseek/pull/4),
+  [#5](https://github.com/maciej-jedral/filmseek/pull/5), [#9](https://github.com/maciej-jedral/filmseek/pull/9), [#18](https://github.com/maciej-jedral/filmseek/pull/18), [#21](https://github.com/maciej-jedral/filmseek/pull/21),
+  [#22](https://github.com/maciej-jedral/filmseek/pull/22)
 
 ## Problem
 
@@ -204,4 +206,4 @@ One PR each, ending with the tour described in `AGENTS.md`.
       asked for, so it is not the default.
 - [x] T8. HNSW index, measured, the results saved. It made hybrid search 10% faster, less than the 20% asked for, so
       it is not kept: `evaluate` creates and removes it.
-- [ ] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.
+- [x] T9. README: what it is, how to run it, results, what was learned (R13). Spec → Implemented.
