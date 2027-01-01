@@ -18,7 +18,7 @@ function legend(data) {
 }
 
 /** "Hybrid", or "Hybrid, bge-small-en-v1.5" if there are several models to tell apart. */
-function rowName({ search, model }, data) {
+export function rowName({ search, model }, data) {
   const name = SEARCH_NAMES[search];
   return model && hasSeveralModels(data) ? `${name}, ${model.label}` : name;
 }

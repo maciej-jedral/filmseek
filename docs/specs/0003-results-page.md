@@ -135,5 +135,5 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T1. Save results per model, move today's files, add the expected films (R1-R4). Update `evaluation/README.md` and
       `AGENTS.md`.
 - [x] T2. The page: the answer, films found, the judge's results, speed, and how far to trust it (R5-R11).
-- [ ] T3. The page: all queries with their details (R5, R8, R11).
+- [x] T3. The page: all queries with their details (R5, R8, R11).
 - [ ] T4. Publish it, and shorten the README (R12, R13). Spec → Implemented.

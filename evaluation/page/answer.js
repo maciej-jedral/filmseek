@@ -1,7 +1,7 @@
 // The sentences at the top of the page. They are all worked out from the saved files.
 
 import { isChunked, resultsOf, shownSearches } from "./data.js";
-import { KINDS, SEARCH_NAMES, element, percent } from "./elements.js";
+import { KINDS, SEARCH_NAMES, capitalised, element, percent } from "./elements.js";
 
 const overallRecall = (entry) => entry.results.summaries.overall.score.recall;
 
@@ -15,8 +15,6 @@ function best(entries) {
 function joined(names) {
   return new Intl.ListFormat("en", { type: "conjunction" }).format(names);
 }
-
-const capitalised = (text) => text[0].toUpperCase() + text.slice(1);
 
 function nameOf({ search, model }, data) {
   const name = `${SEARCH_NAMES[search].toLowerCase()} search`;
