@@ -23,8 +23,10 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
   its queries), and four folders:
   - `database/`: `connection.py`, `migrate.py`. A schema change is a new numbered SQL file in `database/migrations/`.
   - `loading/`: `download.py`, `corpus.py`, `cleaning.py`, `load.py`.
-  - `search/`: `search.py` (the kinds of search), `embedder.py` (the model), `chunks.py` (splits long plots),
-    `embed.py` (makes the embeddings of whole plots and of pieces).
+  - `search/`: `search.py` (the kinds of search), `embedder.py` (today's model, and the choice of a model),
+    `voyage.py` (`voyage-4-large` through Voyage's API for films, `voyage-4-nano` on this machine for queries), `chunks.py`
+    (splits long plots), `embed.py` (makes the embeddings of whole plots and of pieces), `tables.py` (the tables with
+    embeddings; each model knows its own).
     It never imports from `evaluation/`.
   - `evaluation/`: `searches.py` lists what is measured: the models, their searches and the judged pairs. A search
     carries its own model; a name without a model, such as `hybrid`, always means `BAAI/bge-small-en-v1.5`.
@@ -41,7 +43,11 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
   `.github/workflows/pages.yml`.
 - `docker compose up --build` migrates the database and serves the API on port 8100, reloading on changes.
 - `docker compose run --rm app filmseek load` downloads the corpus to `data/` once and loads the films.
-- `docker compose run --rm app filmseek embed` makes the missing embeddings. Tests use a fake embedder.
+- `docker compose run --rm app filmseek embed` makes the missing embeddings of the model in
+  `FILMSEEK_EMBEDDING_MODEL`: `BAAI/bge-small-en-v1.5` (the default) or `voyage-4-large`. `--limit N` embeds at most N films.
+  Voyage needs `FILMSEEK_VOYAGE_API_KEY`, and a run stops before 25 million tokens. Both settings can stand in `.env`, which
+  Git ignores. Never print the key. Tests use a fake embedder and a fake Voyage server. Embedding with the real one sends
+  data and can cost money, so ask the owner first.
 - `docker compose run --rm app filmseek evaluate` measures every kind of search with every model in
   `searches.py`, whatever `FILMSEEK_EMBEDDING_MODEL` says. Never reword a query or change its expected films.
   `evaluate --save` needs all embeddings of every model and rewrites all files: one per kind of search in

@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, TypeAdapter
 from filmseek.evaluation.searches import Search
 from filmseek.search.embedder import Embedder
 from filmseek.search.search import SearchResult
+from filmseek.search.tables import EmbeddingTable
 
 # Relative to the working directory, which is the repo, not to this folder.
 EXPECTED_FILMS_QUERIES_FILE = Path("evaluation/find-expected-films/queries.yaml")
@@ -97,11 +98,8 @@ class TimedEmbedder:
         return self._embedder.model
 
     @property
-    def max_tokens(self) -> int:
-        return self._embedder.max_tokens
-
-    def count_tokens(self, words: list[str]) -> list[int]:
-        return self._embedder.count_tokens(words)
+    def table(self) -> EmbeddingTable:
+        return self._embedder.table
 
     def embed_query(self, query: str) -> list[float]:
         start = time.perf_counter()

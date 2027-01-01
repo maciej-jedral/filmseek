@@ -1,7 +1,9 @@
 from functools import cache, cached_property
 from typing import TYPE_CHECKING, Protocol
 
-from filmseek.settings import get_settings
+from filmseek.search.tables import EmbeddingTable
+from filmseek.search.voyage import VOYAGE_MODEL, VoyageEmbedder
+from filmseek.settings import EmbeddingModel, get_settings
 
 if TYPE_CHECKING:
     from sentence_transformers import SentenceTransformer
@@ -17,6 +19,19 @@ class Embedder(Protocol):
     def model(self) -> str: ...
 
     @property
+    def table(self) -> EmbeddingTable:
+        """Where the embeddings of whole plots are."""
+        ...
+
+    def embed_query(self, query: str) -> list[float]: ...
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]: ...
+
+
+class PiecesEmbedder(Embedder, Protocol):
+    """An embedder that cannot read every plot whole, so that long plots are also split."""
+
+    @property
     def max_tokens(self) -> int:
         """The longest text the model reads; it ignores the rest."""
         ...
@@ -25,13 +40,11 @@ class Embedder(Protocol):
         """How many tokens each word has. A text has as many as its words together."""
         ...
 
-    def embed_query(self, query: str) -> list[float]: ...
-
-    def embed_texts(self, texts: list[str]) -> list[list[float]]: ...
-
 
 class LocalEmbedder:
     """Runs the model on this machine's CPU. The first use loads it, which takes some seconds."""
+
+    table: EmbeddingTable = "film_embeddings"
 
     def __init__(self, model: str) -> None:
         self.model = model
@@ -72,5 +85,12 @@ class LocalEmbedder:
 
 
 @cache
-def get_embedder() -> Embedder:
-    return LocalEmbedder(get_settings().embedding_model)
+def embedder_for(model: EmbeddingModel) -> LocalEmbedder | VoyageEmbedder:
+    if model == VOYAGE_MODEL:
+        return VoyageEmbedder(get_settings().voyage_api_key)
+    return LocalEmbedder(model)
+
+
+def get_embedder() -> LocalEmbedder | VoyageEmbedder:
+    """The embedder of the model that the settings name."""
+    return embedder_for(get_settings().embedding_model)

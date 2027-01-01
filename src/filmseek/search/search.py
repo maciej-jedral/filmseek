@@ -5,8 +5,9 @@ from enum import StrEnum
 import psycopg
 from psycopg.rows import class_row
 
-from filmseek.search.embed import EmbeddingTable, count_missing_embeddings
+from filmseek.search.embed import count_missing_embeddings
 from filmseek.search.embedder import Embedder
+from filmseek.search.tables import VECTOR_TYPES, EmbeddingTable
 
 # How many films of each kind of search hybrid search merges.
 HYBRID_DEPTH = 100
@@ -78,15 +79,16 @@ def semantic_search(
     embedder: Embedder,
     query: str,
     limit: int,
-    table: EmbeddingTable = "film_embeddings",
+    table: EmbeddingTable | None = None,
     indexed: bool = False,
 ) -> list[SearchResult]:
     """Find the films whose title and plot are closest in meaning to the query, best first.
 
-    The table decides whether that means the plot as a whole or its best piece. By default the query
-    is compared with every film. With `indexed`, Postgres can use a vector index, if there is one:
-    that is faster, but can miss films.
+    The table decides whether that means the plot as a whole, which is the default, or its best
+    piece. By default the query is compared with every film. With `indexed`, Postgres can use a
+    vector index, if there is one: that is faster, but can miss films.
     """
+    table = table or embedder.table
     missing = count_missing_embeddings(connection, embedder.model, table)
     if missing:
         raise EmbeddingsMissingError(
@@ -103,7 +105,9 @@ def semantic_search(
         cursor.execute(
             f"""
             WITH best AS (
-                SELECT film_id AS id, min(embedding <=> %(vector)s::vector) AS distance
+                SELECT
+                    film_id AS id,
+                    min(embedding <=> %(vector)s::{VECTOR_TYPES[table]}) AS distance
                 FROM {table}
                 WHERE model = %(model)s
                 GROUP BY film_id
@@ -140,7 +144,7 @@ def nearest_by_index(
             connection.execute("SET LOCAL hnsw.iterative_scan = strict_order")
             nearest = connection.execute(
                 f"""
-                SELECT film_id, embedding <=> %(vector)s::vector AS distance
+                SELECT film_id, embedding <=> %(vector)s::{VECTOR_TYPES[table]} AS distance
                 FROM {table}
                 WHERE model = %(model)s
                 ORDER BY distance
@@ -175,7 +179,7 @@ def hybrid_search(
     embedder: Embedder,
     query: str,
     limit: int,
-    table: EmbeddingTable = "film_embeddings",
+    table: EmbeddingTable | None = None,
     indexed: bool = False,
 ) -> list[SearchResult]:
     """Merge the best films of keyword and semantic search, best first."""

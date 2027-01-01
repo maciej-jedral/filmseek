@@ -40,13 +40,17 @@ def test_only_a_changed_title_or_plot_removes_an_embedding(
 ) -> None:
     list(embed_films(sample_films, embedder))
     list(embed_chunks(sample_films, embedder))
+    sample_films.execute(
+        "INSERT INTO film_embeddings_1024"
+        " SELECT id, 'a', array_fill(1, '{1024}')::halfvec FROM films"
+    )
 
     sample_films.execute("UPDATE films SET year = 1900, title = title, plot = plot")
     assert count_missing_embeddings(sample_films, embedder.model, "film_embeddings") == 0
 
     sample_films.execute("UPDATE films SET title = 'New' WHERE id = 1")
     sample_films.execute("UPDATE films SET plot = 'New' WHERE id = 2")
-    for table in ("film_embeddings", "film_chunk_embeddings"):
+    for table in ("film_embeddings", "film_chunk_embeddings", "film_embeddings_1024"):
         remaining = sample_films.execute(f"SELECT film_id FROM {table} ORDER BY 1").fetchall()
         assert remaining == [(film_id,) for film_id in range(3, 21)]
 

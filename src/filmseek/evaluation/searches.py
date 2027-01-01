@@ -4,12 +4,13 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import partial
 from itertools import combinations
+from typing import Final
 
 import psycopg
 
 from filmseek.films import count_films
-from filmseek.search.embed import EmbeddingTable, count_missing_embeddings
-from filmseek.search.embedder import Embedder, LocalEmbedder
+from filmseek.search.embed import count_missing_embeddings
+from filmseek.search.embedder import Embedder, embedder_for
 from filmseek.search.search import (
     EmbeddingsMissingError,
     SearchResult,
@@ -17,10 +18,12 @@ from filmseek.search.search import (
     keyword_search,
     semantic_search,
 )
+from filmseek.search.tables import EmbeddingTable
+from filmseek.search.voyage import VOYAGE_MODEL
 
 # The model that a search name without a model means, such as "hybrid". The recorded verdicts use
 # such names, so this stays the same when another model becomes the default.
-UNNAMED_MODEL = "BAAI/bge-small-en-v1.5"
+UNNAMED_MODEL: Final = "BAAI/bge-small-en-v1.5"
 
 type SearchFunction = Callable[[psycopg.Connection, Embedder, str, int], list[SearchResult]]
 
@@ -127,11 +130,18 @@ def measured_models() -> list[MeasuredModel]:
     """Every model that is measured, whichever one the settings name. The oldest comes first."""
     return [
         MeasuredModel(
-            LocalEmbedder(UNNAMED_MODEL),
+            embedder_for(UNNAMED_MODEL),
             kinds=tuple(VARIANTS),
             pairs=PAIRS,
             tables=("film_embeddings", "film_chunk_embeddings"),
-        )
+        ),
+        # It reads every plot whole, so it has no pieces.
+        MeasuredModel(
+            embedder_for(VOYAGE_MODEL),
+            kinds=("semantic", "hybrid"),
+            pairs=(),
+            tables=("film_embeddings_1024",),
+        ),
     ]
 
 

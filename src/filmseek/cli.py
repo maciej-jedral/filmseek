@@ -58,9 +58,16 @@ from filmseek.films import count_films
 from filmseek.loading.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.loading.download import DownloadError, download
 from filmseek.loading.load import MINIMUM_WORDS, load
-from filmseek.search.embed import count_missing_embeddings, embed_chunks, embed_films
-from filmseek.search.embedder import get_embedder
+from filmseek.search.embed import (
+    count_missing_embeddings,
+    embed_chunks,
+    embed_films,
+    first_films_to_embed,
+)
+from filmseek.search.embedder import PiecesEmbedder, get_embedder
 from filmseek.search.search import EmbeddingsMissingError
+from filmseek.search.tables import EmbeddingTable
+from filmseek.search.voyage import BATCH_CHARACTERS, BATCH_FILMS, VoyageEmbedder, VoyageError
 from filmseek.settings import get_settings
 
 
@@ -69,7 +76,10 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("migrate", help="bring the database schema up to date")
     commands.add_parser("load", help="download the films and load them into the database")
-    commands.add_parser("embed", help="make the embeddings that films still miss")
+    embed_parser = commands.add_parser("embed", help="make the embeddings that films still miss")
+    embed_parser.add_argument(
+        "--limit", type=positive_number, metavar="N", help="embed at most N films"
+    )
     evaluate_parser = commands.add_parser(
         "evaluate", help="measure every kind of search with the test queries"
     )
@@ -87,7 +97,7 @@ def main() -> None:
         case "load":
             run_load()
         case "embed":
-            run_embed()
+            run_embed(arguments.limit)
         case "evaluate":
             run_evaluate(arguments.save)
         case "judge-found-films" if arguments.step == "prepare":
@@ -155,16 +165,47 @@ def run_load() -> None:
     print(f"Skipped {result.too_short:,} films with a plot under {MINIMUM_WORDS} words")
 
 
-def run_embed() -> None:
+def run_embed(limit: int | None) -> None:
     embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
-        films = count_missing_embeddings(connection, embedder.model, "film_embeddings")
-        print(f"{films:,} films to embed whole with {embedder.model}")
-        print_progress(films, embed_films(connection, embedder))
-        # Second, because the first piece of every film reuses the embedding made above.
-        films = count_missing_embeddings(connection, embedder.model, "film_chunk_embeddings")
-        print(f"{films:,} films to embed in pieces")
-        print_progress(films, embed_chunks(connection, embedder))
+        if isinstance(embedder, VoyageEmbedder):
+            embed_with_voyage(connection, embedder, limit)
+        else:
+            embed_locally(connection, embedder, limit)
+
+
+def embed_locally(
+    connection: psycopg.Connection, embedder: PiecesEmbedder, limit: int | None
+) -> None:
+    pieces: EmbeddingTable = "film_chunk_embeddings"
+    chosen = None
+    if limit is not None:
+        chosen = first_films_to_embed(connection, embedder.model, [embedder.table, pieces], limit)
+    films = count_missing_embeddings(connection, embedder.model, embedder.table, chosen)
+    print(f"{films:,} films to embed whole with {embedder.model}")
+    print_progress(films, embed_films(connection, embedder, film_ids=chosen))
+    # Second, because the first piece of every film reuses the embedding made above.
+    films = count_missing_embeddings(connection, embedder.model, pieces, chosen)
+    print(f"{films:,} films to embed in pieces")
+    print_progress(films, embed_chunks(connection, embedder, film_ids=chosen))
+
+
+def embed_with_voyage(
+    connection: psycopg.Connection, embedder: VoyageEmbedder, limit: int | None
+) -> None:
+    chosen = None
+    if limit is not None:
+        chosen = first_films_to_embed(connection, embedder.model, [embedder.table], limit)
+    films = count_missing_embeddings(connection, embedder.model, embedder.table, chosen)
+    print(f"{films:,} films to embed whole with {embedder.model}")
+    batches = embed_films(connection, embedder, BATCH_FILMS, BATCH_CHARACTERS, chosen)
+    try:
+        print_progress(films, batches)
+    except VoyageError as error:
+        sys.exit(str(error))
+    finally:
+        # Also after an error, because the batches before it were counted.
+        print(f"Voyage counted {embedder.tokens:,} tokens")
 
 
 def print_progress(total: int, batches: Iterator[int]) -> None:

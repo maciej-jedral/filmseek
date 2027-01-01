@@ -1,6 +1,7 @@
 import math
 
 from filmseek.evaluation.searches import UNNAMED_MODEL
+from filmseek.search.tables import EmbeddingTable
 
 TOPICS = [
     {"sea", "seal", "lighthouse", "ocean"},
@@ -17,6 +18,7 @@ class FakeEmbedder:
     """
 
     max_tokens = 510
+    table: EmbeddingTable = "film_embeddings"
 
     def __init__(self, model: str = UNNAMED_MODEL, topics: list[set[str]] = TOPICS) -> None:
         self.model = model
