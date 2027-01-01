@@ -23,31 +23,24 @@ function nameOf({ search, model }, data) {
 
 /** How the judge sees a search in one comparison with another. */
 function judgeOpinion(comparison, search) {
-  if (comparison.tallies.overall.not_judged > 0) return "not fully judged yet";
-  if (comparison.clear_winner === null) return "no clear winner";
-  return comparison.clear_winner === search ? "preferred" : "not preferred";
+  if (comparison.tallies.overall.not_judged > 0) return "Not fully judged yet";
+  if (comparison.clear_winner === null) return "No clear winner";
+  return comparison.clear_winner === search ? "Preferred" : "Not preferred";
 }
 
-function judgeSentences({ search, model }) {
-  const comparisons = model.comparisons.filter(
-    ({ first, second }) => [first, second].includes(search) && !isChunked(first) && !isChunked(second),
-  );
-  return [
-    element("p", {}, "An LLM judge compared its results with those of the other searches:"),
-    element(
-      "ul",
-      {},
-      ...comparisons.map((comparison) => {
-        const other = comparison.first === search ? comparison.second : comparison.first;
-        return element(
-          "li",
-          {},
-          `against ${SEARCH_NAMES[other].toLowerCase()} search: `,
-          element("strong", {}, judgeOpinion(comparison, search)),
-        );
-      }),
-    ),
-  ];
+/** A short fact in large letters, with its explanation below. */
+function fact(value, explanation) {
+  return element("li", {}, element("strong", {}, value), " ", element("span", {}, explanation));
+}
+
+function judgeFacts({ search, model }) {
+  return model.comparisons
+    .filter(({ first, second }) => [first, second].includes(search) && !isChunked(first) && !isChunked(second))
+    .map((comparison) => {
+      const other = comparison.first === search ? comparison.second : comparison.first;
+      const explanation = `against ${SEARCH_NAMES[other].toLowerCase()} search, says an LLM judge`;
+      return fact(judgeOpinion(comparison, search), explanation);
+    });
 }
 
 export function answer(data) {
@@ -57,15 +50,15 @@ export function answer(data) {
   const [winner] = winners;
   const names = capitalised(joined(winners.map((entry) => nameOf(entry, data))));
 
+  const facts = [
+    fact(percent(overallRecall(winner)), "of the films that a query should find are in the top ten, on average"),
+  ];
+  if (winners.length === 1 && winner.model) facts.push(...judgeFacts(winner));
+
   const parts = [
     element("h2", {}, winners.length === 1 ? `${names} finds the most expected films.` : `${names} share first place.`),
-    element(
-      "p",
-      {},
-      "On average, ",
-      element("strong", {}, percent(overallRecall(winner))),
-      " of the films that a query should find are in the top ten. This compares the searches on whole plots.",
-    ),
+    element("ul", { class: "facts" }, ...facts),
+    element("p", {}, "This compares the searches on whole plots."),
   ];
 
   const bestChunked = best(all.filter((entry) => isChunked(entry.search)));
@@ -82,8 +75,6 @@ export function answer(data) {
       ),
     );
   }
-
-  if (winners.length === 1 && winner.model) parts.push(...judgeSentences(winner));
 
   for (const [kind, name] of Object.entries(KINDS)) {
     if (whole.every((entry) => entry.results.summaries[kind].score.recall === 0)) {
