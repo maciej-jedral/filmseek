@@ -1,6 +1,42 @@
 [
   {
     "name": "BAAI/bge-small-en-v1.5",
-    "folder": "bge-small-en-v1.5"
+    "folder": "bge-small-en-v1.5",
+    "searches": [
+      "semantic",
+      "semantic-indexed",
+      "hybrid",
+      "hybrid-indexed",
+      "semantic-chunked",
+      "semantic-chunked-indexed",
+      "hybrid-chunked",
+      "hybrid-chunked-indexed"
+    ],
+    "pairs": [
+      [
+        "keyword",
+        "semantic"
+      ],
+      [
+        "keyword",
+        "hybrid"
+      ],
+      [
+        "semantic",
+        "hybrid"
+      ],
+      [
+        "semantic",
+        "semantic-chunked"
+      ],
+      [
+        "hybrid",
+        "hybrid-chunked"
+      ],
+      [
+        "semantic-chunked",
+        "hybrid-chunked"
+      ]
+    ]
   }
 ]

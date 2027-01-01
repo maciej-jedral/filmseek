@@ -12,8 +12,6 @@ from filmseek.database.connection import connect
 from filmseek.database.migrate import migrate
 from filmseek.evaluation.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
-    INDEXED,
-    VARIANTS,
     Outcome,
     QueriesError,
     agreement,
@@ -26,7 +24,6 @@ from filmseek.evaluation.evaluate import (
 from filmseek.evaluation.judge_found_films import (
     FOUND_FILMS_QUERIES_FILE,
     JUDGE_ANSWERS_FILE,
-    PAIRS,
     Verdict,
     clear_winner,
     compare_searches,
@@ -43,9 +40,18 @@ from filmseek.evaluation.results import (
     EXPECTED_FILMS_RESULTS,
     FOUND_FILMS_RESULTS,
     MODELS_FILE,
-    add_model,
     save_comparisons,
+    save_models,
     save_results,
+)
+from filmseek.evaluation.searches import (
+    INDEXED,
+    MeasuredModel,
+    Pair,
+    all_pairs,
+    all_searches,
+    measured_models,
+    with_embeddings,
 )
 from filmseek.evaluation.vector_index import temporary_indexes
 from filmseek.films import count_films
@@ -53,7 +59,7 @@ from filmseek.loading.corpus import CORPUS_SHA256, CORPUS_URL
 from filmseek.loading.download import DownloadError, download
 from filmseek.loading.load import MINIMUM_WORDS, load
 from filmseek.search.embed import count_missing_embeddings, embed_chunks, embed_films
-from filmseek.search.embedder import Embedder, get_embedder
+from filmseek.search.embedder import get_embedder
 from filmseek.search.search import EmbeddingsMissingError
 from filmseek.settings import get_settings
 
@@ -172,18 +178,21 @@ def print_progress(total: int, batches: Iterator[int]) -> None:
 
 
 def run_evaluate(save: bool) -> None:
-    embedder = get_embedder()
     with connect(get_settings().database_url) as connection:
         try:
             queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
             check_films_exist(connection, queries)
+            models, left_out = usable_models(connection)
+            if save and left_out:
+                sys.exit("Nothing was measured: --save needs the embeddings of every model")
+            searches, pairs = all_searches(models), all_pairs(models)
             print("Building the vector indexes, which are removed at the end")
             with temporary_indexes(connection):
-                outcomes = evaluate_all(connection, embedder, queries, VARIANTS)
+                outcomes = evaluate_all(connection, queries, searches)
             for name, group in outcomes.items():
                 print_evaluation(name, group)
             print_index_comparison(outcomes)
-            verdicts = judged_comparisons(connection, embedder)
+            verdicts = judged_comparisons(connection, pairs)
             print_verdicts(verdicts)
         except (QueriesError, EmbeddingsMissingError) as error:
             sys.exit(str(error))
@@ -192,17 +201,29 @@ def run_evaluate(save: bool) -> None:
     # Only now, so that all the files come from one complete run.
     if save:
         now = datetime.now(UTC)
-        files = save_results(EXPECTED_FILMS_RESULTS, now, films, embedder.model, outcomes)
-        files += save_comparisons(FOUND_FILMS_RESULTS, now, films, embedder.model, verdicts)
+        files = save_results(EXPECTED_FILMS_RESULTS, now, films, searches, outcomes)
+        files += save_comparisons(FOUND_FILMS_RESULTS, now, films, pairs, verdicts)
         # Last, so that the list never names a model whose files are not there.
-        add_model(MODELS_FILE, embedder.model)
+        save_models(MODELS_FILE, models)
         print(f"\nSaved the results to {', '.join(str(file) for file in files)}")
 
 
-def judged_comparisons(connection: psycopg.Connection, embedder: Embedder) -> list[Verdict]:
+def usable_models(
+    connection: psycopg.Connection,
+) -> tuple[list[MeasuredModel], list[MeasuredModel]]:
+    """The models to measure, and those that are left out because they have no embeddings."""
+    models = measured_models()
+    usable = with_embeddings(connection, models)
+    left_out = [model for model in models if model not in usable]
+    for model in left_out:
+        print(f"Leaving out {model.name}, because no film has an embedding of it")
+    return usable, left_out
+
+
+def judged_comparisons(connection: psycopg.Connection, pairs: list[Pair]) -> list[Verdict]:
     """Compare the searches as they are now, with the verdicts that are still valid."""
     queries = read_comparison_queries(FOUND_FILMS_QUERIES_FILE)
-    comparisons = compare_searches(connection, embedder, queries)
+    comparisons = compare_searches(connection, queries, pairs)
     return decide(comparisons, read_judgements(JUDGE_ANSWERS_FILE))
 
 
@@ -214,7 +235,8 @@ def packets_directory() -> Path:
 def run_prepare(queries: int | None, discard: bool) -> None:
     with connect(get_settings().database_url) as connection:
         try:
-            verdicts = judged_comparisons(connection, get_embedder())
+            models, _ = usable_models(connection)
+            verdicts = judged_comparisons(connection, all_pairs(models))
             comparisons = still_to_judge(verdicts, queries)
             prepare(connection, packets_directory(), comparisons, random.Random(), discard)
         except (EmbeddingsMissingError, JudgingError) as error:
@@ -254,9 +276,13 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
 
 
 def print_index_comparison(outcomes: dict[str, list[Outcome]]) -> None:
+    # Only today's model has indexes, and it can be left out.
+    measured = {indexed: exact for indexed, exact in INDEXED.items() if indexed in outcomes}
+    if not measured:
+        return
     print("\nThe vector index against exact search; times are median totals in milliseconds")
     print(f"{'':18}{'same top 10':>12}{'exact':>7}{'index':>7}{'change':>8}")
-    for indexed, exact in INDEXED.items():
+    for indexed, exact in measured.items():
         before = summarise(outcomes[exact]).total_ms
         after = summarise(outcomes[indexed]).total_ms
         same = agreement(outcomes[exact], outcomes[indexed])
@@ -265,16 +291,20 @@ def print_index_comparison(outcomes: dict[str, list[Outcome]]) -> None:
 
 def print_verdicts(verdicts: list[Verdict]) -> None:
     print("\nJudge found films: a search wins a query when the judges prefer it in both rounds")
-    for first, second in PAIRS:
+    # dict.fromkeys removes duplicates and, unlike a set, keeps the order.
+    pairs = dict.fromkeys((item.comparison.first, item.comparison.second) for item in verdicts)
+    for first, second in pairs:
         pair = of_pair(verdicts, first, second)
         winner = clear_winner(pair)
         conclusion = "no clear winner" if winner is None else f"{winner} is better"
         print(f"\n{first} against {second}, {len(pair)} queries: {conclusion}")
-        print(f"{'':10}{first:>18}{second:>18}{'ties':>6}{'not judged':>12}")
+        # A name with a model is long.
+        width = max(18, len(first) + 2, len(second) + 2)
+        print(f"{'':10}{first:>{width}}{second:>{width}}{'ties':>6}{'not judged':>12}")
         for label, group in by_category(pair).items():
             counts = tally(group)
             print(
-                f"{label:10}{counts.first_wins:18}{counts.second_wins:18}"
+                f"{label:10}{counts.first_wins:{width}}{counts.second_wins:{width}}"
                 f"{counts.ties:6}{counts.not_judged:12}"
             )
 

@@ -1,19 +1,18 @@
 """Keeps the results of `filmseek evaluate` in the repo, as JSON files.
 
-Each embedding model has its own folder, so that saving the results of one leaves the others alone.
+Each embedding model has its own folder. Keyword search and the comparisons across models do not
+belong to one model, so they are outside these folders.
 """
 
 import json
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from pydantic import TypeAdapter
-
 from filmseek.evaluation.evaluate import FilmTitle, Outcome, Summary, by_category, summarise
 from filmseek.evaluation.judge_found_films import (
-    PAIRS,
     RoundAnswer,
     Tally,
     Verdict,
@@ -22,12 +21,15 @@ from filmseek.evaluation.judge_found_films import (
     of_pair,
     tally,
 )
+from filmseek.evaluation.searches import MeasuredModel, Pair, Search, model_folder
 
 # Relative to the working directory, which is the repo, not to this folder.
 EXPECTED_FILMS_RESULTS = Path("evaluation/find-expected-films/results")
 FOUND_FILMS_RESULTS = Path("evaluation/judge-found-films/results")
-# Lists the models with saved results, because a static page cannot list folders.
+# Lists the models and what is saved for each, because a static page cannot list folders.
 MODELS_FILE = Path("evaluation/models.json")
+# The folder of the comparisons between two models, next to the folders of the models.
+ACROSS_MODELS_FOLDER = "across-models"
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,9 @@ class SavedModel:
     name: str
     # The folder with this model's files, inside the results folder of each test.
     folder: str
+    # The names of its files there, without .json. Those of pairs are "first-vs-second".
+    searches: list[str]
+    pairs: list[tuple[str, str]]
 
 
 @dataclass(frozen=True)
@@ -86,7 +91,9 @@ class SavedComparisons:
     second: str
     saved_at: str
     films: int
+    # A file has only one of these two: the second for a pair that compares two models.
     embedding_model: str
+    embedding_models: list[str]
     # The better search, or null if there is no clear winner.
     clear_winner: str | None
     # Overall and for each category.
@@ -97,36 +104,30 @@ class SavedComparisons:
     queries: list[ComparedQuery]
 
 
-def model_folder(model: str) -> str:
-    """The part of the name after the last slash: BAAI/bge-small-en-v1.5 -> bge-small-en-v1.5."""
-    return model.rsplit("/", maxsplit=1)[-1]
-
-
 def save_results(
     directory: Path,
     saved_at: datetime,
     films: int,
-    embedding_model: str,
+    searches: Sequence[Search],
     outcomes: dict[str, list[Outcome]],
 ) -> list[Path]:
-    """Write one file for each kind of search, given its outcomes by name, over any older one.
+    """Write one file for each search, given the outcomes by its name, over any older one.
 
-    They go in the model's folder, except the file of keyword search, which all models share.
+    They go in the folder of its model, except the file of keyword search, which uses none.
     """
-    model_directory = directory / model_folder(embedding_model)
-    model_directory.mkdir(parents=True, exist_ok=True)
     files: list[Path] = []
-    for search, group in outcomes.items():
-        uses_model = search != "keyword"
+    for search in searches:
+        group = outcomes[search.name]
         results = SavedResults(
-            search=search,
+            search=search.name,
             saved_at=saved_at.isoformat(timespec="seconds"),
             films=films,
-            embedding_model=embedding_model if uses_model else None,
+            embedding_model=search.model,
             summaries={label: summarise(part) for label, part in by_category(group).items()},
             queries=[query_result(outcome) for outcome in group],
         )
-        file = (model_directory if uses_model else directory) / f"{search}.json"
+        folder = directory if search.model is None else directory / model_folder(search.model)
+        file = folder / f"{search.kind}.json"
         # asdict turns the nested dataclasses into dicts, which the json module can write.
         write_json(file, asdict(results))
         files.append(file)
@@ -137,51 +138,55 @@ def save_comparisons(
     directory: Path,
     saved_at: datetime,
     films: int,
-    embedding_model: str,
+    pairs: Sequence[Pair],
     verdicts: list[Verdict],
 ) -> list[Path]:
-    """Write one file for each pair of searches to the model's folder, over any older one."""
-    model_directory = directory / model_folder(embedding_model)
-    model_directory.mkdir(parents=True, exist_ok=True)
+    """Write one file for each pair of searches, over any older one.
+
+    They go in the folder of the pair's model, or in "across-models" if it has two.
+    """
     files: list[Path] = []
-    for first, second in PAIRS:
-        group = of_pair(verdicts, first, second)
+    for pair in pairs:
+        first, second = pair.first, pair.second
+        group = of_pair(verdicts, first.name, second.name)
         rounds_agree, judged_in_two_rounds = count_agreements(group)
         results = SavedComparisons(
-            first=first,
-            second=second,
+            first=first.name,
+            second=second.name,
             saved_at=saved_at.isoformat(timespec="seconds"),
             films=films,
-            embedding_model=embedding_model,
+            embedding_model=pair.models[0],
+            embedding_models=pair.models,
             clear_winner=clear_winner(group),
             tallies={label: tally(part) for label, part in by_category(group).items()},
             rounds_agree=rounds_agree,
             judged_in_two_rounds=judged_in_two_rounds,
             queries=[compared_query(verdict) for verdict in group],
         )
-        file = model_directory / f"{first}-vs-{second}.json"
-        write_json(file, asdict(results))
+        content = asdict(results)
+        if len(pair.models) > 1:
+            del content["embedding_model"]
+            file = directory / ACROSS_MODELS_FOLDER / f"{first.kind}.json"
+        else:
+            del content["embedding_models"]
+            file = directory / model_folder(pair.models[0]) / f"{first.kind}-vs-{second.kind}.json"
+        write_json(file, content)
         files.append(file)
     return files
 
 
-def read_models(file: Path) -> list[SavedModel]:
-    """Read the models with saved results. There is no file before the first save."""
-    if not file.exists():
-        return []
-    return TypeAdapter(list[SavedModel]).validate_json(file.read_text(encoding="utf-8"))
-
-
-def add_model(file: Path, model: str) -> None:
-    """Add the model to the end of the list, unless it is there already."""
-    models = read_models(file)
-    added = SavedModel(name=model, folder=model_folder(model))
-    if added not in models:
-        write_json(file, [asdict(saved) for saved in [*models, added]])
+def save_models(file: Path, models: Sequence[MeasuredModel]) -> None:
+    """Write the list of models, over any older one."""
+    saved = [
+        SavedModel(model.name, model_folder(model.name), list(model.kinds), list(model.pairs))
+        for model in models
+    ]
+    write_json(file, [asdict(model) for model in saved])
 
 
 def write_json(file: Path, content: dict[str, Any] | list[dict[str, Any]]) -> None:
     text = json.dumps(content, ensure_ascii=False, indent=2)
+    file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(text + "\n", encoding="utf-8")
 
 

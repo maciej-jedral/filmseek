@@ -15,7 +15,8 @@ There are two tests. Each has its own folder and its own 30 queries:
 
 In both folders, `queries.yaml` is what goes in, and `results/` is what comes out. Inside `results/`, each embedding model
 has a folder, named after the last part of the model's name, so the results of several models can stay next to each
-other. [`models.json`](models.json) lists the models that have saved results.
+other. [`models.json`](models.json) lists the models that have saved results, with the searches and pairs
+saved for each.
 
 # Test 1: find expected films
 
@@ -83,12 +84,11 @@ These are the files of today's model, `BAAI/bge-small-en-v1.5`:
 | [`hybrid-chunked.json`](find-expected-films/results/bge-small-en-v1.5/hybrid-chunked.json) | hybrid search: keyword and chunked semantic search, merged |
 | `…-indexed.json` | the last four again, each with a vector index |
 
-A file holds the scores and median times, overall and per category, and for every query the expected films, the
-top ten and the missed films. Saving again replaces the files of the model in use and `keyword.json`, and Git keeps the
-older ones. So the times of one model always come from the same run, but those of two models may not, and
-`keyword.json` has the time of the latest run. On the same films, embeddings and code the scores stay the same, and only the
-times differ. The searches with an index are the exception: each run builds the index anew, with some chance in it, so
-a film can come or go.
+A file holds the scores and median times, overall and per category, and for every query the expected films, the top
+ten and the missed films. Saving again replaces all the files, and Git keeps the older ones. One run measures every
+model, and all searches take turns in it, so their times can be compared. On the same films, embeddings and code the
+scores stay the same, and only the times differ. The searches with an index are the exception: each run builds the
+index anew, with some chance in it, so a film can come or go.
 
 ## How far to trust it
 

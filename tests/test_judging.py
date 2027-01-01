@@ -19,6 +19,7 @@ from filmseek.evaluation.judge_found_films import (
     still_to_judge,
 )
 from filmseek.evaluation.judging import JudgingError, prepare, record
+from filmseek.evaluation.searches import KEYWORD, PAIRS, Pair, Search
 from filmseek.search.embed import embed_chunks, embed_films
 from tests.fake_embedder import FakeEmbedder
 
@@ -36,7 +37,10 @@ def comparisons(sample_films: psycopg.Connection, embedder: FakeEmbedder) -> lis
     """The 8 comparisons of the three queries whose two lists differ."""
     list(embed_films(sample_films, embedder))
     list(embed_chunks(sample_films, embedder))
-    comparisons = compare_searches(sample_films, embedder, QUERIES)
+    searches = {kind: Search(kind, embedder) for pair in PAIRS for kind in pair}
+    searches["keyword"] = KEYWORD
+    pairs = [Pair(searches[first], searches[second]) for first, second in PAIRS]
+    comparisons = compare_searches(sample_films, QUERIES, pairs)
     # For "winter" and "policeman", hybrid search returns what semantic search does. The invented
     # plots are too short to split, so the chunked searches return what the whole-plot ones do.
     different = [comparison for comparison in comparisons if not comparison.is_identical]

@@ -4,12 +4,10 @@ import pytest
 from filmseek.cli import print_evaluation
 from filmseek.evaluation.evaluate import (
     EXPECTED_FILMS_QUERIES_FILE,
-    VARIANTS,
     FilmTitle,
     Outcome,
     QueriesError,
     Score,
-    Search,
     TestQuery,
     check_films_exist,
     evaluate,
@@ -19,9 +17,8 @@ from filmseek.evaluation.evaluate import (
     reciprocal_rank,
     summarise,
 )
+from filmseek.evaluation.searches import KEYWORD, Search
 from filmseek.search.embed import embed_films
-from filmseek.search.embedder import Embedder
-from filmseek.search.search import SearchResult
 from tests.fake_embedder import FakeEmbedder
 
 
@@ -50,8 +47,8 @@ def test_each_kind_of_search_is_measured(
         "plot": [TestQuery(query="winter", films={8: "Snowed In"})],
     }
 
-    keyword = evaluate(sample_films, embedder, queries, VARIANTS["keyword"])
-    semantic = evaluate(sample_films, embedder, queries, VARIANTS["semantic"])
+    keyword = evaluate(sample_films, queries, KEYWORD)
+    semantic = evaluate(sample_films, queries, Search("semantic", embedder))
 
     assert [outcome.category for outcome in keyword] == ["exact", "plot"]
     # Keyword search finds only film 4.
@@ -70,26 +67,22 @@ def test_each_kind_of_search_is_measured(
     assert all(outcome.embedding_ms > 0 and outcome.database_ms > 0 for outcome in semantic)
 
 
-def test_searches_take_turns_and_swap_their_order(
-    migrated: psycopg.Connection, embedder: FakeEmbedder
+def test_searches_of_two_models_take_turns_and_swap_their_order(
+    migrated: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     calls: list[tuple[str, str]] = []
 
-    def search_named(name: str) -> Search:
-        def search(
-            _connection: psycopg.Connection, _embedder: Embedder, query: str, _limit: int
-        ) -> list[SearchResult]:
-            calls.append((query, name))
-            return []
+    def embed_query(self: FakeEmbedder, query: str) -> list[float]:
+        calls.append((query, self.model))
+        return [1.0] * 384
 
-        return search
-
+    monkeypatch.setattr(FakeEmbedder, "embed_query", embed_query)
     queries = {"plot": [TestQuery(query=query, films={1: "The Seal"}) for query in ("q1", "q2")]}
-    searches = {"a": search_named("a"), "b": search_named("b")}
-    outcomes = evaluate_all(migrated, embedder, queries, searches)
+    searches = [Search("semantic", FakeEmbedder(model)) for model in ("a", "b")]
+    outcomes = evaluate_all(migrated, queries, searches)
 
     assert calls[2:] == [("q1", "a"), ("q1", "b"), ("q2", "b"), ("q2", "a")]
-    assert [outcome.query for outcome in outcomes["b"]] == ["q1", "q2"]
+    assert [outcome.query for outcome in outcomes["semantic@b"]] == ["q1", "q2"]
 
 
 def outcome(category: str, score: Score, database_ms: float, missed: list[str]) -> Outcome:
