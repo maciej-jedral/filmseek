@@ -5,18 +5,6 @@ project in Python, comparing keyword, semantic and hybrid search over about 42,0
 
 **[See which search works best](https://maciej-jedral.github.io/filmseek/)**: a page with charts, and every query with the films that each search found.
 
-For example, these are the first five films for "toys come alive when their owner leaves the room":
-
-| | Keyword | Semantic | Hybrid |
-|---|---|---|---|
-| 1 | Demonic Toys: Personal Demons | Toy Story 3 | Tin Toy |
-| 2 | Demonic Toys | Tin Toy | Toy Story |
-| 3 | Come Come Come Upward | Toy Story 2 | Demonic Toys |
-| 4 | Toy Story | Toy Story | Toy Story 3 |
-| 5 | Tin Toy | The Toy that Saved Christmas | Toy Story 2 |
-
-It does not always go this well: [the tests below](#which-search-is-best) show where the searches fail.
-
 ## How it works
 
 - **Keyword search** finds plots that share words with the query, using the full-text search of Postgres. It does not

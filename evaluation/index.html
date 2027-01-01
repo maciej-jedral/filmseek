@@ -37,12 +37,6 @@
       <a href="#trust">How far to trust it</a>
     </nav>
 
-    <p class="whole-page-switch">
-      <label><input type="checkbox" id="show-chunked"> Show chunked searches</label>
-      <small>They split long plots into pieces, because the model reads only the start of a long text. This applies to the
-        whole page.</small>
-    </p>
-
     <section id="films-found">
       <h2>Films found</h2>
       <p>Each query has a fixed list of films that a good search should return. A bar shows how many of them, on average,
@@ -54,6 +48,11 @@
         <label><input type="radio" name="kind" value="exact"> Exact names</label>
         <label><input type="radio" name="kind" value="theme"> Themes</label>
       </fieldset>
+      <p class="whole-page-switch">
+        <label><input type="checkbox" id="show-chunked"> Show chunked searches</label>
+        <small>They split long plots into pieces, because the model reads only the start of a long text. This applies to the
+          whole page.</small>
+      </p>
       <div id="found-chart"></div>
       <details>
         <summary>More scores</summary>

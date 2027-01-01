@@ -44,9 +44,7 @@ h3 {
 
 h1 {
   margin: 0.25rem 0 0.75rem;
-  font-size: clamp(2rem, 8vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
 }
 
 h2 {
@@ -159,9 +157,7 @@ input {
 }
 
 .whole-page-switch {
-  margin: 1.25rem 0 0;
-  padding: 0.75rem 0;
-  border-block: 1px solid var(--line);
+  margin: 1rem 0 0;
 }
 
 .whole-page-switch small {
