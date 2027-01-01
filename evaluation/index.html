@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>filmseek: which film search works best?</title>
+  <meta name="description" content="Keyword, semantic and hybrid search over film plots, measured with two tests.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="page/style.css">
+  <script type="module" src="page/main.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="project"><a href="https://github.com/maciej-jedral/filmseek">filmseek</a></p>
+    <h1>Which film search works best?</h1>
+  </header>
+
+  <noscript>
+    <p>This page needs JavaScript to show its charts. You can read
+      <a href="https://github.com/maciej-jedral/filmseek/blob/main/evaluation/README.md">about the tests and their
+      results on GitHub</a> instead.</p>
+  </noscript>
+  <p id="message" role="alert" hidden></p>
+
+  <!-- Hidden until every file is loaded. The numbers, and every sentence that names a winner, are filled in by page/main.js. -->
+  <div id="results" hidden>
+    <p id="intro"></p>
+
+    <section id="answer" aria-label="The answer"></section>
+
+    <p class="whole-page-switch">
+      <label><input type="checkbox" id="show-chunked"> Show chunked searches</label>
+      <small>They split long plots into pieces, because the model reads only the start of a long text. This applies to the
+        whole page.</small>
+    </p>
+
+    <section>
+      <h2>Films found</h2>
+      <p>Each query has a fixed list of films that a good search should return. A bar shows how many of them, on average,
+        are in the top ten. This is called recall@10.</p>
+      <fieldset id="kinds">
+        <legend>Kind of query</legend>
+        <label><input type="radio" name="kind" value="overall" checked> All queries</label>
+        <label><input type="radio" name="kind" value="plot"> Plot descriptions</label>
+        <label><input type="radio" name="kind" value="exact"> Exact names</label>
+        <label><input type="radio" name="kind" value="theme"> Themes</label>
+      </fieldset>
+      <div id="found-chart"></div>
+      <details>
+        <summary>More scores</summary>
+        <div class="scrolls" id="scores-table"></div>
+        <p><small>MRR@10 shows how high the first expected film is: 1 means always in first place. Precision@10 is the share of the
+          ten films that are expected ones. It is low for every search, because most queries have only a few.</small></p>
+      </details>
+    </section>
+
+    <section>
+      <h2>The judge’s results</h2>
+      <p>In a second test, with other queries, an LLM reads the top tens of two searches and picks the better one, without
+        knowing which search made which. It judges twice, with the lists swapped. A search wins a query only if it is
+        picked both times.</p>
+      <p><small>In each bar, the left part is the queries won by the search on the left, the right part those won by the search on
+        the right, and the pale part between them the ties.</small></p>
+      <div id="judge-chart"></div>
+    </section>
+
+    <section>
+      <h2>Speed</h2>
+      <p>The median time of a search, for the queries of the first test.</p>
+      <p id="speed-warning" class="warning" hidden></p>
+      <div id="speed-chart"></div>
+      <p><small>The times for embedding the query and for searching the database are medians of their own, so they need not
+        add up to the total.</small></p>
+      <h3>With a vector index</h3>
+      <p>Semantic search compares the query with every film. A vector index looks at only a part of them. That is faster, but can
+        miss films. The last column is the share of exact search’s top ten that the index also found.</p>
+      <div class="scrolls" id="index-table"></div>
+      <h3>When this was measured</h3>
+      <ul id="runs"></ul>
+    </section>
+
+    <section>
+      <h2>How far to trust it</h2>
+      <ul>
+        <li><strong>An LLM made the list of expected films and judged the results.</strong> No person has checked all of it.</li>
+        <li><strong>Only large differences mean something.</strong> <span id="query-count"></span></li>
+        <li><strong>Compare the scores; do not take them as absolute.</strong> Good films that are not on the list count as
+          wrong.</li>
+        <li><strong>The times come from one laptop.</strong> Another computer would give other ones.</li>
+      </ul>
+      <p><a href="https://github.com/maciej-jedral/filmseek/blob/main/evaluation/README.md">How the tests work, and their
+        limits</a></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
