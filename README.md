@@ -43,22 +43,36 @@ Two tests compare the searches, each with its own 30 queries: descriptions of a 
 - **Judge found films:** an LLM reads the top tens of two searches, without knowing which search made which, and picks
   the better one. It judges twice, with the two lists swapped, and a search wins only if it is picked both times.
 
-| Search | Recall@10 | MRR@10 | Median time | Wins against keyword | Wins against semantic |
-|---|---|---|---|---|---|
-| keyword | 0.29 | 0.20 | 153 ms | | 4, loses 14 |
-| semantic | 0.23 | 0.25 | 112 ms | 14, loses 4 | |
-| **hybrid** (the default) | **0.36** | **0.29** | 467 ms | 16, loses 4 | 7, loses 8 |
-| semantic, chunked | 0.27 | 0.26 | 132 ms | not judged | not judged |
-| hybrid, chunked | 0.40 | 0.31 | 770 ms | not judged | not judged |
+The first test:
 
-The other queries of the judged pairs are ties. Semantic and hybrid search are both clearly better than keyword search in the second test;
-between the two there is no clear winner. Hybrid is the default because it also finds the most expected films, mainly
-because it is better at exact names. It is slower than keyword or semantic search alone, and it needs the embeddings.
+| Search | Recall@10 | MRR@10 | Median time |
+|---|---|---|---|
+| keyword | 0.29 | 0.20 | 131 ms |
+| semantic | 0.23 | 0.25 | 101 ms |
+| **hybrid** (the default) | 0.36 | 0.29 | 406 ms |
+| semantic, chunked | 0.27 | 0.26 | 107 ms |
+| hybrid, chunked | 0.40 | 0.31 | 411 ms |
+
+The second test:
+
+| Pair | First wins | Second wins | Ties | Result |
+|---|---|---|---|---|
+| keyword against semantic | 4 | 14 | 12 | semantic is better |
+| keyword against hybrid | 4 | 16 | 10 | hybrid is better |
+| semantic against hybrid | 8 | 7 | 15 | no clear winner |
+| semantic against semantic, chunked | 2 | 2 | 26 | no clear winner |
+| hybrid against hybrid, chunked | 1 | 3 | 26 | no clear winner |
+| semantic, chunked against hybrid, chunked | 8 | 8 | 14 | no clear winner |
+
+Semantic and hybrid search are both clearly better than keyword search in the second test; between the two there is no
+clear winner. Hybrid is the default because it also finds more expected films than either, mainly because it is better
+at exact names. It is slower than keyword or semantic search alone, and it needs the embeddings.
 
 **Chunking helped a little.** The model reads only the start of a long plot, and 28% of the plots are too long for it. The
 chunked searches split those into overlapping pieces, and a film ranks by its best piece. Semantic search then
 found expected films for two more queries, and hybrid search for one more. That is less than the gain we had asked for
-before measuring, so the default still uses whole plots.
+before measuring, so the default still uses whole plots. In the second test, chunking made no clear difference: 26 of
+the 30 queries are ties, for semantic and for hybrid search.
 
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
 large differences. [The search tests](evaluation/README.md) has the details, the limits and every verdict.

@@ -251,11 +251,11 @@ def print_verdicts(verdicts: list[Verdict]) -> None:
         winner = clear_winner(pair)
         conclusion = "no clear winner" if winner is None else f"{winner} is better"
         print(f"\n{first} against {second}, {len(pair)} queries: {conclusion}")
-        print(f"{'':10}{first:>10}{second:>10}{'ties':>6}{'not judged':>12}")
+        print(f"{'':10}{first:>18}{second:>18}{'ties':>6}{'not judged':>12}")
         for label, group in by_category(pair).items():
             counts = tally(group)
             print(
-                f"{label:10}{counts.first_wins:10}{counts.second_wins:10}"
+                f"{label:10}{counts.first_wins:18}{counts.second_wins:18}"
                 f"{counts.ties:6}{counts.not_judged:12}"
             )
 

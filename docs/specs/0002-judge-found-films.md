@@ -152,4 +152,4 @@ One PR each, ending with the tour described in `AGENTS.md`.
 - [x] T3. `judge-found-films prepare` and `record`, the verdicts in `evaluate` and in `evaluation/judge-found-films/results/`, and the judge's
       instructions (R4-R8).
 - [x] T4. Run the judging, save the results, update both READMEs; the owner picks the default (R9).
-- [ ] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).
+- [x] T5. After T7 of spec 0001: judge the chunked searches, save the results, update the READMEs (R4-R9).
