@@ -1,8 +1,9 @@
 # 0002. Judge-found-films test and saved results
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-30
-- **Implemented in:** —
+- **Implemented in:** [#8](https://github.com/maciej-jedral/filmseek/pull/8), [#11](https://github.com/maciej-jedral/filmseek/pull/11), [#12](https://github.com/maciej-jedral/filmseek/pull/12), [#13](https://github.com/maciej-jedral/filmseek/pull/13),
+  [#14](https://github.com/maciej-jedral/filmseek/pull/14), [#15](https://github.com/maciej-jedral/filmseek/pull/15), [#16](https://github.com/maciej-jedral/filmseek/pull/16), [#19](https://github.com/maciej-jedral/filmseek/pull/19)
 
 ## Problem
 
