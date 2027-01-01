@@ -317,7 +317,7 @@ def print_evaluation(name: str, outcomes: list[Outcome]) -> None:
 
 
 def print_index_comparison(outcomes: dict[str, list[Outcome]]) -> None:
-    # Only today's model has indexes, and it can be left out.
+    # Only the first model has indexes, and it can be left out.
     measured = {indexed: exact for indexed, exact in INDEXED.items() if indexed in outcomes}
     if not measured:
         return

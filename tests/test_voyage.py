@@ -223,9 +223,11 @@ def test_the_settings_choose_the_model(monkeypatch: pytest.MonkeyPatch) -> None:
     assert embedder_for("BAAI/bge-small-en-v1.5").table == "film_embeddings"
 
     monkeypatch.setenv("FILMSEEK_VOYAGE_API_KEY", KEY)
-    monkeypatch.setenv("FILMSEEK_EMBEDDING_MODEL", "voyage-4-large")
+    monkeypatch.delenv("FILMSEEK_EMBEDDING_MODEL", raising=False)
+    assert Settings().embedding_model == "voyage-4-large"
+    monkeypatch.setenv("FILMSEEK_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
     settings = Settings()
-    assert settings.embedding_model == "voyage-4-large"
+    assert settings.embedding_model == "BAAI/bge-small-en-v1.5"
     assert KEY not in repr(settings)
 
     monkeypatch.setenv("FILMSEEK_EMBEDDING_MODEL", "voyage-4")

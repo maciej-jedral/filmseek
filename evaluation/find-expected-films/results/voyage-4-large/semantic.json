@@ -1,6 +1,6 @@
 {
   "search": "semantic@voyage-4-large",
-  "saved_at": "2027-01-01T18:44:59+00:00",
+  "saved_at": "2027-01-01T19:05:56+00:00",
   "films": 41892,
   "embedding_model": "voyage-4-large",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.4025
       },
       "precision": 0.09333333333333334,
-      "total_ms": 432.84236550061905,
-      "embedding_ms": 204.9509019998368,
-      "database_ms": 216.32061849959427
+      "total_ms": 279.6853719992214,
+      "embedding_ms": 109.82445099944016,
+      "database_ms": 170.11413000000175
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.125
       },
       "precision": 0.02,
-      "total_ms": 399.0102254992962,
-      "embedding_ms": 190.95236149951234,
-      "database_ms": 197.11945850031043
+      "total_ms": 282.6106449992949,
+      "embedding_ms": 111.4984200012259,
+      "database_ms": 171.2097609997727
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.5125
       },
       "precision": 0.1,
-      "total_ms": 433.6943730013445,
-      "embedding_ms": 203.50728949961194,
-      "database_ms": 223.35378500247316
+      "total_ms": 271.06633100083855,
+      "embedding_ms": 102.08575750039017,
+      "database_ms": 169.19345150017762
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.57
       },
       "precision": 0.16,
-      "total_ms": 448.66216049922514,
-      "embedding_ms": 212.79416399920592,
-      "database_ms": 216.9243344997085
+      "total_ms": 289.29647949917126,
+      "embedding_ms": 109.0385374991456,
+      "database_ms": 175.04788400037796
     }
   },
   "queries": [

@@ -1,6 +1,6 @@
 # 0002. Embedding model runs locally
 
-- **Status:** Accepted
+- **Status:** Superseded by [0005](0005-voyage-films-local-queries.md)
 - **Date:** 2026-12-28
 
 ## Context

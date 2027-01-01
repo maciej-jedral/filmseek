@@ -1,6 +1,6 @@
 {
   "search": "semantic-indexed",
-  "saved_at": "2027-01-01T18:44:59+00:00",
+  "saved_at": "2027-01-01T19:05:56+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.24972222222222223
       },
       "precision": 0.060000000000000005,
-      "total_ms": 175.45169349978096,
-      "embedding_ms": 29.77884049869317,
-      "database_ms": 139.2866350015538
+      "total_ms": 132.98611649952363,
+      "embedding_ms": 18.886552501498954,
+      "database_ms": 114.70572500002163
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 182.3358775000088,
-      "embedding_ms": 42.323124998802086,
-      "database_ms": 148.2769689991983
+      "total_ms": 135.72719099829555,
+      "embedding_ms": 19.673588500154437,
+      "database_ms": 115.65787299878139
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.5125
       },
       "precision": 0.09000000000000001,
-      "total_ms": 164.3918419995316,
-      "embedding_ms": 29.77884049869317,
-      "database_ms": 131.93145750119584
+      "total_ms": 130.93081749866542,
+      "embedding_ms": 18.31751649842772,
+      "database_ms": 112.68696450133575
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.23666666666666666
       },
       "precision": 0.09,
-      "total_ms": 182.12400050106226,
-      "embedding_ms": 28.071568498489796,
-      "database_ms": 143.4125515024789
+      "total_ms": 134.49673149989394,
+      "embedding_ms": 18.886552501498954,
+      "database_ms": 116.07244700098818
     }
   },
   "queries": [
@@ -155,20 +155,20 @@
           "title": "Occupant (2011)"
         },
         {
+          "id": 20904194,
+          "title": "Saheb Bahadur"
+        },
+        {
           "id": 34354986,
           "title": "Outsider (2012)"
         },
         {
+          "id": 21721640,
+          "title": "A Quiet Week in the House (1969)"
+        },
+        {
           "id": 24314436,
           "title": "Season's Greetings (1996)"
-        },
-        {
-          "id": 8928365,
-          "title": "Be Somebody... or Be Somebody's Fool!"
-        },
-        {
-          "id": 2368824,
-          "title": "The Extra (2005)"
         }
       ],
       "missed": [
@@ -255,10 +255,6 @@
           "title": "Lezare (2009)"
         },
         {
-          "id": 2679331,
-          "title": "The Hole (1999)"
-        },
-        {
           "id": 22055246,
           "title": "Elevator (2008)"
         },
@@ -285,6 +281,10 @@
         {
           "id": 32207988,
           "title": "Inside"
+        },
+        {
+          "id": 22297581,
+          "title": "Gas (1981)"
         }
       ],
       "missed": [
@@ -727,10 +727,6 @@
           "title": "Roti (1974)"
         },
         {
-          "id": 1016655,
-          "title": "Nousukausi (2003)"
-        },
-        {
           "id": 424829,
           "title": "Maborosi (1995)"
         },
@@ -749,6 +745,10 @@
         {
           "id": 28710312,
           "title": "Crayon Shin-chan: Adventure in Henderland (1996)"
+        },
+        {
+          "id": 28732628,
+          "title": "Hanamizuki (2010)"
         }
       ],
       "missed": [
@@ -847,10 +847,6 @@
           "title": "Les Fils de la vie et de la mort (2007)"
         },
         {
-          "id": 4343413,
-          "title": "Pulse (1988)"
-        },
-        {
           "id": 8066735,
           "title": "Cosmic Voyage (1996)"
         },
@@ -865,6 +861,10 @@
         {
           "id": 26458693,
           "title": "Space Master X-7 (1958)"
+        },
+        {
+          "id": 34985021,
+          "title": "Anomalías eléctricas (2010)"
         },
         {
           "id": 9873472,

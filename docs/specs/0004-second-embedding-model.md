@@ -1,8 +1,9 @@
 # 0004. A second embedding model
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2027-01-01
-- **Implemented in:**
+- **Implemented in:** [#30](https://github.com/maciej-jedral/filmseek/pull/30), [#31](https://github.com/maciej-jedral/filmseek/pull/31), [#32](https://github.com/maciej-jedral/filmseek/pull/32),
+  [#33](https://github.com/maciej-jedral/filmseek/pull/33), [#34](https://github.com/maciej-jedral/filmseek/pull/34)
 
 ## Problem
 
@@ -175,4 +176,4 @@ says that the judge has not compared the models goes.
   first test's results, and show both models on the page (R1, R4, R7, R9, R13)
 - [x] T4. Judge old against new, in batches that the owner agrees to: at most 120 packets, about 1.7 million tokens of the
   Claude plan. Show the results on the page (R11, R14)
-- [ ] T5. Apply the rule, write the ADR, and update the README, `evaluation/README.md`, `AGENTS.md` and `docs/ideas.md` (R15)
+- [x] T5. Apply the rule, write the ADR, and update the README, `evaluation/README.md`, `AGENTS.md` and `docs/ideas.md` (R15)

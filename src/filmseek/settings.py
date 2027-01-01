@@ -16,7 +16,8 @@ class Settings(BaseSettings):
 
     # The default is the `db` service in compose.yaml.
     database_url: str = "postgresql://filmseek:filmseek@db:5432/filmseek"
-    embedding_model: EmbeddingModel = "BAAI/bge-small-en-v1.5"
+    # Chosen by a rule that was set before measuring: docs/adr/0005-voyage-films-local-queries.md.
+    embedding_model: EmbeddingModel = "voyage-4-large"
     # Only for embedding films with voyage-4-large. A SecretStr shows as ***** when it is printed.
     voyage_api_key: SecretStr | None = None
     # Relative to the working directory, which is the repo.

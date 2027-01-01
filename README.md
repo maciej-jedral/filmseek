@@ -9,13 +9,15 @@ project in Python, comparing keyword, semantic and hybrid search over about 42,0
 
 - **Keyword search** finds plots that share words with the query, using the full-text search of Postgres. It does not
   know that a rare word says more than a common one, because Postgres does not weigh that.
-- **Semantic search** compares meanings. A small model (`bge-small-en-v1.5`) turns every plot into an embedding, a list of
-  384 numbers, and does the same with the query. The films whose numbers are closest to the query's come first.
+- **Semantic search** compares meanings. A model turns every plot into an embedding, a list of 1,024 numbers, and a smaller
+  model does the same with the query. The films whose numbers are closest to the query's come first.
 - **Hybrid search** takes the best 100 films of each and merges the two lists by position (reciprocal rank fusion). A
   film that is high in both lists comes out on top.
 
-It is built with Python, FastAPI, and Postgres with the pgvector extension. The model runs on your own CPU, so
-searching needs no paid service. The reasons for these choices are in [the decision records](docs/adr), and the plan
+It is built with Python, FastAPI, and Postgres with the pgvector extension. Voyage AI's large model
+(`voyage-4-large`) embeds the films once, through an API. Queries are embedded on your own CPU by its small open model
+(`voyage-4-nano`), so searching needs no key and no paid service. An older model that does everything locally is
+[one setting away](#choosing-the-model). The reasons for these choices are in [the decision records](docs/adr), and the plan
 is in [spec 0001](docs/specs/0001-film-search.md).
 
 ## Running it
@@ -35,8 +37,8 @@ Then download the films (48 MB, once) and load them:
 docker compose run --rm app filmseek load
 ```
 
-Then make the embeddings that search by meaning needs. This can take a few hours on a laptop
-CPU. You can stop it at any time; the next run continues where it stopped.
+Then [choose a model](#choosing-the-model) and make the embeddings that search by meaning needs. You can stop it at any
+time; the next run continues where it stopped.
 
 ```sh
 docker compose run --rm app filmseek embed
@@ -44,7 +46,36 @@ docker compose run --rm app filmseek embed
 
 Now search: <http://localhost:8100/search?q=toys+come+alive+when+their+owner+leaves+the+room>. This is hybrid search,
 which merges the results by keyword and by meaning. Add `&mode=keyword` or `&mode=semantic` to use only one of them.
-Keyword search works without embeddings.
+Keyword search works without embeddings. The first search by meaning downloads the model for queries.
+
+### Choosing the model
+
+| | `voyage-4-large` (the default) | `BAAI/bge-small-en-v1.5` |
+|---|---|---|
+| Who embeds the films | Voyage AI, through its API | your own CPU, in a few hours |
+| What it needs | an account and a key | nothing |
+| What it costs | nothing within Voyage's 200 million free tokens; the films take about 17 million | nothing |
+| Who embeds the queries | your own CPU | your own CPU |
+| Expected films found by hybrid search | 0.45 | 0.36 |
+
+**For `voyage-4-large`**, make an API key at [Voyage AI](https://www.voyageai.com/) and put it in a file named `.env`, which
+Git ignores:
+
+```sh
+FILMSEEK_VOYAGE_API_KEY=your-key
+```
+
+Without a payment method on the account, its rate limits are probably too low for `embed`. With one, tokens past the free ones
+are billed, so a run stops before 25 million. The plots, which are public, are sent to Voyage; your queries are not. To
+try it on a few films first, use `embed --limit 200`.
+
+**For `BAAI/bge-small-en-v1.5`**, put this in `.env` instead, before you run `embed`:
+
+```sh
+FILMSEEK_EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
+```
+
+You can embed with both and switch at any time: change the setting and run `docker compose up` again.
 
 ## Which search is best?
 
@@ -55,19 +86,30 @@ Two tests compare the searches, each with its own 30 queries: descriptions of a 
 - **Judge found films:** an LLM reads the top tens of two searches, without knowing which search made which, and picks
   the better one. It judges twice, with the two lists swapped, and a search wins only if it is picked both times.
 
-The first test. The chunked searches split long plots into pieces, because the model reads only the start of a long text:
+The first test, with both models. The chunked searches split long plots into pieces, because `bge-small-en-v1.5` reads only the
+start of a long text; `voyage-4-large` reads every plot whole:
 
-| Search | Recall@10 | MRR@10 | Median time |
-|---|---|---|---|
-| keyword | 0.29 | 0.20 | 237 ms |
-| semantic | 0.23 | 0.25 | 120 ms |
-| **hybrid** (the default) | 0.36 | 0.29 | 405 ms |
-| semantic, chunked | 0.27 | 0.26 | 150 ms |
-| hybrid, chunked | 0.40 | 0.31 | 406 ms |
+| Search | Model | Recall@10 | MRR@10 | Median time |
+|---|---|---|---|---|
+| keyword | none | 0.29 | 0.20 | 203 ms |
+| semantic | `bge-small-en-v1.5` | 0.23 | 0.25 | 153 ms |
+| hybrid | `bge-small-en-v1.5` | 0.36 | 0.29 | 383 ms |
+| semantic, chunked | `bge-small-en-v1.5` | 0.27 | 0.26 | 191 ms |
+| hybrid, chunked | `bge-small-en-v1.5` | 0.40 | 0.31 | 428 ms |
+| semantic | `voyage-4-large` | 0.43 | 0.40 | 280 ms |
+| **hybrid** (the default) | `voyage-4-large` | 0.45 | 0.34 | 525 ms |
 
-Semantic and hybrid search are both clearly better than keyword search in the second test; between the two there is no
-clear winner. Hybrid is the default because it also finds more expected films than either, mainly because it is better
-at exact names. It is slower than keyword or semantic search alone, and it needs the embeddings.
+**Why hybrid search:** in the second test, with `bge-small-en-v1.5`, semantic and hybrid search are both clearly better than
+keyword search, and between the two there is no clear winner. Hybrid search also finds more expected films than either,
+mainly because it is better at exact names. It is slower than either alone. With `voyage-4-large`, its lead over
+semantic search is small, and
+the judge has not compared the two.
+
+**Why `voyage-4-large`:** it passed a [rule](docs/specs/0004-second-embedding-model.md) that was set before measuring.
+Hybrid search
+with it finds 0.08 more of the expected films (at least 0.05 was needed), the judge does not clearly prefer the old
+model (the new one
+won 11 queries, the old one 4, and 15 were ties), and it takes 525 ms (at most 700 was allowed).
 
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
 large differences. [The results page](https://maciej-jedral.github.io/filmseek/) shows both tests in full, and [the search tests](evaluation/README.md) explains
@@ -75,20 +117,23 @@ how they work and what their limits are.
 
 ### What was learned
 
-- **Describing a plot in other words is still unsolved.** No search found any expected film for those ten queries, which
-  avoid the plot's own words on purpose. Chunking did not change that, so text that the model never read is not the main
-  reason. [Ideas for later](docs/ideas.md) lists what could be tried next.
+- **The model matters more than the tricks around it.** Changing the model raised the recall of semantic search from 0.23 to 0.43;
+  splitting long plots into pieces raised it to 0.27.
+- **Describing a plot in other words is still mostly unsolved.** Those ten queries avoid the plot's own words on purpose.
+  With `bge-small-en-v1.5`, no search found any expected film for them, with or without pieces. `voyage-4-large` is the
+  first to find some, for two of the ten. [Ideas for later](docs/ideas.md) lists what could be tried next.
 - **Keyword and semantic search are better at different things:** keyword search at exact names, and semantic search at
-  themes. Hybrid search is good at names and nearly as good as semantic search at themes, though no search finds most of
-  the expected films there.
+  themes. Hybrid search gets the names, but with `voyage-4-large` keyword search pulls it down at themes: it finds 0.29 of the
+  expected films there, and semantic search alone 0.49.
 - **The usual improvements have to earn their place.** Chunking and a vector index are common advice, but with these films
-  and this model neither gained enough: [pieces](evaluation/README.md#whole-plots-or-pieces) found a few more expected
+  and `bge-small-en-v1.5` neither gained enough: [pieces](evaluation/README.md#whole-plots-or-pieces) found a few more expected
   films, and [the index](evaluation/README.md#with-a-vector-index) saved 10% of the time. Setting the limits before
   measuring made it easy to leave them out.
 - **One test is not enough.** Keyword search finds more expected films than semantic search, but the judge
   prefers the results of semantic search.
 - **Measuring time is easy to get wrong.** An earlier run showed the index saving 26% on hybrid search, because the laptop
-  was busy during part of it. Once the searches took turns on each query, it was 10%.
+  was busy during part of it. Once the searches took turns on each query, it was 10%. And hybrid search with `voyage-4-large`
+  took 763 ms while other programs were running, but 525 ms once they were closed.
 
 ### Measuring it yourself
 

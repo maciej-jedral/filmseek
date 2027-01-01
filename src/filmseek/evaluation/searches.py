@@ -22,7 +22,7 @@ from filmseek.search.tables import EmbeddingTable
 from filmseek.search.voyage import VOYAGE_MODEL
 
 # The model that a search name without a model means, such as "hybrid". The recorded verdicts use
-# such names, so this stays the same when another model becomes the default.
+# such names, so this stays the same, although another model is the default now.
 UNNAMED_MODEL: Final = "BAAI/bge-small-en-v1.5"
 
 type SearchFunction = Callable[[psycopg.Connection, Embedder, str, int], list[SearchResult]]
@@ -44,7 +44,7 @@ VARIANTS: dict[str, SearchFunction] = {
 # Each search that uses a vector index, with the exact search that it should agree with.
 INDEXED = {name: name.removesuffix("-indexed") for name in VARIANTS if name.endswith("-indexed")}
 
-# The kinds of search that the judges compare within today's model.
+# The kinds of search that the judges compare within the first model.
 PAIRS = (
     ("keyword", "semantic"),
     ("keyword", "hybrid"),
