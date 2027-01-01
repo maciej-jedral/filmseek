@@ -1,6 +1,6 @@
 {
   "search": "hybrid-chunked",
-  "saved_at": "2027-01-01T13:32:04+00:00",
+  "saved_at": "2027-01-01T18:21:12+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
@@ -10,9 +10,9 @@
         "reciprocal_rank": 0.3136507936507936
       },
       "precision": 0.08,
-      "total_ms": 406.0204010002053,
-      "embedding_ms": 23.863196999855063,
-      "database_ms": 378.0052395002258
+      "total_ms": 575.02062849926,
+      "embedding_ms": 27.28971999931673,
+      "database_ms": 547.3513275010191
     },
     "plot": {
       "score": {
@@ -20,9 +20,9 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 765.1843510000162,
-      "embedding_ms": 21.677724500023032,
-      "database_ms": 738.2921309999801
+      "total_ms": 871.1844504996407,
+      "embedding_ms": 30.549523000445333,
+      "database_ms": 842.5756340002408
     },
     "exact": {
       "score": {
@@ -30,9 +30,9 @@
         "reciprocal_rank": 0.6576190476190477
       },
       "precision": 0.17,
-      "total_ms": 144.45380150004894,
-      "embedding_ms": 21.259426999904463,
-      "database_ms": 121.22119199966619
+      "total_ms": 240.19034800221561,
+      "embedding_ms": 24.96260100087966,
+      "database_ms": 208.95347050281998
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.2833333333333333
       },
       "precision": 0.07,
-      "total_ms": 610.2816970001186,
-      "embedding_ms": 41.75115350017222,
-      "database_ms": 542.725738000172
+      "total_ms": 689.8821585000405,
+      "embedding_ms": 27.05467999840039,
+      "database_ms": 664.594723000846
     }
   },
   "queries": [

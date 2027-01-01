@@ -171,7 +171,7 @@ says that the judge has not compared the models goes.
 - [x] T1. Searches that carry their own model: names, `evaluate` with several models, verdicts kept apart, `models.json` with
   `searches` and `pairs`, and the page reading it. Tested with fake embedders; nothing visible changes (R8-R10, R12)
 - [x] T2. The Voyage embedder, the migration, the settings, `embed --limit` and the token limit (R1-R7)
-- [ ] T3. The owner makes the account, adds a payment method, and makes the key. Embed 200 films, check tokens and cost, and after the owner's yes the rest. Save the
+- [x] T3. The owner makes the account, adds a payment method, and makes the key. Embed 200 films, check tokens and cost, and after the owner's yes the rest. Save the
   first test's results, and show both models on the page (R1, R4, R7, R9, R13)
 - [ ] T4. Judge old against new, in batches that the owner agrees to: at most 120 packets, about 1.7 million tokens of the
   Claude plan. Show the results on the page (R11, R14)

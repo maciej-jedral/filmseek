@@ -20,12 +20,14 @@ from filmseek.evaluation.judge_found_films import (
     read_judgements,
 )
 from filmseek.evaluation.results import (
+    ACROSS_MODELS_FOLDER,
     EXPECTED_FILMS_RESULTS,
     FOUND_FILMS_RESULTS,
     MODELS_FILE,
     save_results,
 )
 from filmseek.evaluation.searches import (
+    ACROSS_MODELS,
     KEYWORD,
     PAIRS,
     UNNAMED_MODEL,
@@ -338,16 +340,25 @@ def test_the_projects_saved_files_match_its_list_of_models() -> None:
     ]
 
     assert {file.name for file in EXPECTED_FILMS_RESULTS.iterdir()} == {"keyword.json", *folders}
-    assert {file.name for file in FOUND_FILMS_RESULTS.iterdir()} == folders
+    # A model without pairs of its own has no folder here. Two models also have pairs across them.
+    across = {ACROSS_MODELS_FOLDER} if len(models) > 1 else set[str]()
+    with_pairs = {model["folder"] for model in models if model["pairs"]}
+    assert {file.name for file in FOUND_FILMS_RESULTS.iterdir()} == with_pairs | across
     for model in models:
         assert model["folder"] == model_folder(model["name"])
         searches = {f"{kind}.json" for kind in model["searches"]}
         pairs = {f"{first}-vs-{second}.json" for first, second in model["pairs"]}
         for results, names in ((EXPECTED_FILMS_RESULTS, searches), (FOUND_FILMS_RESULTS, pairs)):
-            files = list((results / model["folder"]).iterdir())
+            files = list((results / model["folder"]).iterdir()) if names else []
             assert {file.name for file in files} == names
             for file in files:
                 assert json.loads(file.read_text("utf-8"))["embedding_model"] == model["name"]
+    if across:
+        files = list((FOUND_FILMS_RESULTS / ACROSS_MODELS_FOLDER).iterdir())
+        assert {file.name for file in files} == {f"{kind}.json" for kind in ACROSS_MODELS}
+        for file in files:
+            saved = json.loads(file.read_text("utf-8"))
+            assert saved["embedding_models"] == [model["name"] for model in models]
 
 
 def test_every_comparison_that_was_judged_is_still_judged() -> None:

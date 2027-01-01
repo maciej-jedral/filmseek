@@ -38,5 +38,14 @@
         "hybrid-chunked"
       ]
     ]
+  },
+  {
+    "name": "voyage-4-large",
+    "folder": "voyage-4-large",
+    "searches": [
+      "semantic",
+      "hybrid"
+    ],
+    "pairs": []
   }
 ]

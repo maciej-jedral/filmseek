@@ -1,18 +1,18 @@
 {
   "search": "hybrid-chunked-indexed",
-  "saved_at": "2027-01-01T13:32:04+00:00",
+  "saved_at": "2027-01-01T18:21:12+00:00",
   "films": 41892,
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "summaries": {
     "overall": {
       "score": {
         "recall": 0.3972222222222222,
-        "reciprocal_rank": 0.3136507936507936
+        "reciprocal_rank": 0.33031746031746034
       },
       "precision": 0.08,
-      "total_ms": 372.47212100010074,
-      "embedding_ms": 21.49383649975789,
-      "database_ms": 350.46324400013873
+      "total_ms": 501.5837829996599,
+      "embedding_ms": 25.594214999728138,
+      "database_ms": 474.087355998563
     },
     "plot": {
       "score": {
@@ -20,19 +20,19 @@
         "reciprocal_rank": 0.0
       },
       "precision": 0.0,
-      "total_ms": 723.9115765000861,
-      "embedding_ms": 21.639461000177107,
-      "database_ms": 654.3116220000229
+      "total_ms": 862.5983085003099,
+      "embedding_ms": 24.36219950141094,
+      "database_ms": 841.0886814999685
     },
     "exact": {
       "score": {
         "recall": 1.0,
-        "reciprocal_rank": 0.6576190476190477
+        "reciprocal_rank": 0.7076190476190476
       },
       "precision": 0.17,
-      "total_ms": 111.84217649997663,
-      "embedding_ms": 22.875230999943597,
-      "database_ms": 88.96651400004885
+      "total_ms": 222.61026300111553,
+      "embedding_ms": 29.98954050053726,
+      "database_ms": 175.99551450075523
     },
     "theme": {
       "score": {
@@ -40,9 +40,9 @@
         "reciprocal_rank": 0.2833333333333333
       },
       "precision": 0.07,
-      "total_ms": 516.1144715000319,
-      "embedding_ms": 21.49383649975789,
-      "database_ms": 496.0968515001696
+      "total_ms": 675.1596835001692,
+      "embedding_ms": 25.07011799934844,
+      "database_ms": 615.4992560004757
     }
   },
   "queries": [
@@ -537,12 +537,12 @@
       ],
       "top": [
         {
-          "id": 33321463,
-          "title": "Attack of the Helping Hand (1978)"
-        },
-        {
           "id": 13590180,
           "title": "Magic Kitchen (2004)"
+        },
+        {
+          "id": 33321463,
+          "title": "Attack of the Helping Hand (1978)"
         },
         {
           "id": 8156833,
@@ -595,10 +595,6 @@
       ],
       "top": [
         {
-          "id": 14746758,
-          "title": "Pals and Gals (1954)"
-        },
-        {
           "id": 19983169,
           "title": "Old Scores (1991)"
         },
@@ -633,6 +629,10 @@
         {
           "id": 20520132,
           "title": "Skin (2009)"
+        },
+        {
+          "id": 10610180,
+          "title": "The Magic Riddle (1991)"
         }
       ],
       "missed": [
@@ -930,10 +930,6 @@
       ],
       "top": [
         {
-          "id": 26729747,
-          "title": "Grand Larceny (1987)"
-        },
-        {
           "id": 1258370,
           "title": "The Mouse That Roared (1959)"
         },
@@ -968,6 +964,10 @@
         {
           "id": 23877952,
           "title": "The Fox of Glenarvon (1941)"
+        },
+        {
+          "id": 11896870,
+          "title": "A Lousy Ten Grand (2004)"
         }
       ],
       "missed": []
@@ -1484,12 +1484,12 @@
           "title": "Calling Dr. Death (1943)"
         },
         {
-          "id": 7415632,
-          "title": "Sweet Memories (1911)"
-        },
-        {
           "id": 11072916,
           "title": "Thou Shalt Honor Thy Wife (1925)"
+        },
+        {
+          "id": 7415632,
+          "title": "Sweet Memories (1911)"
         },
         {
           "id": 22570919,
@@ -1570,12 +1570,12 @@
           "title": "A Man to Remember (1938)"
         },
         {
-          "id": 13971966,
-          "title": "Choking Man (2006)"
+          "id": 9811946,
+          "title": "Dead Man's Eyes (1944)"
         },
         {
-          "id": 32801403,
-          "title": "The Vanishing Man"
+          "id": 13971966,
+          "title": "Choking Man (2006)"
         },
         {
           "id": 10065066,
@@ -1640,6 +1640,10 @@
           "title": "Oyster Village (1972)"
         },
         {
+          "id": 6187293,
+          "title": "Hermit Village (1961)"
+        },
+        {
           "id": 8635248,
           "title": "Secrets of the Heart (1997)"
         },
@@ -1666,10 +1670,6 @@
         {
           "id": 31867162,
           "title": "Malamukalile Daivam (1983)"
-        },
-        {
-          "id": 30273493,
-          "title": "Food Beware: The French Organic Revolution (2009)"
         }
       ],
       "missed": [

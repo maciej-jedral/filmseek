@@ -37,7 +37,7 @@ function bar({ model }, width, number, note, data) {
   return row;
 }
 
-/** A group of bars for each search, with one bar for each model. */
+/** A group of bars for each search, with one bar for each model that has it. */
 function barChart(data, showChunked, explain, drawBar) {
   const groups = shownSearches(showChunked).map((search) =>
     element(
@@ -105,16 +105,18 @@ function comparisonBar(comparison, model) {
 }
 
 export function judgeChart(data, showChunked) {
-  const parts = data.models.flatMap((model) => [
+  const judged = data.models.filter((model) => model.comparisons.length > 0);
+  const parts = judged.flatMap((model) => [
     ...(hasSeveralModels(data) ? [element("h3", {}, swatch(model.color), model.label)] : []),
     ...model.comparisons
       .filter(({ first, second }) => showChunked || !(isChunked(first) || isChunked(second)))
       .map((comparison) => comparisonBar(comparison, model)),
   ]);
   if (hasSeveralModels(data)) {
-    parts.unshift(element("p", {}, "The judge has not compared the models with each other, only the searches of each model."));
+    const names = new Intl.ListFormat("en").format(judged.map((model) => model.label));
+    parts.unshift(element("p", {}, `The judge has not compared the models with each other, only the searches of ${names}.`));
   }
-  if (data.models.some((model) => model.comparisons.some(({ tallies }) => tallies.overall.not_judged > 0))) {
+  if (judged.some((model) => model.comparisons.some(({ tallies }) => tallies.overall.not_judged > 0))) {
     parts.unshift(element("p", {}, element("small", {}, "A part with a dashed border is queries that are not judged yet.")));
   }
   return parts;
@@ -148,7 +150,9 @@ function sameFilms(exact, indexed) {
 export function indexTable(data, showChunked) {
   const entries = shownSearches(showChunked)
     .filter((search) => search !== "keyword")
-    .flatMap((search) => resultsOf(data, search));
+    .flatMap((search) => resultsOf(data, search))
+    // Not every model is measured with an index.
+    .filter((entry) => entry.model.results[`${entry.search}-indexed`]);
   const rows = entries.map((entry) => {
     const indexed = entry.model.results[`${entry.search}-indexed`];
     const before = entry.results.summaries.overall.total_ms;

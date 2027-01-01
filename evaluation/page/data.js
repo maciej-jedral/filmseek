@@ -47,8 +47,10 @@ export function shownSearches(showChunked) {
   return Object.keys(SEARCH_NAMES).filter((search) => showChunked || !isChunked(search));
 }
 
-/** The results of one search: one entry for each model, or a single one without a model for keyword search. */
+/** The results of one search: one entry for each model that has it, or a single one without a model for keyword search. */
 export function resultsOf(data, search) {
   if (search === "keyword") return [{ search, model: null, results: data.keyword }];
-  return data.models.map((model) => ({ search, model, results: model.results[search] }));
+  return data.models
+    .filter((model) => model.results[search])
+    .map((model) => ({ search, model, results: model.results[search] }));
 }
