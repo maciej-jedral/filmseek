@@ -333,6 +333,8 @@ def test_the_projects_saved_files_match_its_list_of_models() -> None:
     assert [(model["name"], model["searches"], model["pairs"]) for model in models] == [
         (model.name, list(model.kinds), [list(pair) for pair in model.pairs])
         for model in measured_models()
+        # A model is measured from the moment it has embeddings, but is listed once it is saved.
+        if model.name in {saved["name"] for saved in models}
     ]
 
     assert {file.name for file in EXPECTED_FILMS_RESULTS.iterdir()} == {"keyword.json", *folders}

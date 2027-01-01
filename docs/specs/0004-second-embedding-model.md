@@ -90,6 +90,8 @@ stored under the name `voyage-4-large`, which is also the model's folder and lab
 - Films are sent as `title\nplot`, as today, with `input_type: "document"`, `output_dimension: 1024` and `truncation: false`,
   so that a plot is never cut silently. The longest has about 6,200 tokens and the model reads 32,000.
 - Queries get nano's own `query` prompt.
+- Nano runs in float32. It is stored in bfloat16, which was slower on the owner's laptop (861 ms against 575 ms, both measured
+  while it was busy).
 - Nano runs code from its repository (`trust_remote_code`). It is therefore pinned to revision
   `587d8d6dcaec029a9779c2098d6af020e4a07c01`, whose code was read: it only defines the model.
 
@@ -168,7 +170,7 @@ says that the judge has not compared the models goes.
 
 - [x] T1. Searches that carry their own model: names, `evaluate` with several models, verdicts kept apart, `models.json` with
   `searches` and `pairs`, and the page reading it. Tested with fake embedders; nothing visible changes (R8-R10, R12)
-- [ ] T2. The Voyage embedder, the migration, the settings, `embed --limit` and the token limit (R1-R7)
+- [x] T2. The Voyage embedder, the migration, the settings, `embed --limit` and the token limit (R1-R7)
 - [ ] T3. The owner makes the account, adds a payment method, and makes the key. Embed 200 films, check tokens and cost, and after the owner's yes the rest. Save the
   first test's results, and show both models on the page (R1, R4, R7, R9, R13)
 - [ ] T4. Judge old against new, in batches that the owner agrees to: at most 120 packets, about 1.7 million tokens of the

@@ -1,6 +1,6 @@
 """Splits plots that are too long for the model into overlapping pieces."""
 
-from filmseek.search.embedder import Embedder
+from filmseek.search.embedder import PiecesEmbedder
 
 # How many tokens a piece repeats from the one before it, so that a scene at a cut stays whole in
 # one of them. A token is a word or a part of a rare word.
@@ -12,7 +12,7 @@ def film_text(title: str, plot: str) -> str:
     return f"{title}\n{plot}"
 
 
-def split_film(embedder: Embedder, title: str, plot: str) -> list[str]:
+def split_film(embedder: PiecesEmbedder, title: str, plot: str) -> list[str]:
     """Give the texts to embed for a film: one if the model can read it whole, otherwise pieces.
 
     A piece is as long as the model can read, so the first one is what the model reads of the whole.

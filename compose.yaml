@@ -24,6 +24,10 @@ services:
     command: sh -c "filmseek migrate && exec uvicorn filmseek.api:app --host 0.0.0.0 --reload --reload-dir src"
     ports:
       - "127.0.0.1:8100:8000"
+    environment:
+      # Without a value, these come from .env or the shell, and stay unset if they are in neither.
+      FILMSEEK_EMBEDDING_MODEL:
+      FILMSEEK_VOYAGE_API_KEY:
     volumes:
       - .:/app
       - models:/models
