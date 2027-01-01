@@ -136,7 +136,8 @@ def test_saving_again_replaces_the_files(project: Path, monkeypatch: pytest.Monk
 def test_the_commands_of_the_judge_found_films_test_work_together(
     project: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # For both queries, semantic and hybrid search give identical lists; the other 4 differ.
+    # Only the 4 comparisons with keyword search differ: for both queries, every other search
+    # gives the same list.
     run(monkeypatch, "judge-found-films", "prepare", "--queries", "1")
     output = capsys.readouterr().out
     assert "Wrote 2 packets" in output
@@ -163,9 +164,12 @@ def test_the_commands_of_the_judge_found_films_test_work_together(
 
     directory = project / "found-films-results"
     assert sorted(file.name for file in directory.iterdir()) == [
+        "hybrid-vs-hybrid-chunked.json",
         "keyword-vs-hybrid.json",
         "keyword-vs-semantic.json",
+        "semantic-chunked-vs-hybrid-chunked.json",
         "semantic-vs-hybrid.json",
+        "semantic-vs-semantic-chunked.json",
     ]
     text = (directory / "keyword-vs-semantic.json").read_text(encoding="utf-8")
     saved = json.loads(text)

@@ -19,7 +19,7 @@ from filmseek.evaluation.judge_found_films import (
     still_to_judge,
 )
 from filmseek.evaluation.judging import JudgingError, prepare, record
-from filmseek.search.embed import embed_films
+from filmseek.search.embed import embed_chunks, embed_films
 from tests.fake_embedder import FakeEmbedder
 
 TODAY = date(2026, 12, 30)
@@ -33,12 +33,14 @@ type Answers = list[dict[str, Any]]
 
 @pytest.fixture
 def comparisons(sample_films: psycopg.Connection, embedder: FakeEmbedder) -> list[Comparison]:
-    """The 7 comparisons of the three queries whose two lists differ."""
+    """The 8 comparisons of the three queries whose two lists differ."""
     list(embed_films(sample_films, embedder))
+    list(embed_chunks(sample_films, embedder))
     comparisons = compare_searches(sample_films, embedder, QUERIES)
-    # For "winter" and "policeman", hybrid search returns what semantic search does.
+    # For "winter" and "policeman", hybrid search returns what semantic search does. The invented
+    # plots are too short to split, so the chunked searches return what the whole-plot ones do.
     different = [comparison for comparison in comparisons if not comparison.is_identical]
-    assert (len(comparisons), len(different)) == (9, 7)
+    assert (len(comparisons), len(different)) == (18, 8)
     return different
 
 
@@ -75,7 +77,7 @@ def lists(packet: str) -> tuple[str, str]:
 def test_every_comparison_gets_a_packet_in_both_rounds_with_the_sides_swapped(
     packets: Path,
 ) -> None:
-    names = [f"packet-{number:03}.md" for number in range(1, 8)]
+    names = [f"packet-{number:03}.md" for number in range(1, 9)]
     for number in (1, 2):
         files = sorted(file.name for file in (packets / f"round-{number}").iterdir())
         assert files == names
@@ -118,13 +120,13 @@ def test_answers_are_recorded_under_the_name_of_the_search(
     write(packets, 1, answers(packets, "A"))
     write(packets, 2, answers(packets, "A"))
 
-    assert record(packets, file, "a-model", TODAY) == 7
+    assert record(packets, file, "a-model", TODAY) == 8
 
     # Every entry has its own date, not a YAML reference to the first one.
-    assert file.read_text(encoding="utf-8").count("2026-12-30") == 7
+    assert file.read_text(encoding="utf-8").count("2026-12-30") == 8
 
     judgements = read_judgements(file)
-    assert len(judgements) == 7
+    assert len(judgements) == 8
     for judgement in judgements:
         assert {answer.answer for answer in judgement.rounds} == set(judgement.top)
         assert judgement.rounds[0].reason == "Copper: it fits."
@@ -209,7 +211,7 @@ def test_answers_may_be_spread_over_several_files(packets: Path, tmp_path: Path)
     write(packets, 2, given[:3])
     (packets / "round-2/more.yaml").write_text(yaml.safe_dump(given[3:]), encoding="utf-8")
 
-    assert record(packets, tmp_path / "judge-answers.yaml", "a-model", TODAY) == 7
+    assert record(packets, tmp_path / "judge-answers.yaml", "a-model", TODAY) == 8
 
 
 def test_recording_without_packets_is_refused(tmp_path: Path) -> None:
@@ -252,7 +254,7 @@ def test_a_new_judgement_replaces_the_outdated_one(
         record(directory, file, judge, TODAY)
 
     judgements = read_judgements(file)
-    assert len(judgements) == 7
+    assert len(judgements) == 8
     assert {judgement.judge for judgement in judgements} == {"new-model"}
     assert judgements[0].rounds[1] == RoundAnswer("tie", "Copper: it fits.")
 

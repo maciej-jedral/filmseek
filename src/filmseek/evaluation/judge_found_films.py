@@ -23,7 +23,14 @@ JUDGE_ANSWERS_FILE = Path("evaluation/judge-found-films/judge-answers.yaml")
 
 # The searches that are compared, by their fixed names in VARIANTS. A verdict is about these names,
 # so it stays valid when another search becomes the default.
-PAIRS = [("keyword", "semantic"), ("keyword", "hybrid"), ("semantic", "hybrid")]
+PAIRS = [
+    ("keyword", "semantic"),
+    ("keyword", "hybrid"),
+    ("semantic", "hybrid"),
+    ("semantic", "semantic-chunked"),
+    ("hybrid", "hybrid-chunked"),
+    ("semantic-chunked", "hybrid-chunked"),
+]
 
 TIE = "tie"
 # A difference this unlikely to be luck counts as a clear one.

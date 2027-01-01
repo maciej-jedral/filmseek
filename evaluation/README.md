@@ -94,6 +94,8 @@ least 0.05. They raised it by 0.04, from 0.23 to 0.27, so whole plots stay.
 - **Hybrid search** rose from 0.36 to 0.40: it gained Blade Runner for "Voight-Kampff test", in tenth place, and lost
   none.
 - **Plot descriptions stayed at 0.** Text that the model never read is therefore not the main reason why they fail.
+- **The second test agrees that the difference is small**: [its results](#the-results) show no clear winner between
+  pieces and whole plots.
 
 This was the second try. The first one used pieces of 400 tokens, and semantic recall@10 fell to 0.20. The first piece
 was then shorter than what whole-plot search reads, so a film could score lower than before. Now a piece is as long as the
@@ -101,8 +103,9 @@ model can read. We changed the size after seeing the scores of the same 30 queri
 
 # Test 2: judge found films
 
-Two searches answer the same query, and an LLM reads both top tens and says which list is better. Three pairs of
-searches are compared this way: keyword against semantic, keyword against hybrid, and semantic against hybrid.
+Two searches answer the same query, and an LLM reads both top tens and says which list is better. Six pairs of
+searches are compared this way. Three compare keyword, semantic and hybrid search on whole plots. The other three
+bring in the chunked searches, which split long plots into pieces.
 
 ## The results
 
@@ -111,12 +114,20 @@ searches are compared this way: keyword against semantic, keyword against hybrid
 | keyword against semantic | 4 | 14 | 12 | semantic is better |
 | keyword against hybrid | 4 | 16 | 10 | hybrid is better |
 | semantic against hybrid | 8 | 7 | 15 | no clear winner |
+| semantic against semantic-chunked | 2 | 2 | 26 | no clear winner |
+| hybrid against hybrid-chunked | 1 | 3 | 26 | no clear winner |
+| semantic-chunked against hybrid-chunked | 8 | 8 | 14 | no clear winner |
 
 - **Themes decide it.** Keyword search won none of the ten theme queries, against either of the others. On exact names,
-  every pair came out even.
+  these two pairs came out even.
 - **Most plot descriptions are ties.** The first test shows the same weakness: no search found any expected film for its
   plot descriptions.
-- **The judging is steady.** Both rounds gave the same answer in 88 of 90 comparisons.
+- **Chunking changes little.** Semantic search returned the same top ten with and without pieces for 14 of the 30
+  queries, and hybrid search for 7. Most of the other lists were judged equally good. Pieces won "Tommy Gnosis" for hybrid
+  search, because they found Hedwig and the Angry Inch. All the other wins, for either side, are themes.
+- **With pieces, semantic and hybrid search are still even**, as they are on whole plots.
+- **The judging is steady.** Both rounds gave the same answer in 156 of 159 comparisons. The other 21 needed no judge,
+  because the two lists were identical.
 
 **The default is hybrid search.** The project's owner chose it after seeing both tests: it beats keyword search in both,
 and it finds more expected films than semantic search. The tests disagree about semantic search: it finds fewer
@@ -156,7 +167,8 @@ score of about 21 to 9. Otherwise it says "no clear winner".
 | [`judge-answers.yaml`](judge-found-films/judge-answers.yaml) | what the judges answered in both rounds, with their reasons |
 | [`results/`](judge-found-films/results) | a file for each pair of searches, such as [`keyword-vs-hybrid.json`](judge-found-films/results/keyword-vs-hybrid.json): the counts, and for every query the verdict, the reasons and both top tens |
 
-Claude Opus 5.6 judged all the comparisons. The 180 packets took 20 judges and about 2.5 million tokens.
+Claude Opus 5.6 judged all the comparisons. The first three pairs took 180 packets, 20 judges and about
+2.5 million tokens. The three pairs with chunked searches took 138 packets, 16 judges and about 1.8 million tokens.
 
 ## Running the judging
 
