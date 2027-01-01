@@ -3,8 +3,30 @@
 Search films by meaning: describe a plot in your own words and find the film. A learning and portfolio
 project in Python, comparing keyword, semantic and hybrid search over about 42,000 film plots.
 
-Status: in progress. Keyword, semantic and hybrid search work. The first version is described in
-[spec 0001](docs/specs/0001-film-search.md), whose task list shows what is done.
+For example, these are the first five films for "toys come alive when their owner leaves the room":
+
+| | Keyword | Semantic | Hybrid |
+|---|---|---|---|
+| 1 | Demonic Toys: Personal Demons | Toy Story 3 | Tin Toy |
+| 2 | Demonic Toys | Tin Toy | Toy Story |
+| 3 | Come Come Come Upward | Toy Story 2 | Demonic Toys |
+| 4 | Toy Story | Toy Story | Toy Story 3 |
+| 5 | Tin Toy | The Toy that Saved Christmas | Toy Story 2 |
+
+It does not always go this well: [the tests below](#which-search-is-best) show where the searches fail.
+
+## How it works
+
+- **Keyword search** finds plots that share words with the query, using the full-text search of Postgres. It does not
+  know that a rare word says more than a common one, because Postgres does not weigh that.
+- **Semantic search** compares meanings. A small model (`bge-small-en-v1.5`) turns every plot into an embedding, a list of
+  384 numbers, and does the same with the query. The films whose numbers are closest to the query's come first.
+- **Hybrid search** takes the best 100 films of each and merges the two lists by position (reciprocal rank fusion). A
+  film that is high in both lists comes out on top.
+
+It is built with Python, FastAPI, and Postgres with the pgvector extension. The model runs on your own CPU, so
+searching needs no paid service. The reasons for these choices are in [the decision records](docs/adr), and the plan
+is in [spec 0001](docs/specs/0001-film-search.md).
 
 ## Running it
 
@@ -53,6 +75,16 @@ The first test:
 | semantic, chunked | 0.27 | 0.26 | 150 ms |
 | hybrid, chunked | 0.40 | 0.31 | 406 ms |
 
+Recall@10 again, for each kind of query:
+
+| Search | Plot descriptions | Exact names | Themes |
+|---|---|---|---|
+| keyword | 0.00 | 0.82 | 0.05 |
+| semantic | 0.00 | 0.47 | 0.22 |
+| **hybrid** (the default) | 0.00 | 0.90 | 0.19 |
+| semantic, chunked | 0.00 | 0.57 | 0.24 |
+| hybrid, chunked | 0.00 | 1.00 | 0.19 |
+
 The second test:
 
 | Pair | First wins | Second wins | Ties | Result |
@@ -90,7 +122,22 @@ already fast, and hybrid search spends most of its time on the keyword part.
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
 large differences. [The search tests](evaluation/README.md) has the details, the limits and every verdict.
 
-To measure the searches yourself:
+### What was learned
+
+- **Describing a plot in other words is still unsolved.** No search found any expected film for those ten queries, which
+  avoid the plot's own words on purpose. Chunking did not change that, so text that the model never read is not the main
+  reason. [Ideas for later](docs/ideas.md) lists what could be tried next.
+- **Keyword and semantic search are better at different things:** keyword search at exact names, and semantic search at
+  themes. Hybrid search is good at names and nearly as good as semantic search at themes, though no search finds most of
+  the expected films there.
+- **The usual improvements have to earn their place.** Chunking and a vector index are common advice, but with these films
+  and this model neither gained enough. Setting the limits before measuring made it easy to leave them out.
+- **One test is not enough.** Keyword search finds more expected films than semantic search, but the judge
+  prefers the results of semantic search.
+- **Measuring time is easy to get wrong.** An earlier run showed the index saving 26% on hybrid search, because the laptop
+  was busy during part of it. Once the searches took turns on each query, it was 10%.
+
+### Measuring it yourself
 
 ```sh
 docker compose run --rm app filmseek evaluate
@@ -99,7 +146,9 @@ docker compose run --rm app filmseek evaluate
 This runs the first test and counts the saved verdicts of the second. Add `--save` to keep the results as files in
 [`evaluation/`](evaluation). New verdicts need [a Claude Code session](evaluation/README.md#running-the-judging).
 
-The checks that CI runs:
+## Checks
+
+CI runs these on every pull request:
 
 ```sh
 docker compose run --rm app ruff check

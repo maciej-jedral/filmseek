@@ -8,9 +8,9 @@ and ideas that nobody has agreed to build in `docs/ideas.md`.
 
 A Python project that searches about 42,000 films by meaning: FastAPI, Postgres with pgvector, and an
 embedding model that runs locally. It is a learning and portfolio project, independent of the owner's
-other projects. The first version is spec `docs/specs/0001-film-search.md`; its task list shows what is built.
-Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results; all its
-tasks are done. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
+other projects. The first version is spec `docs/specs/0001-film-search.md`.
+Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results. Both are
+implemented, and nothing else is planned. Hybrid search on whole plots is the default. Chunking (T7 of spec 0001) is built and
 measured but not the default, because it raised semantic recall@10 by 0.04 and the rule asks for 0.05, and the
 judges found no clear winner; only the search tests use it. The vector index (T8) is not kept either: it made
 hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and removes it again.
