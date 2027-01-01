@@ -1,8 +1,9 @@
 # 0004. A second embedding model
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2027-01-01
-- **Implemented in:**
+- **Implemented in:** [#30](https://github.com/maciej-jedral/filmseek/pull/30), [#31](https://github.com/maciej-jedral/filmseek/pull/31), [#32](https://github.com/maciej-jedral/filmseek/pull/32),
+  [#33](https://github.com/maciej-jedral/filmseek/pull/33), [#34](https://github.com/maciej-jedral/filmseek/pull/34)
 
 ## Problem
 
