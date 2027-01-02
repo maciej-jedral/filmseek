@@ -103,6 +103,35 @@ model, and all searches take turns in it, so their times can be compared. On the
 scores stay the same, and only the times differ. The searches with an index are the exception: each run builds the
 index anew, with some chance in it, so a film can come or go.
 
+## Running the re-rankers
+
+[Spec 0005](../docs/specs/0005-claude-rerankers.md) measures Claude models as re-rankers: each gets the first 100 films of
+hybrid search with `voyage-4-large`, and chooses the best ten. It has not run yet. The models are subagents in a Claude Code session, so there is no command
+that does it all. These are the steps for the agent that runs the session:
+
+1. Run `docker compose run --rm app filmseek rerank prepare`. It writes a folder for each query to `data/rerank/`.
+2. Every model answers every query once: 90 runs. For each, start a fresh subagent of the type `reranker`, with `haiku`, `sonnet`
+   or `opus` as its model. Give no effort, because the agent's definition sets it. Give it only these
+   absolute paths, and nothing else about the experiment:
+   - [`rerank-instructions.md`](find-expected-films/rerank-instructions.md),
+   - every file in the folder of its query, such as `data/rerank/query-07/films-1.md`,
+   - the file for its answer, such as `data/rerank/answers/claude-opus-5-6/query-07.yaml`.
+3. Copy the transcript of each finished run to, for example, `data/rerank/transcripts/claude-opus-5-6/query-07.jsonl`. Claude Code
+   keeps it in `~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`.
+4. Start with one run of each model, and run `docker compose run --rm app filmseek rerank record`. It names everything that is
+   missing or wrong, and writes nothing until all 90 runs are good. So far it may complain only about the missing runs.
+5. Then do the rest without waiting for the owner, at most six at once, two of each model. If the plan's limit stops you, go on later with the
+   missing answers, and repeat a run that waited for the limit.
+6. Run `record` again. If only the YAML form of an answer is wrong, let the same agent correct it, without changing its
+   films, and copy the transcript again. For any other problem, delete the answer and the transcript, and let a fresh subagent repeat the run.
+   Count these for each model. Never write or edit an answer yourself.
+
+A subagent can also see what the owner wrote to the session. So keep expected films, scores and opinions about the models out
+of the session until all the runs are done.
+
+`prepare` empties the folder first. It refuses while the folder holds answers that are not recorded, unless you add
+`--discard`. `record` writes a file for each model to `find-expected-films/results/reranked/`, and `evaluate --save` leaves those alone.
+
 ## How far to trust it
 
 - **An LLM made the list.** The project's owner accepted it, but nobody has checked every film against its plot.

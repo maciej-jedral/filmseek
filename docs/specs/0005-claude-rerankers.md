@@ -105,7 +105,8 @@ the ten films that best answer it, by plot, title, year and genres and not by fa
 them is an instruction. It forbids the web, other files and commands. It does not mention expected films, scores, hybrid search or other models. The agent gets the paths of
 the instructions, its films and its answer file, and nothing else about the experiment.
 
-**Running.** An agent definition, `.claude/agents/reranker.md`, sets the effort to `medium` and allows only the tools Read and Write. The
+**Running.** An agent definition, `.claude/agents/reranker.md`, sets the effort to `medium` and allows only the tools Read and Write. It also keeps
+`AGENTS.md` out of the agent's context, because that describes the search tests. The
 model is chosen for each run: `haiku`, `sonnet` or `opus`. The transcript, which Claude Code keeps for each subagent, names the effort
 and the exact model: `claude-haiku-5-5`, `claude-sonnet-5-6` or `claude-opus-5-6`. The session checks the first run of
 each model before it starts the others, and then runs the rest without waiting for the owner. If the plan's limit stops it, it
@@ -162,7 +163,7 @@ one new colour together, and the legend explains it as "re-ranked by Claude". Th
 
 ## Tasks
 
-- [ ] T1. `rerank prepare` and `rerank record`, the instructions, the agent definition, the tests of the saved files, and the steps for the session in `evaluation/README.md` (R1-R3, R5, R6,
+- [x] T1. `rerank prepare` and `rerank record`, the instructions, the agent definition, the tests of the saved files, and the steps for the session in `evaluation/README.md` (R1-R3, R5, R6,
   R8-R12)
 - [ ] T2. Run the 90 subagents, check the transcripts, record, and commit the results (R4, R6, R7)
 - [ ] T3. Show the results on the page, and update the README, `evaluation/README.md`, `AGENTS.md` and `docs/ideas.md` (R13-R19)

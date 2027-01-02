@@ -142,6 +142,11 @@ def reciprocal_rank(found: list[int], expected: set[int]) -> float:
     return 0.0
 
 
+def precision(found: list[int], expected: set[int]) -> float:
+    """The share of the ten places that hold an expected film."""
+    return len(expected.intersection(found)) / TOP
+
+
 def score(found: list[int], expected: set[int]) -> Score:
     return Score(recall(found, expected), reciprocal_rank(found, expected))
 
@@ -201,7 +206,7 @@ def run_query(
         category=category,
         query=test.query,
         score=score(found, set(test.films)),
-        precision=len(test.films.keys() & found) / TOP,
+        precision=precision(found, set(test.films)),
         top=top,
         expected=[FilmTitle(id, title) for id, title in test.films.items()],
         embedding_ms=embedding_seconds * 1000,

@@ -19,6 +19,7 @@ from filmseek.evaluation.judge_found_films import (
     decide,
     read_judgements,
 )
+from filmseek.evaluation.rerank import RERANKED_FOLDER, RERANKERS
 from filmseek.evaluation.results import (
     ACROSS_MODELS_FOLDER,
     EXPECTED_FILMS_RESULTS,
@@ -172,6 +173,19 @@ def test_saving_again_replaces_the_files(project: Path, monkeypatch: pytest.Monk
     run(monkeypatch, "evaluate", "--save")
 
     assert json.loads(file.read_text(encoding="utf-8"))["films"] == 20
+
+
+def test_saving_keeps_the_results_of_the_rerankers(
+    project: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    file = project / "results" / RERANKED_FOLDER / "index.json"
+    file.parent.mkdir(parents=True)
+    file.write_text("kept", encoding="utf-8")
+
+    run(monkeypatch, "evaluate", "--save")
+
+    assert [path.name for path in file.parent.iterdir()] == ["index.json"]
+    assert file.read_text(encoding="utf-8") == "kept"
 
 
 @pytest.fixture
@@ -339,7 +353,9 @@ def test_the_projects_saved_files_match_its_list_of_models() -> None:
         if model.name in {saved["name"] for saved in models}
     ]
 
-    assert {file.name for file in EXPECTED_FILMS_RESULTS.iterdir()} == {"keyword.json", *folders}
+    # The re-rankers' folder is written by another command, and only once they have run.
+    names = {file.name for file in EXPECTED_FILMS_RESULTS.iterdir()} - {RERANKED_FOLDER}
+    assert names == {"keyword.json", *folders}
     # A model without pairs of its own has no folder here. Two models also have pairs across them.
     across = {ACROSS_MODELS_FOLDER} if len(models) > 1 else set[str]()
     with_pairs = {model["folder"] for model in models if model["pairs"]}
@@ -359,6 +375,21 @@ def test_the_projects_saved_files_match_its_list_of_models() -> None:
         for file in files:
             saved = json.loads(file.read_text("utf-8"))
             assert saved["embedding_models"] == [model["name"] for model in models]
+
+
+def test_the_projects_folder_of_the_rerankers_holds_what_its_index_lists() -> None:
+    folder = EXPECTED_FILMS_RESULTS / RERANKED_FOLDER
+    if not folder.exists():
+        pytest.skip("The re-rankers have not run yet")
+    models = json.loads((folder / "index.json").read_text("utf-8"))
+    assert models == list(RERANKERS)
+    assert {file.name for file in folder.iterdir()} == {
+        "index.json",
+        *(f"{model}.json" for model in models),
+    }
+    for model in models:
+        saved = json.loads((folder / f"{model}.json").read_text("utf-8"))
+        assert saved["reranker"] == model
 
 
 def test_every_comparison_that_was_judged_is_still_judged() -> None:
@@ -394,6 +425,9 @@ def test_the_projects_saved_files_list_the_expected_films() -> None:
         for test in group
     ]
     for file in EXPECTED_FILMS_RESULTS.rglob("*.json"):
+        # The list of the re-rankers. Their own files have queries like the others.
+        if file == EXPECTED_FILMS_RESULTS / RERANKED_FOLDER / "index.json":
+            continue
         saved = json.loads(file.read_text("utf-8"))["queries"]
         assert [(query["query"], query["expected"]) for query in saved] == expected
 
