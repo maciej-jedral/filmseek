@@ -82,6 +82,8 @@ The change succeeds if the comparison is fair and published, even if re-ranking 
 - **R18.** "Speed" has a part "With re-ranking": for each model the total time in seconds, which is the median of hybrid search plus the
   median of re-ranking, and both parts. Its bars have a scale of their own, because the other searches take under a second.
   A sentence says that the re-ranking ran in Claude Code, and that a direct API call would probably be faster.
+  It also splits each model's time into opening the files, which a direct API call would not need, and thinking and answering.
+  `record` must save this split first. It can run again on the transcripts in `data/rerank/`, so do not run `prepare` before that.
 - **R19.** One small sentence in "Films found", and one at the top if a re-ranked search is named there, says that re-ranking was only
   measured and is not built into the search. The judge's results do not change.
 
