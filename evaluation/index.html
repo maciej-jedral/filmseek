@@ -55,6 +55,7 @@
           whole page.</small>
       </p>
       <div id="found-chart"></div>
+      <div id="reranking-notes"></div>
       <details>
         <summary>More scores</summary>
         <div class="scrolls" id="scores-table"></div>
@@ -81,7 +82,8 @@
       <p id="speed-warning" class="warning" hidden></p>
       <div id="speed-chart"></div>
       <p><small>The times for embedding the query and for searching the database are medians of their own, so they need not
-        add up to the total.</small></p>
+        add up to the total. The same is true for the two parts of re-ranking below.</small></p>
+      <div id="reranking-speed"></div>
       <h3>With a vector index</h3>
       <p>Semantic search compares the query with every film. A vector index looks at only a part of them. That is faster, but can
         miss films. The last column is the share of exact search’s top ten that the index also found.</p>

@@ -113,11 +113,20 @@ class Step(BaseModel):
 
 
 @dataclass(frozen=True)
+class RunTime:
+    """How long a run took until its first answer, and how much of that went to opening files."""
+
+    total: float
+    # Until the last file was open. The rest is thinking and answering.
+    opening: float
+
+
+@dataclass(frozen=True)
 class Run:
     """A valid answer of one model to one query, and how long it took."""
 
     answer: RerankAnswer
-    seconds: float
+    time: RunTime
 
 
 @dataclass(frozen=True)
@@ -139,6 +148,8 @@ class RerankedQuery:
     # Why the first film fits best.
     reason: str
     seconds: float
+    # The part of the seconds that went to opening the files.
+    opening_seconds: float
     # The ids of the films that the model got, in the order of the search.
     search_top: list[int]
 
@@ -157,8 +168,11 @@ class RerankedResults:
     # Overall and for each category, with re-ranking and without.
     summaries: dict[str, RankingSummary]
     search_summaries: dict[str, RankingSummary]
-    # Medians. The search's own time comes from its saved results.
+    # Medians, so the two parts need not add up to the whole. The search's own time comes from its
+    # saved results.
     rerank_seconds: float
+    opening_seconds: float
+    answering_seconds: float
     search_ms: float
     queries: list[RerankedQuery]
 
@@ -292,7 +306,9 @@ def record(
                 ]
             ),
             search_summaries=search_summaries,
-            rerank_seconds=median(run.seconds for run in runs[model]),
+            rerank_seconds=median(run.time.total for run in runs[model]),
+            opening_seconds=median(run.time.opening for run in runs[model]),
+            answering_seconds=median(run.time.total - run.time.opening for run in runs[model]),
             search_ms=search_ms,
             queries=[
                 reranked_query(query, test, run)
@@ -329,7 +345,8 @@ def reranked_query(query: PreparedQuery, test: TestQuery, run: Run) -> RerankedQ
         top=[films[film_id] for film_id in run.answer.films],
         missed=[film for film in expected if film.id not in run.answer.films],
         reason=run.answer.reason,
-        seconds=run.seconds,
+        seconds=run.time.total,
+        opening_seconds=run.time.opening,
         search_top=[film.id for film in query.films],
     )
 
@@ -355,7 +372,7 @@ def read_runs(directory: Path, model: str, prepared: Prepared, problems: list[st
     for number, query in enumerate(prepared.queries, start=1):
         answers = answer_file(directory, model, number)
         transcript = transcript_file(directory, model, number)
-        answer = seconds = None
+        answer = time = None
         if answers.exists():
             try:
                 answer = read_answer(answers, {film.id for film in query.films})
@@ -365,13 +382,13 @@ def read_runs(directory: Path, model: str, prepared: Prepared, problems: list[st
             without_answer.append(query_name(number))
         if transcript.exists():
             try:
-                seconds = check_transcript(transcript, directory, model, number)
+                time = check_transcript(transcript, directory, model, number)
             except RerankError as error:
                 problems.append(f"{transcript}: {error}")
         else:
             without_transcript.append(query_name(number))
-        if answer is not None and seconds is not None:
-            runs.append(Run(answer, seconds))
+        if answer is not None and time is not None:
+            runs.append(Run(answer, time))
 
     if without_answer:
         problems.append(f"{model}: no answer to {', '.join(without_answer)}")
@@ -401,8 +418,8 @@ def read_answer(file: Path, candidates: set[int]) -> RerankAnswer:
     return answer
 
 
-def check_transcript(file: Path, directory: Path, model: str, number: int) -> float:
-    """Return the seconds until the first answer, or raise an error that says what was wrong."""
+def check_transcript(file: Path, directory: Path, model: str, number: int) -> RunTime:
+    """Return the time until the first answer, or raise an error that says what was wrong."""
     try:
         steps = read_steps(file)
     except ValueError as error:
@@ -430,6 +447,8 @@ def check_transcript(file: Path, directory: Path, model: str, number: int) -> fl
     answer_parts = (directory.name, *answer_path.relative_to(directory).parts)
     answered: datetime | None = None
     written: str | None = None
+    # The ids of the calls that opened a file of this run.
+    reading: set[str] = set()
     for step in made:
         for call in step.message.blocks:
             if call.type != "tool_use":
@@ -442,8 +461,9 @@ def check_transcript(file: Path, directory: Path, model: str, number: int) -> fl
             elif call.name == "Read" and ends_with(path.parent, folder):
                 if call.id in succeeded and is_whole_file(succeeded[call.id]):
                     unread.discard(path.name)
+                reading.add(str(call.id))
             elif call.name == "Read" and ends_with(path, INSTRUCTIONS_FILE.parts):
-                pass
+                reading.add(str(call.id))
             # The tool with which a subagent gives its last message to the session.
             elif call.name != "SubagentHandback":
                 wrong.append(f"did something else: {call.name} {json.dumps(call.input)[:200]}")
@@ -457,7 +477,19 @@ def check_transcript(file: Path, directory: Path, model: str, number: int) -> fl
         wrong.append("wrote another answer than the one in the file")
     if wrong or answered is None:
         raise RerankError("; ".join(wrong))
-    return (answered - started).total_seconds()
+    # A file is open when its result is there. One that is opened after the answer does not count.
+    opened = max(
+        (
+            step.timestamp
+            for step in steps
+            if step.timestamp <= answered
+            and any(block.tool_use_id in reading for block in step.message.blocks)
+        ),
+        default=started,
+    )
+    return RunTime(
+        total=(answered - started).total_seconds(), opening=(opened - started).total_seconds()
+    )
 
 
 def read_steps(file: Path) -> list[Step]:

@@ -15,6 +15,7 @@
   --model-2: light-dark(#f47230, #e76624);
   --model-3: light-dark(#00b894, #00a888);
   --no-model: #8a8a8a;
+  --reranked: light-dark(#b0379b, #c04aab);
   --text-on-color: #0b0b0b;
 }
 
@@ -102,7 +103,7 @@ header p {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: 1rem 1.5rem;
   margin: 1.25rem 0;
   padding: 0;
@@ -381,6 +382,11 @@ h5 {
 .lists > div {
   flex: 1 0 13.5rem;
   width: 13.5rem;
+}
+
+.reason {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
 }
 
 .expected {

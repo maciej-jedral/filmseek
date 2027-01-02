@@ -11,7 +11,9 @@ embeddings made by Voyage for the films and by a local model for the queries. It
 project, independent of the owner's other projects. The first version is spec `docs/specs/0001-film-search.md`.
 Spec `docs/specs/0002-judge-found-films.md` adds a second search test and saved results, and spec
 `docs/specs/0003-results-page.md` a public page with those results, <https://maciej-jedral.github.io/filmseek/>. Spec
-`docs/specs/0004-second-embedding-model.md` adds a second embedding model, `voyage-4-large`. All four are implemented.
+`docs/specs/0004-second-embedding-model.md` adds a second embedding model, `voyage-4-large`, and spec
+`docs/specs/0005-claude-rerankers.md` measures Claude models that re-rank the results of hybrid search. All five are implemented.
+Re-ranking is only an experiment: the API and the searches do not use it.
 The default is hybrid search on whole plots with `voyage-4-large`, which passed the rule of spec 0004
 (`docs/adr/0005-voyage-films-local-queries.md`). The first model, `BAAI/bge-small-en-v1.5`, stays as a setting and is still
 measured. Chunking and the vector index exist only for the first model. Chunking (T7 of spec 0001) is built and
@@ -36,12 +38,13 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
     `evaluate.py` measures; `results.py` saves the results. The judge-found-films test: `judge_found_films.py` compares
     searches and counts verdicts; `judging.py` writes the judges' packets and records their answers.
     `vector_index.py` builds the temporary vector indexes.
-    `rerank.py` prepares and records the experiment of spec 0005 with Claude models. Its results are saved, but not on the page yet.
+    `rerank.py` prepares and records the experiment of spec 0005 with Claude models.
 - `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
   `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
   It is also a website: `index.html` and plain JavaScript modules in `page/` show the saved results, without a framework
   or a build tool. Every number, and every sentence that names a winner, must come from the saved files. The page
-  loads what `models.json` lists. A new kind of search also needs a name and an explanation in `page/elements.js`.
+  loads what `models.json` lists, and the re-rankers that `find-expected-films/results/reranked/index.json` lists. A new kind
+  of search also needs a name and an explanation in `page/elements.js`, and a new re-ranker a name there.
 - `docker compose run --rm --no-deps -p 127.0.0.1:8200:8200 app python -m http.server 8200 -d evaluation` serves that
   page on port 8200. A change under `evaluation/` that reaches `main` is published by
   `.github/workflows/pages.yml`.

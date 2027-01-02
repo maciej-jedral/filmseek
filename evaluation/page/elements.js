@@ -17,12 +17,23 @@ export const SEARCH_EXPLANATIONS = {
   "hybrid-chunked": "Merges the results of keyword and chunked semantic search.",
 };
 
+// The Claude models that re-rank the films of a search, by their ids in the files. \u00a0 is a space that never
+// breaks a line, so that a name and its number stay together.
+export const RERANKER_NAMES = {
+  "claude-haiku-5-5": "Haiku\u00a05.5",
+  "claude-sonnet-5-6": "Sonnet\u00a05.6",
+  "claude-opus-5-6": "Opus\u00a05.6",
+};
+
 // The kinds of query, by their names in the files.
 export const KINDS = { plot: "plot descriptions", exact: "exact names", theme: "themes" };
 
 export const capitalised = (text) => text[0].toUpperCase() + text.slice(1);
 export const percent = (share) => `${Math.round(share * 100)}%`;
 export const milliseconds = (time) => `${Math.round(time).toLocaleString("en")} ms`;
+export const seconds = (time) => `${time.toFixed(1)}\u00a0s`;
+/** A day as the files write it, such as "2027-01-02", in words. */
+export const day = (date) => new Date(date).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
 
 /** Make an HTML element. Text is added as text and never read as HTML, so a film title cannot break the page. */
 export function element(tag, attributes = {}, ...children) {

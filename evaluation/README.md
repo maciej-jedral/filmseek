@@ -4,7 +4,8 @@
 
 These tests show which kind of search finds films best. This page describes them, the reasons behind them, and how
 far to trust them. The exact rules are in [spec 0001](../docs/specs/0001-film-search.md) and
-[spec 0002](../docs/specs/0002-judge-found-films.md).
+[spec 0002](../docs/specs/0002-judge-found-films.md), and those of the re-ranking in
+[spec 0005](../docs/specs/0005-claude-rerankers.md).
 
 There are two tests. Each has its own folder and its own 30 queries:
 
@@ -71,6 +72,7 @@ The [README](../README.md#which-search-is-best) shows the scores over all querie
 | hybrid, chunked | 0.00 | 1.00 | 0.19 |
 | semantic, `voyage-4-large` | 0.20 | 0.60 | 0.49 |
 | **hybrid, `voyage-4-large`** (the default) | 0.20 | 0.85 | 0.29 |
+| the same, re-ranked by Haiku 5.5, Sonnet 5.6 or Opus 5.6 | 0.60 | 1.00 | 0.78 |
 
 A search without a model's name uses `bge-small-en-v1.5`, here and below.
 
@@ -96,6 +98,9 @@ only two files:
 |---|---|
 | [`semantic.json`](find-expected-films/results/voyage-4-large/semantic.json) | semantic search on whole plots |
 | [`hybrid.json`](find-expected-films/results/voyage-4-large/hybrid.json) | hybrid search: keyword and semantic search on whole plots, merged |
+
+[Spec 0005](../docs/specs/0005-claude-rerankers.md) added [`reranked/`](find-expected-films/results/reranked), with a file for each Claude model
+that [re-ranked](#with-re-ranking) the films of hybrid search, and `index.json`, which lists them. `evaluate --save` leaves this folder alone.
 
 A file holds the scores and median times, overall and per category, and for every query the expected films, the top
 ten and the missed films. Saving again replaces all the files, and Git keeps the older ones. One run measures every
@@ -166,6 +171,30 @@ The rule was set before measuring: `voyage-4-large` becomes the default only if,
 - **Embedding the query takes 109 ms** instead of 19 ms, because the model for queries is bigger.
 
 [ADR 0005](../docs/adr/0005-voyage-films-local-queries.md) records the decision.
+
+## With re-ranking?
+
+A re-ranker reads the query together with each film that a search found, and puts the films in a new order. Three Claude models
+each got the first 100 films of hybrid search with `voyage-4-large`, in random order, and chose the best ten. This was only
+measured, on 2027-01-02, and is not built into the search.
+
+| Search | Recall@10 | MRR@10 | Total time | Opening the files | Thinking and answering |
+|---|---|---|---|---|---|
+| hybrid search alone | 0.45 | 0.34 | 0.5 s | | |
+| + Haiku 5.5 | 0.79 | 0.83 | 12.3 s | 1.7 s | 9.6 s |
+| + Sonnet 5.6 | 0.79 | 0.83 | 8.0 s | 3.1 s | 4.4 s |
+| + Opus 5.6 | 0.79 | 0.83 | 8.2 s | 3.7 s | 3.7 s |
+
+- **All three reached the limit of this test.** The 100 films have 0.79 of the expected films, and every model put all of those
+  in its top ten. So the test cannot say which model is best, only that each helps a lot.
+- **The expected film was first** in all 25 queries where the 100 films had one. In the other five, no re-ranker could find it.
+- **The test may favour Claude models.** Claude made the list of expected films, so they may agree with it too easily, and they
+  may remember famous films. Hybrid search has neither advantage.
+- **Each model answered each query once**, so a small difference would mean nothing.
+- **The times are too high for a real re-ranker.** The models ran in Claude Code, which adds its own instructions and a step for
+  each file. A direct API call would probably be faster. All times are medians, so the parts need not add up.
+
+The steps are in [Running the re-rankers](#running-the-re-rankers).
 
 ## Whole plots or pieces?
 

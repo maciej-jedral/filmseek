@@ -168,4 +168,4 @@ one new colour together, and the legend explains it as "re-ranked by Claude". Th
 - [x] T1. `rerank prepare` and `rerank record`, the instructions, the agent definition, the tests of the saved files, and the steps for the session in `evaluation/README.md` (R1-R3, R5, R6,
   R8-R12)
 - [x] T2. Run the 90 subagents, check the transcripts, record, and commit the results (R4, R6, R7)
-- [ ] T3. Show the results on the page, and update the README, `evaluation/README.md`, `AGENTS.md` and `docs/ideas.md` (R13-R19)
+- [x] T3. Show the results on the page, and update the README, `evaluation/README.md`, `AGENTS.md` and `docs/ideas.md` (R13-R19)

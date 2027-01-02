@@ -2,7 +2,7 @@
 // together are thousands of links.
 
 import { modelLabels, rowName } from "./charts.js";
-import { isChunked, resultsOf, shownSearches } from "./data.js";
+import { isChunked, resultsOf, resultsWithReranked, shownSearches } from "./data.js";
 import { KINDS, SEARCH_NAMES, capitalised, element } from "./elements.js";
 
 // style.css hides this class until "Show chunked searches" is on. So the switch redraws nothing here, and the
@@ -13,8 +13,8 @@ function filmLink({ id, title }) {
   return element("a", { href: `https://en.wikipedia.org/?curid=${id}` }, title);
 }
 
-/** The top ten of one search, with the expected films marked, if the test has any. */
-function topTen(name, search, films, expectedIds = new Set()) {
+/** The top ten of one search, with the expected films marked, if the test has any, and a re-ranker's reason. */
+function topTen(name, search, films, expectedIds = new Set(), reason = null) {
   const items = films.map((film) =>
     expectedIds.has(film.id)
       ? element("li", { class: "expected" }, filmLink(film), " ", element("span", { class: "mark" }, "✓ expected"))
@@ -25,6 +25,7 @@ function topTen(name, search, films, expectedIds = new Set()) {
     chunkedClass(search),
     element("h5", {}, name),
     films.length ? element("ol", {}, ...items) : element("p", {}, "No films found."),
+    ...(reason ? [element("p", { class: "reason" }, element("strong", {}, "Why the first one: "), reason)] : []),
   );
 }
 
@@ -33,8 +34,11 @@ function expectedFilmsDetails(data, index) {
   const { expected } = data.keyword.queries[index];
   const ids = new Set(expected.map((film) => film.id));
   const lists = shownSearches(true)
-    .flatMap((search) => resultsOf(data, search))
-    .map((entry) => topTen(rowName(entry, data), entry.search, entry.results.queries[index].top, ids));
+    .flatMap((search) => resultsWithReranked(data, search))
+    .map((entry) => {
+      const { top, reason } = entry.results.queries[index];
+      return topTen(rowName(entry, data), entry.search, top, ids, reason);
+    });
   return [
     element("h5", {}, "Expected films"),
     element("ul", {}, ...expected.map((film) => element("li", {}, filmLink(film)))),

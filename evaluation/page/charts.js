@@ -1,7 +1,17 @@
 // The charts and tables. Each function returns new elements; main.js puts them on the page.
 
-import { isChunked, resultsOf, shownSearches } from "./data.js";
-import { SEARCH_EXPLANATIONS, SEARCH_NAMES, element, milliseconds, percent, table } from "./elements.js";
+import { isChunked, resultsOf, resultsWithReranked, shownSearches } from "./data.js";
+import {
+  RERANKER_NAMES,
+  SEARCH_EXPLANATIONS,
+  SEARCH_NAMES,
+  day,
+  element,
+  milliseconds,
+  percent,
+  seconds,
+  table,
+} from "./elements.js";
 
 const hasSeveralModels = (data) => data.models.length > 1;
 
@@ -10,56 +20,111 @@ function swatch(color) {
 }
 
 /** Which colour is which model. With one model the page needs no such list. */
-function legend(data) {
+function legend(data, withReranked) {
   if (!hasSeveralModels(data)) return [];
   const items = data.models.map((model) => element("li", {}, swatch(model.color), model.name));
   items.push(element("li", {}, swatch("var(--no-model)"), "no model"));
+  if (withReranked) items.push(element("li", {}, swatch("var(--reranked)"), "re-ranked by Claude"));
   return [element("ul", { class: "legend", "aria-label": "Colours" }, ...items)];
 }
 
-/** "Hybrid", or "Hybrid, bge-small-en-v1.5" if there are several models to tell apart. */
-export function rowName({ search, model }, data) {
+/** "Hybrid", or "Hybrid, bge-small-en-v1.5" if there are several models to tell apart, or "Hybrid + Haiku 5.5". */
+export function rowName({ search, model, reranker }, data) {
   const name = SEARCH_NAMES[search];
+  if (reranker) return `${name} + ${RERANKER_NAMES[reranker]}`;
   return model && hasSeveralModels(data) ? `${name}, ${model.label}` : name;
 }
 
 /** One bar with its number. The width is a share of the space, from 0 to 1. */
-function bar({ model }, width, number, note, data) {
+function bar({ model, reranker }, width, number, note, data) {
   const row = element("div", { class: "bar-row" });
-  if (model && hasSeveralModels(data)) row.append(element("span", { class: "bar-name" }, model.label));
-  const fill = element("span", {
-    class: "bar",
-    style: `width: ${width * 100}%; background: ${model?.color ?? "var(--no-model)"}`,
-  });
+  if (reranker) row.append(element("span", { class: "bar-name" }, `+ ${RERANKER_NAMES[reranker]}`));
+  else if (model && hasSeveralModels(data)) row.append(element("span", { class: "bar-name" }, model.label));
+  const color = reranker ? "var(--reranked)" : (model?.color ?? "var(--no-model)");
+  const fill = element("span", { class: "bar", style: `width: ${width * 100}%; background: ${color}` });
   // The number next to the bar says the same, so a screen reader can skip the bar.
   row.append(element("span", { class: "track", "aria-hidden": "true" }, fill), element("strong", {}, number));
   if (note) row.append(element("small", {}, note));
   return row;
 }
 
-/** A group of bars for each search, with one bar for each model that has it. */
-function barChart(data, showChunked, explain, drawBar) {
+/** A group of bars for each search, with one bar for each of its results, which resultsFor returns. */
+function barChart(data, showChunked, explain, resultsFor, drawBar) {
   const groups = shownSearches(showChunked).map((search) =>
     element(
       "div",
       { class: "search" },
       element("h3", {}, SEARCH_NAMES[search]),
       ...(explain ? [element("p", {}, SEARCH_EXPLANATIONS[search])] : []),
-      ...resultsOf(data, search).map(drawBar),
+      ...resultsFor(data, search).map(drawBar),
     ),
   );
-  return [...legend(data), ...groups];
+  return [...legend(data, resultsFor === resultsWithReranked), ...groups];
 }
 
 export function foundChart(data, showChunked, kind) {
-  return barChart(data, showChunked, true, (entry) => {
+  return barChart(data, showChunked, true, resultsWithReranked, (entry) => {
     const { recall } = entry.results.summaries[kind].score;
     return bar(entry, recall, percent(recall), "", data);
   });
 }
 
+// A smaller difference in recall says nothing, with one run for each query. The rules for the searches use it too.
+const CLEAR_DIFFERENCE = 0.05;
+
+/** Whether a model finds more expected films than the search whose films it got, both on the day of the experiment. */
+function rerankingEffect({ reranker, results }) {
+  const name = RERANKER_NAMES[reranker];
+  const search = `${SEARCH_NAMES[results.search.split("@")[0]].toLowerCase()} search`;
+  const after = results.summaries.overall.score.recall;
+  const before = results.search_summaries.overall.score.recall;
+  const numbers = `${percent(after)} against ${percent(before)}`;
+  // A difference of exactly 0.05 can come out a little smaller.
+  if (Math.abs(after - before) < CLEAR_DIFFERENCE - 1e-9) {
+    return `Between ${name} and ${search} alone, there is no clear difference: ${numbers}.`;
+  }
+  return `${name} finds ${after > before ? "more" : "fewer"} expected films than ${search} alone: ${numbers}.`;
+}
+
+/** A warning if the search now returns other films than the ones that the models started from. */
+function rerankingIsOld(data) {
+  return data.reranked.slice(0, 1).flatMap(({ search, model, results }) => {
+    const today = model.results[search].queries;
+    const same = results.queries.every(({ search_top: before }, index) => {
+      const { top } = today[index];
+      return top.every((film, place) => film.id === before[place]);
+    });
+    if (same) return [];
+    const recall = percent(results.search_summaries.overall.score.recall);
+    const text =
+      `${SEARCH_NAMES[search]} search has changed since the re-ranking was measured on ${day(results.date)}. ` +
+      `On that day, it found ${recall} of the expected films. The re-ranked results belong to that version.`;
+    return [element("p", { class: "warning" }, text)];
+  });
+}
+
+/** What re-ranking is, and what each model gains by it over all queries. No switch changes this. */
+export function rerankingNotes(data) {
+  if (data.reranked.length === 0) return [];
+  const [{ search, results }] = data.reranked;
+  return [
+    element("h3", {}, "Does re-ranking help?"),
+    element(
+      "p",
+      {},
+      `A Claude model reads the first ${results.queries[0].search_top.length} films of ${SEARCH_NAMES[search].toLowerCase()} ` +
+        "search and picks the best ten. Over all queries:",
+    ),
+    element("ul", {}, ...data.reranked.map((entry) => element("li", {}, rerankingEffect(entry)))),
+    ...rerankingIsOld(data),
+    element("p", {}, element("small", {}, ONLY_MEASURED)),
+  ];
+}
+
+export const ONLY_MEASURED = "Re-ranking was only measured. It is not built into the search.";
+
 export function scoresTable(data, showChunked, kind) {
-  const entries = shownSearches(showChunked).flatMap((search) => resultsOf(data, search));
+  const entries = shownSearches(showChunked).flatMap((search) => resultsWithReranked(data, search));
   const rows = entries.map((entry) => {
     const { score, precision } = entry.results.summaries[kind];
     const numbers = [score.recall, score.reciprocal_rank, precision].map((number) => number.toFixed(2));
@@ -179,13 +244,45 @@ export function speedChart(data, showChunked) {
   const overall = (entry) => entry.results.summaries.overall;
   const shown = shownSearches(showChunked).flatMap((search) => resultsOf(data, search));
   const slowest = Math.max(...shown.map((entry) => overall(entry).total_ms));
-  return barChart(data, showChunked, false, (entry) => {
+  return barChart(data, showChunked, false, resultsOf, (entry) => {
     const { total_ms: total, embedding_ms: embedding, database_ms: database } = overall(entry);
     const note = entry.model
       ? `embedding ${milliseconds(embedding)}, database ${milliseconds(database)}`
       : `database ${milliseconds(database)}`;
     return bar(entry, total / slowest, milliseconds(total), note, data);
   });
+}
+
+/** The time of a search and of the re-ranking after it, in seconds. */
+export const totalSeconds = ({ results }) => results.search_ms / 1000 + results.rerank_seconds;
+
+/** The re-ranked searches have a scale of their own, because the other ones take under a second. */
+export function rerankingSpeed(data) {
+  if (data.reranked.length === 0) return [];
+  const slowest = Math.max(...data.reranked.map(totalSeconds));
+  const bars = data.reranked.map((entry) => {
+    const { search_ms: search, rerank_seconds: rerank, opening_seconds: opening, answering_seconds: answering } = entry.results;
+    const note =
+      `search ${seconds(search / 1000)}, re-ranking ${seconds(rerank)}: ` +
+      `opening files ${seconds(opening)}, thinking and answering ${seconds(answering)}`;
+    return bar(entry, totalSeconds(entry) / slowest, seconds(totalSeconds(entry)), note, data);
+  });
+  const name = SEARCH_NAMES[data.reranked[0].search];
+  return [
+    element("h3", {}, "With re-ranking"),
+    element(
+      "p",
+      {},
+      `${name} search, and then a Claude model. These times are in seconds, so the bars have a scale of their own.`,
+    ),
+    ...bars,
+    element(
+      "p",
+      {},
+      "The re-ranking ran in Claude Code. A direct API call would probably be faster, for example because it does not " +
+        "need to open files.",
+    ),
+  ];
 }
 
 /** The share of exact search's top tens that the search with an index found as well. */
@@ -231,6 +328,12 @@ export function runs(data) {
   const format = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" });
   const items = measured.map(([name, [results]]) =>
     element("li", {}, `${name}: ${format.format(new Date(results.saved_at))} UTC, ${results.films.toLocaleString("en")} films`),
+  );
+
+  items.push(
+    ...data.reranked
+      .slice(0, 1)
+      .map(({ results }) => element("li", {}, `Re-ranking: ${day(results.date)}, ${results.films.toLocaleString("en")} films`)),
   );
 
   const files = measured.flatMap(([, results]) => results);

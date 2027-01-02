@@ -65,6 +65,8 @@
     }
   },
   "rerank_seconds": 7.43,
+  "opening_seconds": 3.109,
+  "answering_seconds": 4.3535,
   "search_ms": 524.8028459991474,
   "queries": [
     {
@@ -142,6 +144,7 @@
       ],
       "reason": "The Night of the Hunted has forgetting that wipes out things within minutes and a man who tracks down the clinic that took back the woman he loves, which no other film combines.",
       "seconds": 11.431,
+      "opening_seconds": 3.843,
       "search_top": [
         11434667,
         12039019,
@@ -304,6 +307,7 @@
       ],
       "reason": "Nino Live follows a young man whose life has been broadcast as a show without his knowledge since childhood, and who gradually realises that the society around him is manufactured and tries to break out.",
       "seconds": 7.272,
+      "opening_seconds": 3.575,
       "search_top": [
         23432280,
         30823356,
@@ -461,6 +465,7 @@
       "missed": [],
       "reason": "In The Straight Story the elderly and obstinate Alvin Straight travels slowly on a riding lawn-mower, insisting on doing it his own way, to make peace with his estranged brother Lyle after Lyle's stroke.",
       "seconds": 8.023,
+      "opening_seconds": 4.272,
       "search_top": [
         31278498,
         31351,
@@ -618,6 +623,7 @@
       "missed": [],
       "reason": "Buried follows an American contract truck driver who wakes in a coffin underground and pleads by BlackBerry for rescue as he slowly suffocates, which matches every detail of the query.",
       "seconds": 8.757,
+      "opening_seconds": 3.989,
       "search_top": [
         718288,
         6618875,
@@ -775,6 +781,7 @@
       "missed": [],
       "reason": "Lars and the Real Girl is about a withdrawn young man who presents a lifelike doll as his girlfriend, and the townspeople treat her as a real person out of care for him.",
       "seconds": 6.711,
+      "opening_seconds": 2.874,
       "search_top": [
         2671380,
         2506848,
@@ -937,6 +944,7 @@
       ],
       "reason": "No film here matches the described story, but Madame Rosa comes closest, as a boy stays with the failing woman who has raised him, helps her avoid the hospital and shields her through her last fears.",
       "seconds": 10.273,
+      "opening_seconds": 3.467,
       "search_top": [
         13263642,
         1432805,
@@ -1099,6 +1107,7 @@
       ],
       "reason": "The Lambeth Walk comes closest because a chancer from a poor London district learns he is the long-lost heir to a title and castle and must win over his new noble relations, though no film here has him murdering them.",
       "seconds": 11.291,
+      "opening_seconds": 3.571,
       "search_top": [
         30296647,
         5703032,
@@ -1256,6 +1265,7 @@
       "missed": [],
       "reason": "In Misery a self-declared number one fan keeps the injured novelist Paul Sheldon captive in her remote home and forces him to write a new book that brings his dead heroine Misery back to life.",
       "seconds": 9.588,
+      "opening_seconds": 4.287,
       "search_top": [
         22610822,
         3044570,
@@ -1413,6 +1423,7 @@
       "missed": [],
       "reason": "Ratatouille matches every detail: a rat with a highly developed palate secretly controls the hapless garbage boy Linguini in a restaurant kitchen and makes him a celebrated cook.",
       "seconds": 7.432,
+      "opening_seconds": 3.114,
       "search_top": [
         13590180,
         33321463,
@@ -1570,6 +1581,7 @@
       "missed": [],
       "reason": "Waking Ned Devine has two elderly best friends who lead their tiny village in fooling the lottery claim inspector so that everyone can share the jackpot of their dead neighbour.",
       "seconds": 7.427,
+      "opening_seconds": 3.419,
       "search_top": [
         3557879,
         12075306,
@@ -1727,6 +1739,7 @@
       "missed": [],
       "reason": "The Usual Suspects is the film in which Keyser Söze himself appears, a near-mythical Turkish criminal mastermind whose hidden identity is the central twist.",
       "seconds": 8.401,
+      "opening_seconds": 2.665,
       "search_top": [
         167857,
         2124810,
@@ -1884,6 +1897,7 @@
       "missed": [],
       "reason": "Die Hard takes place largely in the Nakatomi Plaza building, where John McClane fights Hans Gruber's group during a Christmas Eve party.",
       "seconds": 8.517,
+      "opening_seconds": 4.114,
       "search_top": [
         22537025,
         7405392,
@@ -2041,6 +2055,7 @@
       "missed": [],
       "reason": "Blade Runner is the film whose plot names the Voight-Kampff test, used to tell replicants from humans by their empathic response to questions.",
       "seconds": 7.103,
+      "opening_seconds": 2.779,
       "search_top": [
         3746,
         25060238,
@@ -2202,6 +2217,7 @@
       "missed": [],
       "reason": "Back to the Future is where Doc's time-travelling DeLorean runs on a device he calls the flux capacitor, which the plot names explicitly.",
       "seconds": 5.954,
+      "opening_seconds": 2.752,
       "search_top": [
         20145389,
         2444093,
@@ -2363,6 +2379,7 @@
       "missed": [],
       "reason": "Star Trek II: The Wrath of Khan opens with the Kobayashi Maru, named in its plot as a no-win training scenario that tests the character of Starfleet officers.",
       "seconds": 9.341,
+      "opening_seconds": 3.705,
       "search_top": [
         34993670,
         1413353,
@@ -2524,6 +2541,7 @@
       "missed": [],
       "reason": "The Mouse That Roared is set in the tiny Duchy of Grand Fenwick and tells how it declares war on the United States and wins.",
       "seconds": 7.179,
+      "opening_seconds": 3.162,
       "search_top": [
         26729747,
         12739295,
@@ -2689,6 +2707,7 @@
       "missed": [],
       "reason": "Kevin of the North is the one film whose story centres on the Iditarod Trail Sled Dog Race, which the hero must enter to claim his inheritance and which he wins.",
       "seconds": 6.86,
+      "opening_seconds": 3.104,
       "search_top": [
         2195094,
         30784671,
@@ -2850,6 +2869,7 @@
       "missed": [],
       "reason": "Enigma (2001) is centred on Bletchley Park cryptanalysts racing to break the changed Enigma ciphers used by German U-boats, which matches the query most directly.",
       "seconds": 7.432,
+      "opening_seconds": 3.03,
       "search_top": [
         1241597,
         918886,
@@ -3007,6 +3027,7 @@
       "missed": [],
       "reason": "Miracle of the White Stallions is directly about Col. Podhajsky protecting his Lipizzaner stallions in wartime Austria.",
       "seconds": 7.428,
+      "opening_seconds": 3.498,
       "search_top": [
         12127900,
         15805582,
@@ -3168,6 +3189,7 @@
       "missed": [],
       "reason": "Bhopal: Prayer for Rain is directly about the 1984 Union Carbide disaster, following several characters in the months that led up to the Bhopal gas tragedy.",
       "seconds": 6.866,
+      "opening_seconds": 2.672,
       "search_top": [
         20713032,
         32253799,
@@ -3333,6 +3355,7 @@
       "missed": [],
       "reason": "Black Swan follows a ballerina whose drive to be perfect in Swan Lake brings hallucinations and ends with her bleeding from a self-inflicted wound as she calls the performance perfect.",
       "seconds": 7.116,
+      "opening_seconds": 3.014,
       "search_top": [
         5146327,
         2497380,
@@ -3510,6 +3533,7 @@
       "missed": [],
       "reason": "Fail-Safe (1964) is built entirely on the mounting dread of a technical error that sends bombers to attack Moscow while leaders desperately try to stop an all-out nuclear war.",
       "seconds": 9.053,
+      "opening_seconds": 2.946,
       "search_top": [
         4667507,
         5081636,
@@ -3679,6 +3703,7 @@
       "missed": [],
       "reason": "12 Angry Men (1957) follows a lone juror who votes not guilty and, by questioning the evidence, gradually brings the other jurors over to his side.",
       "seconds": 6.841,
+      "opening_seconds": 3.483,
       "search_top": [
         92605,
         2295249,
@@ -3877,6 +3902,7 @@
       ],
       "reason": "Away From Her follows Grant, a retired husband whose wife Fiona has Alzheimer's and who keeps visiting her and even puts her happiness with another man before his own.",
       "seconds": 7.185,
+      "opening_seconds": 2.701,
       "search_top": [
         12674435,
         20354657,
@@ -4042,6 +4068,7 @@
       "missed": [],
       "reason": "The Sea Inside follows Ramón Sampedro, a man who cannot move and who fought for 29 years to win the right to end his own life with dignity, which matches the query exactly.",
       "seconds": 6.321,
+      "opening_seconds": 2.159,
       "search_top": [
         15868571,
         3938481,
@@ -4203,6 +4230,7 @@
       "missed": [],
       "reason": "Babette's Feast is about a lavish dinner that breaks down the distrust of an austere religious congregation in a remote village, reconciling old wrongs.",
       "seconds": 6.589,
+      "opening_seconds": 2.685,
       "search_top": [
         979825,
         6187293,
@@ -4397,6 +4425,7 @@
       ],
       "reason": "Little Man Tate follows a seven-year-old genius whose intellect isolates him from other children and wears on him until he breaks down, which is exactly the burden the query names.",
       "seconds": 7.194,
+      "opening_seconds": 2.702,
       "search_top": [
         5793348,
         21427980,
@@ -4554,6 +4583,7 @@
       "missed": [],
       "reason": "Lost in Translation follows two Americans, an aging movie star and a neglected young wife, who feel adrift in Tokyo and bond with each other there.",
       "seconds": 7.494,
+      "opening_seconds": 2.641,
       "search_top": [
         20997468,
         24158497,
@@ -4740,6 +4770,7 @@
       ],
       "reason": "Marfil is about an old movie theatre that reopens years after the last cinema in town closed, with people recalling what cinema has meant in their lives.",
       "seconds": 9.776,
+      "opening_seconds": 2.881,
       "search_top": [
         31521717,
         9574476,
@@ -4909,6 +4940,7 @@
       "missed": [],
       "reason": "Paths of Glory shows French generals ordering a hopeless trench attack for the sake of promotion, trying to have their own artillery fire on the men and then executing three of them to cover the failure.",
       "seconds": 8.564,
+      "opening_seconds": 4.181,
       "search_top": [
         10460270,
         174437,

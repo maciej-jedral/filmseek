@@ -98,6 +98,9 @@ start of a long text; `voyage-4-large` reads every plot whole:
 | hybrid, chunked | `bge-small-en-v1.5` | 0.40 | 0.31 | 428 ms |
 | semantic | `voyage-4-large` | 0.43 | 0.40 | 280 ms |
 | **hybrid** (the default) | `voyage-4-large` | 0.45 | 0.34 | 525 ms |
+| hybrid, re-ranked by Haiku 5.5 | `voyage-4-large` | 0.79 | 0.83 | 12.3 s |
+| hybrid, re-ranked by Sonnet 5.6 | `voyage-4-large` | 0.79 | 0.83 | 8.0 s |
+| hybrid, re-ranked by Opus 5.6 | `voyage-4-large` | 0.79 | 0.83 | 8.2 s |
 
 **Why hybrid search:** in the second test, with `bge-small-en-v1.5`, semantic and hybrid search are both clearly better than
 keyword search, and between the two there is no clear winner. Hybrid search also finds more expected films than either,
@@ -110,6 +113,10 @@ Hybrid search
 with it finds 0.08 more of the expected films (at least 0.05 was needed), the judge does not clearly prefer the old
 model (the new one
 won 11 queries, the old one 4, and 15 were ties), and it takes 525 ms (at most 700 was allowed).
+
+**Re-ranking was only measured**, and is not built into the search. A Claude model reads the first 100 films of hybrid search and
+picks the best ten. It finds many more expected films, but takes seconds, and [the test may favour
+it](evaluation/README.md#with-re-ranking), because Claude also made the list of expected films.
 
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only
 large differences. [The results page](https://maciej-jedral.github.io/filmseek/) shows both tests in full, and [the search tests](evaluation/README.md) explains
@@ -125,6 +132,8 @@ how they work and what their limits are.
 - **Keyword and semantic search are better at different things:** keyword search at exact names, and semantic search at
   themes. Hybrid search gets the names, but with `voyage-4-large` keyword search pulls it down at themes: it finds 0.29 of the
   expected films there, and semantic search alone 0.49.
+- **The right film is often found, but too low.** The first 100 films of hybrid search have 0.79 of the expected films, and its
+  top ten only 0.45. Each of three Claude models moved all of those into the top ten, so here the smallest did as well as the largest.
 - **The usual improvements have to earn their place.** Chunking and a vector index are common advice, but with these films
   and `bge-small-en-v1.5` neither gained enough: [pieces](evaluation/README.md#whole-plots-or-pieces) found a few more expected
   films, and [the index](evaluation/README.md#with-a-vector-index) saved 10% of the time. Setting the limits before

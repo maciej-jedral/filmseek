@@ -42,6 +42,20 @@ async function loadAcrossModels(search, models) {
   return { ...comparison, search, sides: { [comparison.first]: first, [comparison.second]: second } };
 }
 
+/** Load the results of the Claude models that re-ranked the films of one search. */
+async function loadReranked(models) {
+  const folder = "find-expected-films/results/reranked";
+  const names = await loadJson(`${folder}/index.json`);
+  return Promise.all(
+    names.map(async (reranker) => {
+      const results = await loadJson(`${folder}/${reranker}.json`);
+      // Such as "hybrid@voyage-4-large".
+      const [search, label] = results.search.split("@");
+      return { search, model: models.find((model) => model.label === label), reranker, results };
+    }),
+  );
+}
+
 /** Everything the page shows, or an error that names the file that is missing. */
 export async function loadAll() {
   const [list, keyword] = await Promise.all([
@@ -50,7 +64,11 @@ export async function loadAll() {
   ]);
   const models = await Promise.all(list.map(loadModel));
   const kinds = models.length > 1 ? ACROSS_MODELS : [];
-  return { keyword, models, acrossModels: await Promise.all(kinds.map((search) => loadAcrossModels(search, models))) };
+  const [acrossModels, reranked] = await Promise.all([
+    Promise.all(kinds.map((search) => loadAcrossModels(search, models))),
+    loadReranked(models),
+  ]);
+  return { keyword, models, acrossModels, reranked };
 }
 
 export const isChunked = (search) => search.endsWith("-chunked");
@@ -66,4 +84,12 @@ export function resultsOf(data, search) {
   return data.models
     .filter((model) => model.results[search])
     .map((model) => ({ search, model, results: model.results[search] }));
+}
+
+/** The same as resultsOf, with the re-ranked searches directly after the search whose films they re-rank. */
+export function resultsWithReranked(data, search) {
+  return resultsOf(data, search).flatMap((entry) => [
+    entry,
+    ...data.reranked.filter((reranked) => reranked.search === search && reranked.model === entry.model),
+  ]);
 }

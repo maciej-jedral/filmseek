@@ -1,7 +1,8 @@
 // The sentences at the top of the page. They are all worked out from the saved files.
 
-import { isChunked, resultsOf, shownSearches } from "./data.js";
-import { KINDS, SEARCH_NAMES, capitalised, element, percent } from "./elements.js";
+import { ONLY_MEASURED, totalSeconds } from "./charts.js";
+import { isChunked, resultsWithReranked, shownSearches } from "./data.js";
+import { KINDS, RERANKER_NAMES, SEARCH_NAMES, capitalised, element, percent, seconds } from "./elements.js";
 
 const overallRecall = (entry) => entry.results.summaries.overall.score.recall;
 
@@ -16,8 +17,9 @@ function joined(names) {
   return new Intl.ListFormat("en", { type: "conjunction" }).format(names);
 }
 
-function nameOf({ search, model }, data) {
+function nameOf({ search, model, reranker }, data) {
   const name = `${SEARCH_NAMES[search].toLowerCase()} search`;
+  if (reranker) return `${name} + ${RERANKER_NAMES[reranker]}`;
   return model && data.models.length > 1 ? `${name} with ${model.label}` : name;
 }
 
@@ -57,8 +59,28 @@ function modelOpinion(data) {
     .map((text) => element("p", {}, text));
 }
 
+/** What re-ranking is, and the best search without it. Empty if no re-ranked search is named at the top. */
+function withoutReranking(winners, whole, data) {
+  const reranked = winners.find((entry) => entry.reranker);
+  if (!reranked) return [];
+  const others = best(whole.filter((entry) => !entry.reranker));
+  const names = joined(others.map((entry) => nameOf(entry, data)));
+  const base = nameOf({ ...reranked, reranker: null }, data);
+  return [
+    element(
+      "p",
+      {},
+      `Here a Claude model re-ranks: it picks the best ten of the first ${reranked.results.queries[0].search_top.length} ` +
+        `films of ${base}. Without re-ranking, ${names} ${others.length === 1 ? "finds" : "find"} the most: `,
+      element("strong", {}, percent(overallRecall(others[0]))),
+      ".",
+    ),
+    element("p", {}, element("small", {}, ONLY_MEASURED)),
+  ];
+}
+
 export function answer(data) {
-  const all = shownSearches(true).flatMap((search) => resultsOf(data, search));
+  const all = shownSearches(true).flatMap((search) => resultsWithReranked(data, search));
   const whole = all.filter((entry) => !isChunked(entry.search));
   const winners = best(whole);
   const [winner] = winners;
@@ -67,11 +89,16 @@ export function answer(data) {
   const facts = [
     fact(percent(overallRecall(winner)), "of the films that a query should find are in the top ten, on average"),
   ];
-  if (winners.length === 1 && winner.model) facts.push(...judgeFacts(winner));
+  // The judge has seen no re-ranked search.
+  if (winners.length === 1 && winner.model && !winner.reranker) facts.push(...judgeFacts(winner));
+  for (const entry of winners.filter(({ reranker }) => reranker)) {
+    facts.push(fact(seconds(totalSeconds(entry)), `for a search with ${RERANKER_NAMES[entry.reranker]}`));
+  }
 
   const parts = [
     element("h2", {}, winners.length === 1 ? `${names} finds the most expected films.` : `${names} share first place.`),
     element("ul", { class: "facts" }, ...facts),
+    ...withoutReranking(winners, whole, data),
     element("p", {}, "This compares the searches on whole plots."),
     ...modelOpinion(data),
   ];
