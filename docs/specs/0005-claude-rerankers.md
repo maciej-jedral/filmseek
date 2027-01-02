@@ -1,8 +1,8 @@
 # 0005. Claude models as re-rankers
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2027-01-02
-- **Implemented in:** -
+- **Implemented in:** [#37](https://github.com/maciej-jedral/filmseek/pull/37), [#38](https://github.com/maciej-jedral/filmseek/pull/38), [#39](https://github.com/maciej-jedral/filmseek/pull/39)
 
 ## Problem
 
