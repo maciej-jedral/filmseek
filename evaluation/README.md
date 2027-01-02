@@ -106,7 +106,7 @@ index anew, with some chance in it, so a film can come or go.
 ## Running the re-rankers
 
 [Spec 0005](../docs/specs/0005-claude-rerankers.md) measures Claude models as re-rankers: each gets the first 100 films of
-hybrid search with `voyage-4-large`, and chooses the best ten. It has not run yet. The models are subagents in a Claude Code session, so there is no command
+hybrid search with `voyage-4-large`, and chooses the best ten. It ran on 2027-01-02. The models are subagents in a Claude Code session, so there is no command
 that does it all. These are the steps for the agent that runs the session:
 
 1. Run `docker compose run --rm app filmseek rerank prepare`. It writes a folder for each query to `data/rerank/`.
@@ -123,7 +123,8 @@ that does it all. These are the steps for the agent that runs the session:
 5. Then do the rest without waiting for the owner, at most six at once, two of each model. If the plan's limit stops you, go on later with the
    missing answers, and repeat a run that waited for the limit.
 6. Run `record` again. If only the YAML form of an answer is wrong, let the same agent correct it, without changing its
-   films, and copy the transcript again. For any other problem, delete the answer and the transcript, and let a fresh subagent repeat the run.
+   films, and copy the transcript again. An agent that changed its films after its first answer, even on its own, also counts as a
+   problem, which `record` does not notice. For any other problem than the form, delete the answer and the transcript, and let a fresh subagent repeat the run.
    Count these for each model. Never write or edit an answer yourself.
 
 A subagent can also see what the owner wrote to the session. So keep expected films, scores and opinions about the models out
