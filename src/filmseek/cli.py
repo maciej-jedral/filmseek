@@ -36,6 +36,13 @@ from filmseek.evaluation.judge_found_films import (
     tally,
 )
 from filmseek.evaluation.judging import JudgingError, prepare, record
+from filmseek.evaluation.rerank import (
+    CANDIDATES,
+    Recording,
+    RerankError,
+)
+from filmseek.evaluation.rerank import prepare as prepare_rerank
+from filmseek.evaluation.rerank import record as record_rerank
 from filmseek.evaluation.results import (
     EXPECTED_FILMS_RESULTS,
     FOUND_FILMS_RESULTS,
@@ -48,9 +55,11 @@ from filmseek.evaluation.searches import (
     INDEXED,
     MeasuredModel,
     Pair,
+    Search,
     all_pairs,
     all_searches,
     measured_models,
+    model_folder,
     with_embeddings,
 )
 from filmseek.evaluation.vector_index import temporary_indexes
@@ -64,10 +73,16 @@ from filmseek.search.embed import (
     embed_films,
     first_films_to_embed,
 )
-from filmseek.search.embedder import PiecesEmbedder, get_embedder
+from filmseek.search.embedder import PiecesEmbedder, embedder_for, get_embedder
 from filmseek.search.search import EmbeddingsMissingError
 from filmseek.search.tables import EmbeddingTable
-from filmseek.search.voyage import BATCH_CHARACTERS, BATCH_FILMS, VoyageEmbedder, VoyageError
+from filmseek.search.voyage import (
+    BATCH_CHARACTERS,
+    BATCH_FILMS,
+    VOYAGE_MODEL,
+    VoyageEmbedder,
+    VoyageError,
+)
 from filmseek.settings import get_settings
 
 
@@ -89,6 +104,7 @@ def main() -> None:
         help=f"also write the results to {EXPECTED_FILMS_RESULTS}/ and {FOUND_FILMS_RESULTS}/",
     )
     add_judge_found_films(commands.add_parser("judge-found-films", help="have results judged"))
+    add_rerank(commands.add_parser("rerank", help="measure Claude models as re-rankers"))
     arguments = parser.parse_args()
 
     match arguments.command:
@@ -104,6 +120,10 @@ def main() -> None:
             run_prepare(arguments.queries, arguments.discard)
         case "judge-found-films":
             run_record(arguments.judge)
+        case "rerank" if arguments.step == "prepare":
+            run_rerank_prepare(arguments.discard)
+        case "rerank":
+            run_rerank_record()
         case _:
             parser.error(f"unknown command: {arguments.command}")
 
@@ -128,6 +148,17 @@ def add_judge_found_films(parser: argparse.ArgumentParser) -> None:
     record_parser.add_argument(
         "--judge", required=True, metavar="MODEL", help="the model that judged"
     )
+
+
+def add_rerank(parser: argparse.ArgumentParser) -> None:
+    steps = parser.add_subparsers(dest="step", required=True)
+    prepare_parser = steps.add_parser(
+        "prepare", help=f"write the first {CANDIDATES} films of hybrid search for every query"
+    )
+    prepare_parser.add_argument(
+        "--discard", action="store_true", help="drop answers that are not recorded"
+    )
+    steps.add_parser("record", help="check the answers and transcripts, and save the results")
 
 
 def positive_number(text: str) -> int:
@@ -293,6 +324,60 @@ def run_record(judge: str) -> None:
     except JudgingError as error:
         sys.exit(str(error))
     print(f"Recorded {count} comparisons in {JUDGE_ANSWERS_FILE}")
+
+
+def rerank_directory() -> Path:
+    # In the data directory, which Git ignores, because the files contain plots.
+    return get_settings().data_directory / "rerank"
+
+
+def run_rerank_prepare(discard: bool) -> None:
+    search = Search("hybrid", embedder_for(VOYAGE_MODEL))
+    with connect(get_settings().database_url) as connection:
+        try:
+            queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
+            check_films_exist(connection, queries)
+            today = datetime.now(UTC).date()
+            prepared = prepare_rerank(
+                connection, rerank_directory(), queries, search, today, random.Random(), discard
+            )
+        except (QueriesError, EmbeddingsMissingError, RerankError) as error:
+            sys.exit(str(error))
+    print(f"Wrote the films of {len(prepared.queries)} queries to {rerank_directory()}/")
+
+
+def run_rerank_record() -> None:
+    search_file = EXPECTED_FILMS_RESULTS / model_folder(VOYAGE_MODEL) / "hybrid.json"
+    queries = read_queries(EXPECTED_FILMS_QUERIES_FILE)
+    try:
+        recording = record_rerank(rerank_directory(), queries, EXPECTED_FILMS_RESULTS, search_file)
+    except RerankError as error:
+        sys.exit(str(error))
+    print_reranking(recording)
+    print(f"\nSaved the results to {', '.join(str(file) for file in recording.files)}")
+
+
+def print_reranking(recording: Recording) -> None:
+    first = recording.results[0]
+    rankings = {first.search: first.search_summaries}
+    rankings |= {result.reranker: result.summaries for result in recording.results}
+    width = max(len(name) for name in rankings) + 2
+    for label in first.summaries:
+        print(f"\n{label:{width}}{'recall@10':>10}{'MRR@10':>8}{'precision@10':>14}")
+        for name, summaries in rankings.items():
+            summary = summaries[label]
+            print(
+                f"{name:{width}}{summary.score.recall:10.2f}{summary.score.reciprocal_rank:8.2f}"
+                f"{summary.precision:14.2f}"
+            )
+
+    print(f"\nMedian times: {first.search} takes {first.search_ms / 1000:.1f} s, and re-ranking")
+    for result in recording.results:
+        print(f"{result.reranker:{width}}{result.rerank_seconds:10.1f} s")
+    print(
+        f"\nThe {CANDIDATES} films that were re-ranked have {recording.candidate_recall:.2f} "
+        "of the expected films"
+    )
 
 
 def print_evaluation(name: str, outcomes: list[Outcome]) -> None:

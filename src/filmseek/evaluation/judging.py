@@ -123,11 +123,15 @@ def packet_text(packet: PreparedPacket, sides: tuple[str, str], films: dict[int,
     lines += ["## The films", ""]
     # In order of id, because the order of either list would give that list more weight.
     for film_id in sorted({film_id for ids in packet.top.values() for film_id in ids}):
-        film = films[film_id]
-        year = film.year or "unknown"
-        genres = ", ".join(film.genres) or "unknown"
-        lines += [f"### {label(film)}", "", f"Year: {year}. Genres: {genres}.", "", film.plot, ""]
+        lines += film_section(films[film_id])
     return "\n".join(lines)
+
+
+def film_section(film: Film) -> list[str]:
+    """Everything that an LLM gets to know about a film, as lines of Markdown."""
+    year = film.year or "unknown"
+    genres = ", ".join(film.genres) or "unknown"
+    return [f"### {label(film)}", "", f"Year: {year}. Genres: {genres}.", "", film.plot, ""]
 
 
 def label(film: Film) -> str:

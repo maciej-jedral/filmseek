@@ -36,6 +36,7 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
     `evaluate.py` measures; `results.py` saves the results. The judge-found-films test: `judge_found_films.py` compares
     searches and counts verdicts; `judging.py` writes the judges' packets and records their answers.
     `vector_index.py` builds the temporary vector indexes.
+    `rerank.py` prepares and records the experiment of spec 0005 with Claude models, which has not run yet.
 - `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
   `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
   It is also a website: `index.html` and plain JavaScript modules in `page/` show the saved results, without a framework
@@ -62,6 +63,8 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
   Each step that changes the search saves again and lists a new file in `evaluation/README.md`.
 - `docker compose run --rm app filmseek judge-found-films prepare` and `record` are steps of the judging, which
   `evaluation/README.md` describes. Only `record` writes `judge-answers.yaml`; never edit it by hand.
+- `docker compose run --rm app filmseek rerank prepare` and `record` are steps of the experiment with re-rankers, which
+  `evaluation/README.md` describes. Its agents are defined in `.claude/agents/reranker.md`.
 - Checks, the same as in CI, each after `docker compose run --rm app`: `ruff check`, `ruff format --check`,
   `pyright`, `pytest`. Tests use their own database, `filmseek_test`, which they drop and recreate.
 - After changing dependencies in `pyproject.toml`, run `docker compose run --rm app uv lock`, then
