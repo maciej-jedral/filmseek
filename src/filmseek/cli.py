@@ -373,7 +373,11 @@ def print_reranking(recording: Recording) -> None:
 
     print(f"\nMedian times: {first.search} takes {first.search_ms / 1000:.1f} s, and re-ranking")
     for result in recording.results:
-        print(f"{result.reranker:{width}}{result.rerank_seconds:10.1f} s")
+        print(
+            f"{result.reranker:{width}}{result.rerank_seconds:10.1f} s: "
+            f"{result.opening_seconds:.1f} s to open the files, "
+            f"{result.answering_seconds:.1f} s to think and answer"
+        )
     print(
         f"\nThe {CANDIDATES} films that were re-ranked have {recording.candidate_recall:.2f} "
         "of the expected films"

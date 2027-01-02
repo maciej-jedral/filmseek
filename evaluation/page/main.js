@@ -1,7 +1,18 @@
 // Loads the files, fills the page, and draws the charts again when a switch changes.
 
 import { answer } from "./answer.js";
-import { foundChart, indexTable, judgeChart, judgeNote, modelsChart, runs, scoresTable, speedChart } from "./charts.js";
+import {
+  foundChart,
+  indexTable,
+  judgeChart,
+  judgeNote,
+  modelsChart,
+  rerankingNotes,
+  rerankingSpeed,
+  runs,
+  scoresTable,
+  speedChart,
+} from "./charts.js";
 import { loadAll } from "./data.js";
 import { allQueries } from "./queries.js";
 
@@ -16,6 +27,8 @@ function drawOnce(data) {
   byId("query-count").textContent = `The first test has ${queries.length} queries, and the second has ${data.models[0].comparisons[0].queries.length}.`;
   byId("answer").replaceChildren(...answer(data));
 
+  byId("reranking-notes").replaceChildren(...rerankingNotes(data));
+  byId("reranking-speed").replaceChildren(...rerankingSpeed(data));
   byId("models-chart").replaceChildren(...modelsChart(data));
   byId("judge-note").replaceChildren(...judgeNote(data));
   byId("queries").replaceChildren(...allQueries(data));

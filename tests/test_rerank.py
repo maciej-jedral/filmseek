@@ -256,12 +256,15 @@ def test_each_model_gets_a_file_with_its_scores_and_those_of_the_search(
         "precision": 0.1,
     }
     assert (saved["rerank_seconds"], saved["search_ms"]) == (30, 500)
+    # The last file is open after 2.5 seconds, in both runs.
+    assert (saved["opening_seconds"], saved["answering_seconds"]) == (2.5, 27.5)
 
     policeman, winter = saved["queries"]
     assert (policeman["category"], policeman["query"]) == ("exact", "policeman")
     assert [film["id"] for film in policeman["top"]] == CHOSEN
     assert policeman["top"][1] == {"id": 4, "title": "Copper (1978)"}
     assert (policeman["missed"], policeman["seconds"]) == ([], 20)
+    assert policeman["opening_seconds"] == 2.5
     assert policeman["reason"] == "Söze: it fits."
     assert winter["expected"] == winter["missed"] == [{"id": 8, "title": "Snowed In (2003)"}]
     assert winter["search_top"][0] == 8
@@ -397,13 +400,15 @@ def test_the_time_ends_at_the_first_answer_also_when_its_form_is_corrected(
     lines = transcript(1, "films: [1, 4")
     lines += [
         {"type": "user", "timestamp": START.isoformat(), "message": {"content": "Correct it"}},
+        *read(490, FILMS),
         *write(500, ANSWER, answer()),
     ]
     save_run(answered, OPUS, 1, answer(), lines)
 
     recording = record(answered, QUERIES, tmp_path / "results", search_file)
 
-    assert recording.results[-1].queries[0].seconds == 20
+    policeman = recording.results[-1].queries[0]
+    assert (policeman.seconds, policeman.opening_seconds) == (20, 2.5)
 
 
 def test_recording_needs_prepared_films_and_the_time_of_the_search(
@@ -457,6 +462,6 @@ def test_the_commands_work_together(
 
     assert re.search(rf"overall +recall@10.*\nhybrid .*\n(.*\n)*{OPUS} +0.50 +0.25 +0.10", report)
     assert "hybrid takes 0.5 s" in report
-    assert re.search(rf"{OPUS} +30.0 s", report)
+    assert re.search(rf"{OPUS} +30.0 s: 2.5 s to open the files, 27.5 s to think", report)
     assert "have 1.00 of the expected films" in report
     assert "Wrote" in run("prepare")

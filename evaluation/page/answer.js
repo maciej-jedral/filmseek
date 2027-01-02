@@ -1,7 +1,8 @@
 // The sentences at the top of the page. They are all worked out from the saved files.
 
-import { isChunked, resultsOf, shownSearches } from "./data.js";
-import { KINDS, SEARCH_NAMES, capitalised, element, percent } from "./elements.js";
+import { ONLY_MEASURED, estimatedSeconds } from "./charts.js";
+import { isChunked, resultsWithReranked, shownSearches } from "./data.js";
+import { KINDS, RERANKER_NAMES, SEARCH_NAMES, capitalised, element, percent, wholeSeconds } from "./elements.js";
 
 const overallRecall = (entry) => entry.results.summaries.overall.score.recall;
 
@@ -16,8 +17,9 @@ function joined(names) {
   return new Intl.ListFormat("en", { type: "conjunction" }).format(names);
 }
 
-function nameOf({ search, model }, data) {
+function nameOf({ search, model, reranker }, data) {
   const name = `${SEARCH_NAMES[search].toLowerCase()} search`;
+  if (reranker) return `${name} + ${RERANKER_NAMES[reranker]}`;
   return model && data.models.length > 1 ? `${name} with ${model.label}` : name;
 }
 
@@ -57,21 +59,58 @@ function modelOpinion(data) {
     .map((text) => element("p", {}, text));
 }
 
+/** The headline. Several re-ranked searches are named together, because their full names are long. */
+function headline(winners, data) {
+  const [first] = winners;
+  if (winners.every(({ reranker }) => reranker)) {
+    const who = winners.length === 1 ? RERANKER_NAMES[first.reranker] : "Claude";
+    return `${SEARCH_NAMES[first.search]} search, re-ranked by ${who}, finds the most expected films.`;
+  }
+  const names = capitalised(joined(winners.map((entry) => nameOf(entry, data))));
+  return winners.length === 1 ? `${names} finds the most expected films.` : `${names} share first place.`;
+}
+
+/** The time of the winners that are re-ranked, and the best search without re-ranking. */
+function rerankingFacts(reranked, whole, data) {
+  const times = reranked.map((entry) => Math.round(estimatedSeconds(entry)));
+  const [fastest, slowest] = [Math.min(...times), Math.max(...times)];
+  const time = `~${fastest === slowest ? "" : `${fastest} to `}${wholeSeconds(slowest)}`;
+  const others = best(whole.filter((entry) => !entry.reranker));
+  return [
+    fact(time, `for a search${reranked.length > 1 ? ", depending on the model" : ""}. This is an estimate`),
+    fact(percent(overallRecall(others[0])), `without re-ranking, by ${joined(others.map((entry) => nameOf(entry, data)))}`),
+  ];
+}
+
+/** What re-ranking is, and which models share first place. */
+function rerankingText(reranked) {
+  const films = reranked[0].results.queries[0].search_top.length;
+  const names = joined(reranked.map(({ reranker }) => RERANKER_NAMES[reranker]));
+  const text = `Re-ranking: a Claude model reads the first ${films} films that the search found, and picks the best ten.`;
+  return [
+    element("p", {}, text, reranked.length > 1 ? ` ${names} do equally well.` : ""),
+    element("p", {}, element("small", {}, ONLY_MEASURED)),
+  ];
+}
+
 export function answer(data) {
-  const all = shownSearches(true).flatMap((search) => resultsOf(data, search));
+  const all = shownSearches(true).flatMap((search) => resultsWithReranked(data, search));
   const whole = all.filter((entry) => !isChunked(entry.search));
   const winners = best(whole);
   const [winner] = winners;
-  const names = capitalised(joined(winners.map((entry) => nameOf(entry, data))));
+  const reranked = winners.filter(({ reranker }) => reranker);
 
   const facts = [
     fact(percent(overallRecall(winner)), "of the films that a query should find are in the top ten, on average"),
   ];
-  if (winners.length === 1 && winner.model) facts.push(...judgeFacts(winner));
+  // The judge has seen no re-ranked search.
+  if (winners.length === 1 && winner.model && !winner.reranker) facts.push(...judgeFacts(winner));
+  if (reranked.length > 0) facts.push(...rerankingFacts(reranked, whole, data));
 
   const parts = [
-    element("h2", {}, winners.length === 1 ? `${names} finds the most expected films.` : `${names} share first place.`),
+    element("h2", {}, headline(winners, data)),
     element("ul", { class: "facts" }, ...facts),
+    ...(reranked.length > 0 ? rerankingText(reranked) : []),
     element("p", {}, "This compares the searches on whole plots."),
     ...modelOpinion(data),
   ];

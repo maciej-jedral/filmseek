@@ -65,6 +65,8 @@
     }
   },
   "rerank_seconds": 7.715,
+  "opening_seconds": 3.679,
+  "answering_seconds": 3.6850000000000005,
   "search_ms": 524.8028459991474,
   "queries": [
     {
@@ -142,6 +144,7 @@
       ],
       "reason": "The Night of the Hunted comes closest, because it is the only film here about being unable to remember anything for more than a few minutes, and in it a man tracks down the clinic that took the woman he loves, although it is she and not he who forgets.",
       "seconds": 9.808,
+      "opening_seconds": 4.523,
       "search_top": [
         11434667,
         12039019,
@@ -304,6 +307,7 @@
       ],
       "reason": "Nino Live is about a young man who gradually realises that the society around him is manufactured and that his whole life since childhood has been broadcast as entertainment without his knowledge.",
       "seconds": 8.202,
+      "opening_seconds": 3.561,
       "search_top": [
         23432280,
         30823356,
@@ -461,6 +465,7 @@
       "missed": [],
       "reason": "The Straight Story follows the elderly, obstinate Alvin Straight as he drives a slow riding lawn-mower on a long journey to make peace with his estranged brother Lyle, which is exactly what the query describes.",
       "seconds": 8.896,
+      "opening_seconds": 4.991,
       "search_top": [
         31278498,
         31351,
@@ -618,6 +623,7 @@
       "missed": [],
       "reason": "Buried is about an American civilian truck driver in Iraq who wakes up buried alive in a wooden coffin and uses a BlackBerry to plead for rescue as he slowly suffocates, which matches every part of the query.",
       "seconds": 7.774,
+      "opening_seconds": 4.538,
       "search_top": [
         718288,
         6618875,
@@ -775,6 +781,7 @@
       "missed": [],
       "reason": "Lars and the Real Girl is about a lonely single man who introduces a lifelike doll as his girlfriend, and the whole town treats her as a real person out of care for him.",
       "seconds": 6.493,
+      "opening_seconds": 3.562,
       "search_top": [
         2671380,
         2506848,
@@ -937,6 +944,7 @@
       ],
       "reason": "No film here has the plot described, and Mother and Son comes closest because a son cares for his gravely ill mother and tries to reassure her against the truth.",
       "seconds": 8.153,
+      "opening_seconds": 3.631,
       "search_top": [
         13263642,
         1432805,
@@ -1099,6 +1107,7 @@
       ],
       "reason": "Like Two Crocodiles comes closest, as its hero is the bastard son of an aristocrat who returns to the family home to take revenge on his stepbrothers, though no film here tells the exact story of the query.",
       "seconds": 9.897,
+      "opening_seconds": 5.465,
       "search_top": [
         30296647,
         5703032,
@@ -1256,6 +1265,7 @@
       "missed": [],
       "reason": "In Misery, self-declared \"number one fan\" Annie Wilkes keeps the injured novelist Paul Sheldon captive and forces him to write a new novel that brings his killed-off heroine Misery back to life, which is exactly what the query describes.",
       "seconds": 7.796,
+      "opening_seconds": 4.584,
       "search_top": [
         22610822,
         3044570,
@@ -1413,6 +1423,7 @@
       "missed": [],
       "reason": "Ratatouille is about Remy, a rat with highly developed taste and smell, who hides under the hat of the hapless garbage boy Linguini and steers him to success as a cook in a Paris restaurant.",
       "seconds": 5.42,
+      "opening_seconds": 2.503,
       "search_top": [
         13590180,
         33321463,
@@ -1570,6 +1581,7 @@
       "missed": [],
       "reason": "In Waking Ned Devine two elderly best friends lead their whole village in fooling the lottery's claim inspector, so that everyone can share the winnings of their dead neighbour Ned.",
       "seconds": 8.177,
+      "opening_seconds": 5.979,
       "search_top": [
         3557879,
         12075306,
@@ -1727,6 +1739,7 @@
       "missed": [],
       "reason": "The Usual Suspects is the film in which Keyser Söze is a character: its whole plot is about finding out who this near-mythical Turkish criminal mastermind is.",
       "seconds": 7.656,
+      "opening_seconds": 3.727,
       "search_top": [
         167857,
         2124810,
@@ -1884,6 +1897,7 @@
       "missed": [],
       "reason": "Die Hard is set in the Nakatomi Plaza building itself, where John McClane fights Hans Gruber's group after they seize the tower during a Christmas party.",
       "seconds": 8.727,
+      "opening_seconds": 4.287,
       "search_top": [
         22537025,
         7405392,
@@ -2041,6 +2055,7 @@
       "missed": [],
       "reason": "Blade Runner is the only film whose plot names the Voight-Kampff test, which is used in it to tell replicants from humans by their empathic responses.",
       "seconds": 8.701,
+      "opening_seconds": 4.068,
       "search_top": [
         3746,
         25060238,
@@ -2202,6 +2217,7 @@
       "missed": [],
       "reason": "Back to the Future is the film where the flux capacitor is the device that makes Doc Brown's DeLorean time machine work, and its plot names it twice.",
       "seconds": 6.997,
+      "opening_seconds": 4.203,
       "search_top": [
         20145389,
         2444093,
@@ -2363,6 +2379,7 @@
       "missed": [],
       "reason": "Star Trek II: The Wrath of Khan opens with the Kobayashi Maru itself, the no-win simulator exercise that tests the character of Starfleet officers.",
       "seconds": 8.86,
+      "opening_seconds": 3.9,
       "search_top": [
         34993670,
         1413353,
@@ -2524,6 +2541,7 @@
       "missed": [],
       "reason": "The Mouse That Roared is set in and about the tiny Duchy of Grand Fenwick, which declares war on the United States and wins by accident.",
       "seconds": 6.092,
+      "opening_seconds": 2.627,
       "search_top": [
         26729747,
         12739295,
@@ -2689,6 +2707,7 @@
       "missed": [],
       "reason": "Kevin of the North is set almost entirely during the Iditarod Trail Sled Dog Race, which its hero must enter to claim his inheritance and which he wins in Nome.",
       "seconds": 5.603,
+      "opening_seconds": 2.63,
       "search_top": [
         2195094,
         30784671,
@@ -2850,6 +2869,7 @@
       "missed": [],
       "reason": "Enigma (2001) is about the Bletchley Park cryptanalysts who break the Nazi U-boats' Enigma machine ciphers, so both its title and its whole plot match the query.",
       "seconds": 8.514,
+      "opening_seconds": 3.788,
       "search_top": [
         1241597,
         918886,
@@ -3007,6 +3027,7 @@
       "missed": [],
       "reason": "Miracle of the White Stallions is about Col. Podhajsky saving his Lipizzaner stallions in World War II Austria: no other film here features this breed.",
       "seconds": 6.576,
+      "opening_seconds": 3.262,
       "search_top": [
         12127900,
         15805582,
@@ -3168,6 +3189,7 @@
       "missed": [],
       "reason": "Bhopal: Prayer for Rain follows several characters in the months leading to the 1984 Union Carbide disaster in Bhopal, and its plot names the Bhopal gas tragedy itself.",
       "seconds": 7.182,
+      "opening_seconds": 2.779,
       "search_top": [
         20713032,
         32253799,
@@ -3333,6 +3355,7 @@
       "missed": [],
       "reason": "Black Swan follows a ballerina whose obsession with dancing the Swan Queen perfectly drives her into hallucinations and a self-inflicted wound that leaves her bleeding as the performance ends.",
       "seconds": 8.534,
+      "opening_seconds": 3.974,
       "search_top": [
         5146327,
         2497380,
@@ -3510,6 +3533,7 @@
       "missed": [],
       "reason": "Fail-Safe (1964) is exactly about an accidental nuclear attack: a technical error sends American bombers to Moscow, and the tension comes from the failing attempts to recall them before an all-out war.",
       "seconds": 8.758,
+      "opening_seconds": 3.057,
       "search_top": [
         4667507,
         5081636,
@@ -3679,6 +3703,7 @@
       "missed": [],
       "reason": "12 Angry Men is entirely about Juror 8, the only one to vote not guilty at first, who raises reasonable doubt and turns the other jurors to his side one by one.",
       "seconds": 6.382,
+      "opening_seconds": 3.112,
       "search_top": [
         92605,
         2295249,
@@ -3877,6 +3902,7 @@
       ],
       "reason": "Away From Her follows a retired husband, Grant, whose wife Fiona is losing her memory to Alzheimer's disease, and who loves her enough to put her happiness with another man before his own.",
       "seconds": 7.027,
+      "opening_seconds": 2.786,
       "search_top": [
         12674435,
         20354657,
@@ -4042,6 +4068,7 @@
       "missed": [],
       "reason": "The Sea Inside is about Ramón Sampedro, a man unable to move who fights for 29 years for the right to end his own life with dignity, which is exactly what the query describes.",
       "seconds": 6.1,
+      "opening_seconds": 3.005,
       "search_top": [
         15868571,
         3938481,
@@ -4203,6 +4230,7 @@
       "missed": [],
       "reason": "In Babette's Feast a lavish French dinner breaks down the distrust of an austere, pious congregation in a remote village, so that old wrongs are forgotten and love is rekindled, which is exactly what the query describes.",
       "seconds": 6.38,
+      "opening_seconds": 3.043,
       "search_top": [
         979825,
         6187293,
@@ -4397,6 +4425,7 @@
       ],
       "reason": "Little Man Tate is about a seven-year-old genius whose intellect isolates him from other children, gives him nightmares and leads to a public breakdown, which is exactly the burden the query describes.",
       "seconds": 5.863,
+      "opening_seconds": 3.764,
       "search_top": [
         5793348,
         21427980,
@@ -4554,6 +4583,7 @@
       "missed": [],
       "reason": "Lost in Translation is about two Americans, an aging movie star and a neglected young wife, who are each adrift in Tokyo and bond with each other there, which is exactly what the query describes.",
       "seconds": 5.521,
+      "opening_seconds": 2.81,
       "search_top": [
         20997468,
         24158497,
@@ -4740,6 +4770,7 @@
       ],
       "reason": "Marfil is about an old movie theatre in Malabo that reopens its doors, with three people telling how cinema has been and still is present in their lives, so it has both the picture house and the people who loved it.",
       "seconds": 8.582,
+      "opening_seconds": 4.131,
       "search_top": [
         31521717,
         9574476,
@@ -4909,6 +4940,7 @@
       "missed": [],
       "reason": "Paths of Glory is about French generals of the First World War who send their men on a suicidal attack for a promotion, order artillery fire on their own trenches, and have three soldiers shot to cover the failure.",
       "seconds": 6.376,
+      "opening_seconds": 3.447,
       "search_top": [
         10460270,
         174437,
