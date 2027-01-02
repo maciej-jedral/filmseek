@@ -82,7 +82,7 @@
       <p id="speed-warning" class="warning" hidden></p>
       <div id="speed-chart"></div>
       <p><small>The times for embedding the query and for searching the database are medians of their own, so they need not
-        add up to the total. The same is true for the two parts of re-ranking below.</small></p>
+        add up to the total.</small></p>
       <div id="reranking-speed"></div>
       <h3>With a vector index</h3>
       <p>Semantic search compares the query with every film. A vector index looks at only a part of them. That is faster, but can
@@ -103,6 +103,8 @@
       <h2>How far to trust it</h2>
       <ul>
         <li><strong>An LLM made the list of expected films and judged the results.</strong> No person has checked all of it.</li>
+        <li><strong>The test may favour the Claude models.</strong> Claude made the list of expected films, so the models that
+          re-rank may agree with it too easily. They may also remember famous films.</li>
         <li><strong>Only large differences mean something.</strong> <span id="query-count"></span></li>
         <li><strong>Compare the scores; do not take them as absolute.</strong> Good films that are not on the list count as
           wrong.</li>

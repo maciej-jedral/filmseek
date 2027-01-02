@@ -178,12 +178,12 @@ A re-ranker reads the query together with each film that a search found, and put
 each got the first 100 films of hybrid search with `voyage-4-large`, in random order, and chose the best ten. This was only
 measured, on 2027-01-02, and is not built into the search.
 
-| Search | Recall@10 | MRR@10 | Total time | Opening the files | Thinking and answering |
-|---|---|---|---|---|---|
-| hybrid search alone | 0.45 | 0.34 | 0.5 s | | |
-| + Haiku 5.5 | 0.79 | 0.83 | 12.3 s | 1.7 s | 9.6 s |
-| + Sonnet 5.6 | 0.79 | 0.83 | 8.0 s | 3.1 s | 4.4 s |
-| + Opus 5.6 | 0.79 | 0.83 | 8.2 s | 3.7 s | 3.7 s |
+| Search | Recall@10 | MRR@10 | Estimated time |
+|---|---|---|---|
+| hybrid search alone | 0.45 | 0.34 | 0.5 s (measured) |
+| + Haiku 5.5 | 0.79 | 0.83 | about 10 s |
+| + Sonnet 5.6 | 0.79 | 0.83 | about 5 s |
+| + Opus 5.6 | 0.79 | 0.83 | about 4 s |
 
 - **All three reached the limit of this test.** The 100 films have 0.79 of the expected films, and every model put all of those
   in its top ten. So the test cannot say which model is best, only that each helps a lot.
@@ -191,8 +191,10 @@ measured, on 2027-01-02, and is not built into the search.
 - **The test may favour Claude models.** Claude made the list of expected films, so they may agree with it too easily, and they
   may remember famous films. Hybrid search has neither advantage.
 - **Each model answered each query once**, so a small difference would mean nothing.
-- **The times are too high for a real re-ranker.** The models ran in Claude Code, which adds its own instructions and a step for
-  each file. A direct API call would probably be faster. All times are medians, so the parts need not add up.
+- **The times are estimates for a direct API call**, which we have not made. In Claude Code, a model first opened the files, and then got
+  all the films in one request and answered. Only that last request counts here, because an API call would do the same, and
+  hybrid search is added. The result files also have the full times, with medians of 7.4 to 11.8 seconds.
+- **Haiku is the slowest** because it writes the most before it answers: about 2,100 tokens, against 640 for Sonnet and 340 for Opus.
 
 The steps are in [Running the re-rankers](#running-the-re-rankers).
 

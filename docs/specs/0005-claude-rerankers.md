@@ -76,14 +76,14 @@ The change succeeds if the comparison is fair and published, even if re-ranking 
   the model's reason.
 - **R16.** If the saved top ten of hybrid search is no longer the one that the models started from, for any query, the page says so, with the
   date of the experiment and hybrid search's recall@10 on that day.
-- **R17.** The answer at the top treats the three re-ranked searches like the other searches on whole plots. If one finds the most
-  expected films, it is named there, with its recall@10 and its total time, and a sentence names the best search without
-  re-ranking. Ties work as they do today.
-- **R18.** "Speed" has a part "With re-ranking": for each model the total time in seconds, which is the median of hybrid search plus the
-  median of re-ranking, and both parts. Its bars have a scale of their own, because the other searches take under a second.
-  A sentence says that the re-ranking ran in Claude Code, and that a direct API call would probably be faster.
-  It also splits each model's time into opening the files, which a direct API call would not need, and thinking and answering.
-  `record` must save this split first. It can run again on the transcripts in `data/rerank/`, so do not run `prepare` before that.
+- **R17.** The answer at the top treats the three re-ranked searches like the other searches on whole plots. If one or more of them find the
+  most expected films, the heading says that hybrid search, re-ranked by that model or by "Claude", finds the most. Below it are the
+  recall@10, the estimated time (R18), the best search without re-ranking, and the names of the models that share first place.
+- **R18.** "Speed" has a part "With re-ranking": for each model the estimated time of a search with a direct API call, in whole seconds.
+  It is the median of hybrid search plus the median of the last request, in which the model had all the films and answered.
+  Its bars have a scale of their own, because the other searches take under a second. A sentence says that the models ran in Claude Code
+  and that no such API call was measured. `record` saves the time for opening the files and for answering separately. It can run
+  again on the transcripts in `data/rerank/`, so do not run `prepare` before that.
 - **R19.** One small sentence in "Films found", and one at the top if a re-ranked search is named there, says that re-ranking was only
   measured and is not built into the search. The judge's results do not change.
 
@@ -147,8 +147,9 @@ one new colour together, and the legend explains it as "re-ranked by Claude". Th
   stays true when the search changes.
 - **Shown like a real search** — the page is about which search finds films best, and not about what is built. A small sentence
   prevents a wrong impression.
-- **Time from Claude Code** — it is the only time we can measure without the API. It is too high for a real re-ranker, but fair between
-  the three models.
+- **An estimated time** — without the API we can only measure Claude Code, where opening the files takes 2 to 4 seconds that a real
+  re-ranker would not need. The last request is close to a direct API call, because the films were not in the cache before it. The page first
+  showed the whole time, split into its parts, and the owner found that confusing.
 - **Known limits**, which `evaluation/README.md` states: Claude made the list of expected films, so Claude models may agree with it too
   easily, and they may remember famous films. Hybrid search has neither advantage.
 

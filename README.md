@@ -98,9 +98,9 @@ start of a long text; `voyage-4-large` reads every plot whole:
 | hybrid, chunked | `bge-small-en-v1.5` | 0.40 | 0.31 | 428 ms |
 | semantic | `voyage-4-large` | 0.43 | 0.40 | 280 ms |
 | **hybrid** (the default) | `voyage-4-large` | 0.45 | 0.34 | 525 ms |
-| hybrid, re-ranked by Haiku 5.5 | `voyage-4-large` | 0.79 | 0.83 | 12.3 s |
-| hybrid, re-ranked by Sonnet 5.6 | `voyage-4-large` | 0.79 | 0.83 | 8.0 s |
-| hybrid, re-ranked by Opus 5.6 | `voyage-4-large` | 0.79 | 0.83 | 8.2 s |
+| hybrid, re-ranked by Haiku 5.5 | `voyage-4-large` | 0.79 | 0.83 | about 10 s |
+| hybrid, re-ranked by Sonnet 5.6 | `voyage-4-large` | 0.79 | 0.83 | about 5 s |
+| hybrid, re-ranked by Opus 5.6 | `voyage-4-large` | 0.79 | 0.83 | about 4 s |
 
 **Why hybrid search:** in the second test, with `bge-small-en-v1.5`, semantic and hybrid search are both clearly better than
 keyword search, and between the two there is no clear winner. Hybrid search also finds more expected films than either,
@@ -115,7 +115,7 @@ model (the new one
 won 11 queries, the old one 4, and 15 were ties), and it takes 525 ms (at most 700 was allowed).
 
 **Re-ranking was only measured**, and is not built into the search. A Claude model reads the first 100 films of hybrid search and
-picks the best ten. It finds many more expected films, but takes seconds, and [the test may favour
+picks the best ten. It finds many more expected films, but would take an estimated 4 to 10 seconds, and [the test may favour
 it](evaluation/README.md#with-re-ranking), because Claude also made the list of expected films.
 
 An LLM found the expected films and picked the better results, no person has checked all of that, and 30 queries show only

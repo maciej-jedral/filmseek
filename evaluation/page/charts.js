@@ -11,6 +11,7 @@ import {
   percent,
   seconds,
   table,
+  wholeSeconds,
 } from "./elements.js";
 
 const hasSeveralModels = (data) => data.models.length > 1;
@@ -253,19 +254,21 @@ export function speedChart(data, showChunked) {
   });
 }
 
-/** The time of a search and of the re-ranking after it, in seconds. */
-export const totalSeconds = ({ results }) => results.search_ms / 1000 + results.rerank_seconds;
+/**
+ * About how long a search with re-ranking would take with a direct API call: the search, and then the one request in
+ * which the model got all the films and answered. Opening the files is left out, because only Claude Code needs it.
+ */
+export const estimatedSeconds = ({ results }) => results.search_ms / 1000 + results.answering_seconds;
 
 /** The re-ranked searches have a scale of their own, because the other ones take under a second. */
 export function rerankingSpeed(data) {
   if (data.reranked.length === 0) return [];
-  const slowest = Math.max(...data.reranked.map(totalSeconds));
+  const slowest = Math.max(...data.reranked.map(estimatedSeconds));
   const bars = data.reranked.map((entry) => {
-    const { search_ms: search, rerank_seconds: rerank, opening_seconds: opening, answering_seconds: answering } = entry.results;
-    const note =
-      `search ${seconds(search / 1000)}, re-ranking ${seconds(rerank)}: ` +
-      `opening files ${seconds(opening)}, thinking and answering ${seconds(answering)}`;
-    return bar(entry, totalSeconds(entry) / slowest, seconds(totalSeconds(entry)), note, data);
+    const time = estimatedSeconds(entry);
+    const { search_ms: search, answering_seconds: answering } = entry.results;
+    const note = `search ${seconds(search / 1000)}, Claude ${seconds(answering)}`;
+    return bar(entry, time / slowest, `~${wholeSeconds(time)}`, note, data);
   });
   const name = SEARCH_NAMES[data.reranked[0].search];
   return [
@@ -273,14 +276,18 @@ export function rerankingSpeed(data) {
     element(
       "p",
       {},
-      `${name} search, and then a Claude model. These times are in seconds, so the bars have a scale of their own.`,
+      `${name} search, and then a Claude model. These are estimates in seconds, so the bars have a scale of their own.`,
     ),
     ...bars,
     element(
       "p",
       {},
-      "The re-ranking ran in Claude Code. A direct API call would probably be faster, for example because it does not " +
-        "need to open files.",
+      element(
+        "small",
+        {},
+        "The models ran in Claude Code. We count only the request in which a model got all the films and answered, because a " +
+          "direct API call would do the same. We have not measured such a call.",
+      ),
     ),
   ];
 }

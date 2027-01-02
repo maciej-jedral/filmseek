@@ -32,6 +32,7 @@ export const capitalised = (text) => text[0].toUpperCase() + text.slice(1);
 export const percent = (share) => `${Math.round(share * 100)}%`;
 export const milliseconds = (time) => `${Math.round(time).toLocaleString("en")} ms`;
 export const seconds = (time) => `${time.toFixed(1)}\u00a0s`;
+export const wholeSeconds = (time) => `${Math.round(time)}\u00a0s`;
 /** A day as the files write it, such as "2027-01-02", in words. */
 export const day = (date) => new Date(date).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
 
