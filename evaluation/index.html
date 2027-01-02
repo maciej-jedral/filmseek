@@ -39,8 +39,9 @@
 
     <section id="films-found">
       <h2>Films found</h2>
-      <p>Each query has a fixed list of films that a good search should return. A bar shows how many of them, on average,
-        are in the top ten. This is called recall@10.</p>
+      <p>Each query has a fixed list of films that a good search should return. An LLM made the lists by reading the plots,
+        without using these searches. A bar shows how many of the listed films, on average, are in the top ten. This is called
+        recall@10.</p>
       <fieldset id="kinds">
         <legend>Kind of query</legend>
         <label><input type="radio" name="kind" value="overall" checked> All queries</label>
