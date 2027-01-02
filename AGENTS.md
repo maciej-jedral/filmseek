@@ -36,7 +36,7 @@ hybrid search 10% faster and the rule asks for 20%. `evaluate` builds it and rem
     `evaluate.py` measures; `results.py` saves the results. The judge-found-films test: `judge_found_films.py` compares
     searches and counts verdicts; `judging.py` writes the judges' packets and records their answers.
     `vector_index.py` builds the temporary vector indexes.
-    `rerank.py` prepares and records the experiment of spec 0005 with Claude models, which has not run yet.
+    `rerank.py` prepares and records the experiment of spec 0005 with Claude models. Its results are saved, but not on the page yet.
 - `evaluation/` at the top of the repo holds the data of both tests, not code. The queries are in
   `find-expected-films/queries.yaml` and `judge-found-films/queries.yaml`. Never reword them.
   It is also a website: `index.html` and plain JavaScript modules in `page/` show the saved results, without a framework
