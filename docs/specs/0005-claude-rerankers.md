@@ -127,7 +127,8 @@ Claude Code's folder.
 scores from the functions in `evaluate.py`. Two tests in `tests/test_results.py` check every file in `results/`, so they must learn
 about this folder.
 
-**The page.** The bars are named "+ Haiku 5.5", "+ Sonnet 5.6" and "+ Opus 5.6", and the rows "Hybrid + Haiku 5.5" and so on. They have
+**The page.** The bars are named "voyage-4-large + Haiku 5.5" and so on, so that it is clear whose films are re-ranked, and the rows
+"Hybrid, voyage-4-large + Haiku 5.5". They have
 one new colour together, and the legend explains it as "re-ranked by Claude". The names are in `page/elements.js`.
 
 **Code.** A new module `evaluation/rerank.py` in the package, and the command in `cli.py`.

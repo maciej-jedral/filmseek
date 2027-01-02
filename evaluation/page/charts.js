@@ -29,18 +29,22 @@ function legend(data, withReranked) {
   return [element("ul", { class: "legend", "aria-label": "Colours" }, ...items)];
 }
 
-/** "Hybrid", or "Hybrid, bge-small-en-v1.5" if there are several models to tell apart, or "Hybrid + Haiku 5.5". */
-export function rowName({ search, model, reranker }, data) {
-  const name = SEARCH_NAMES[search];
-  if (reranker) return `${name} + ${RERANKER_NAMES[reranker]}`;
-  return model && hasSeveralModels(data) ? `${name}, ${model.label}` : name;
+/** "voyage-4-large", or "voyage-4-large + Haiku 5.5" if a Claude model re-ranked the films that were found with it. */
+function modelName({ model, reranker }) {
+  return reranker ? `${model.label} + ${RERANKER_NAMES[reranker]}` : model.label;
+}
+
+/** "Hybrid", or "Hybrid, bge-small-en-v1.5" if there are several models to tell apart. */
+export function rowName(entry, data) {
+  const name = SEARCH_NAMES[entry.search];
+  return entry.model && (entry.reranker || hasSeveralModels(data)) ? `${name}, ${modelName(entry)}` : name;
 }
 
 /** One bar with its number. The width is a share of the space, from 0 to 1. */
-function bar({ model, reranker }, width, number, note, data) {
+function bar(entry, width, number, note, data) {
+  const { model, reranker } = entry;
   const row = element("div", { class: "bar-row" });
-  if (reranker) row.append(element("span", { class: "bar-name" }, `+ ${RERANKER_NAMES[reranker]}`));
-  else if (model && hasSeveralModels(data)) row.append(element("span", { class: "bar-name" }, model.label));
+  if (model && (reranker || hasSeveralModels(data))) row.append(element("span", { class: "bar-name" }, modelName(entry)));
   const color = reranker ? "var(--reranked)" : (model?.color ?? "var(--no-model)");
   const fill = element("span", { class: "bar", style: `width: ${width * 100}%; background: ${color}` });
   // The number next to the bar says the same, so a screen reader can skip the bar.
